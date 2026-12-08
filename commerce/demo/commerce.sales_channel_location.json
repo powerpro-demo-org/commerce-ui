@@ -1,0 +1,22 @@
+[
+	{
+		"id": "75e2cba0-f519-470d-8263-8eeb7e5b33da",
+		"sales_channel_id": "6b19d609-dfb2-9b80-a4ce-06ec5da8dcb6",
+		"location_id": "ffe4f0d8-b739-4c9b-a40f-aba341c5dd0e"
+	},
+	{
+		"id": "3ff433bb-2849-4b58-87e8-7ce69b8b3c41",
+		"sales_channel_id": "6b19d609-dfb2-9b80-a4ce-06ec5da8dcb6",
+		"location_id": "2ebf1fd0-a353-46ae-a92c-dd29072cdeee"
+	},
+	{
+		"id": "ce9397ec-4c9e-4dfe-8a3b-89c18a971986",
+		"sales_channel_id": "c8a9cfa9-8b5d-4792-9adf-25fe8ffb4533",
+		"location_id": "ffe4f0d8-b739-4c9b-a40f-aba341c5dd0e"
+	},
+	{
+		"id": "4e68e1eb-f568-4eb9-a87c-13954da579e6",
+		"sales_channel_id": "c8a9cfa9-8b5d-4792-9adf-25fe8ffb4533",
+		"location_id": "2ebf1fd0-a353-46ae-a92c-dd29072cdeee"
+	}
+]

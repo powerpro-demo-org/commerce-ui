@@ -1,0 +1,23 @@
+{
+	"$comment": "Stripe: something happened to a PaymentIntent (succeeded = captured, by us or in the dashboard; canceled = the authorization was voided or expired). Its sql action writes it on the payment in the receiving transaction.",
+	"id": "5a3f0a8e-000f-4c6e-9a51-000000000013",
+	"name": "stripe.payment_intent",
+	"description": "Stripe: a PaymentIntent was captured or canceled",
+	"kind": "received",
+	"schema": "commerce",
+	"endpoint": "stripe/events",
+	"filter": { "data": { "object": { "object": "payment_intent" } } },
+	"jsonSchema": {
+		"type": "object",
+		"required": ["id", "type", "data"],
+		"properties": {
+			"id": { "type": "string", "description": "Stripe event id (evt_...)" },
+			"type": { "type": "string" },
+			"data": {
+				"type": "object",
+				"required": ["object"],
+				"properties": { "object": { "type": "object", "required": ["id", "object"], "properties": { "id": { "type": "string" }, "object": { "type": "string" } } } }
+			}
+		}
+	}
+}

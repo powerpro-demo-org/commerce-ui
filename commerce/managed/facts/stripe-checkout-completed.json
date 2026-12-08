@@ -1,0 +1,23 @@
+{
+	"$comment": "A shopper paid on Stripe's Checkout page (received on endpoints/stripe-events). Its js action places the order if the shopper didn't come back to the storefront to do it.",
+	"id": "5a3f0a8e-000f-4c6e-9a51-000000000012",
+	"name": "stripe.checkout_completed",
+	"description": "Stripe: a Checkout Session was completed",
+	"kind": "received",
+	"schema": "commerce",
+	"endpoint": "stripe/events",
+	"filter": { "type": "checkout.session.completed" },
+	"jsonSchema": {
+		"type": "object",
+		"required": ["id", "type", "data"],
+		"properties": {
+			"id": { "type": "string", "description": "Stripe event id (evt_...)" },
+			"type": { "type": "string" },
+			"data": {
+				"type": "object",
+				"required": ["object"],
+				"properties": { "object": { "type": "object", "required": ["id", "object"], "properties": { "id": { "type": "string" }, "object": { "type": "string" } } } }
+			}
+		}
+	}
+}

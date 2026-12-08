@@ -1,0 +1,6 @@
+# Refunds & payments' numbers, live: the tasks waiting on Finance (Review refund, Resolve capture, Resolve refund).
+query RefundsSummary {
+  toDecide: bpmn_user_task_inboxCollection(filter: { form_definition_id: { eq: "5a3f0a8e-000a-4c6e-9a51-00000000001a" }, status: { in: ["Waiting", "Claimed"] } }) { totalCount }
+  failedCaptures: bpmn_user_task_inboxCollection(filter: { form_definition_id: { eq: "5a3f0a8e-000a-4c6e-9a51-00000000001d" }, status: { in: ["Waiting", "Claimed"] } }) { totalCount }
+  failedRefunds: bpmn_user_task_inboxCollection(filter: { form_definition_id: { eq: "5a3f0a8e-000a-4c6e-9a51-00000000001c" }, status: { in: ["Waiting", "Claimed"] } }) { totalCount }
+}

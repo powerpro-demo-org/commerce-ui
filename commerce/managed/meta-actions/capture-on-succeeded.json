@@ -1,0 +1,9 @@
+{
+	"$comment": "A consequence: runs in the transaction that wrote the fact's row, for every writer (engine sql).",
+	"id": "5a3f0a8e-0011-4c6e-9a51-000000000005",
+	"name": "commerce.capture_on_succeeded",
+	"description": "A capture succeeded: the payment is captured, the ledger gets its +",
+	"fact": "5a3f0a8e-000f-4c6e-9a51-00000000000c",
+	"engine": "sql",
+	"script": "capture-on-succeeded.sql"
+}

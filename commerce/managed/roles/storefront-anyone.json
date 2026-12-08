@@ -1,0 +1,13 @@
+{
+	"$comment": "Anyone on the public door, with or without a session (A5.5; a public role, decision-46): the storefront's catalog -- the site, its markets, the products (queries/storefront-site, -regions, -products, -product). Browsing starts no session: a session is made when the shopper first does something (a cart, signing in), so visitors and crawlers don't spend the door's per-address session limit. External: nobody is a member, it opens no portal.",
+	"id": "5a3f0a8e-000d-4c6e-9a51-00000000000a",
+	"name": "Storefront: anyone",
+	"description": "Anyone may browse the store",
+	"public": true,
+	"queries": [
+		"5a3f0a8e-0007-4c6e-9a51-000000000300",
+		"5a3f0a8e-0007-4c6e-9a51-000000000301",
+		"5a3f0a8e-0007-4c6e-9a51-000000000302",
+		"5a3f0a8e-0007-4c6e-9a51-000000000303"
+	]
+}

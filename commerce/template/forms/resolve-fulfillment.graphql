@@ -1,0 +1,11 @@
+query ($fulfillmentId: UUID) {
+  v_fulfillment_reroute_optionCollection(filter: { fulfillment_id: { eq: $fulfillmentId } }, orderBy: [{ position: AscNullsLast }]) {
+    edges {
+      node {
+        id
+        location_id
+        location_name
+      }
+    }
+  }
+}

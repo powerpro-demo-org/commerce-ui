@@ -1,0 +1,142 @@
+[
+	{
+		"id": "f13b702f-ad8e-4407-bb7f-02d8a40801bb",
+		"variant_id": "85dd93f4-b8ed-48a8-a61b-9f6f23068689",
+		"currency_id": "60cce6d2-e01e-cad7-5213-7b91e336eb1a",
+		"amount": "999",
+		"min_quantity": null
+	},
+	{
+		"id": "210b023c-addb-49f0-994d-e94f05764b4d",
+		"variant_id": "923e4125-409f-41e2-83d7-e1df22262b96",
+		"currency_id": "60cce6d2-e01e-cad7-5213-7b91e336eb1a",
+		"amount": "60",
+		"min_quantity": null
+	},
+	{
+		"id": "e9c9ec76-81dd-4281-a720-7689212cd442",
+		"variant_id": "53c6e7bb-942f-4086-9ae1-eadd22a921fa",
+		"currency_id": "60cce6d2-e01e-cad7-5213-7b91e336eb1a",
+		"amount": "60",
+		"min_quantity": null
+	},
+	{
+		"id": "b36a6a2c-ae94-4b94-984f-8d2354d9238d",
+		"variant_id": "f08ef9f6-e6c5-4a1f-ba72-2a22ed43c296",
+		"currency_id": "60cce6d2-e01e-cad7-5213-7b91e336eb1a",
+		"amount": "18",
+		"min_quantity": null
+	},
+	{
+		"id": "c3f932ae-a0a0-488f-8fd9-9f270981d048",
+		"variant_id": "f08ef9f6-e6c5-4a1f-ba72-2a22ed43c296",
+		"currency_id": "60cce6d2-e01e-cad7-5213-7b91e336eb1a",
+		"amount": "15",
+		"min_quantity": 3
+	},
+	{
+		"id": "f91a8e69-039c-4155-99b5-57618d3168f3",
+		"variant_id": "69e134f4-175d-4dbc-a651-6890e8815c14",
+		"currency_id": "60cce6d2-e01e-cad7-5213-7b91e336eb1a",
+		"amount": "25",
+		"min_quantity": null
+	},
+	{
+		"id": "6b0a9fcd-2cc8-4af1-b476-12db6b602a16",
+		"variant_id": "82644917-7379-458a-a98e-47b739186d2d",
+		"currency_id": "60cce6d2-e01e-cad7-5213-7b91e336eb1a",
+		"amount": "25",
+		"min_quantity": null
+	},
+	{
+		"id": "145a59c8-7aa4-49e0-a519-637a0abaa1c5",
+		"variant_id": "1482e83d-fb9d-4980-82b6-0e68845ac3ed",
+		"currency_id": "60cce6d2-e01e-cad7-5213-7b91e336eb1a",
+		"amount": "25",
+		"min_quantity": null
+	},
+	{
+		"id": "905368ed-66f3-40bf-a1b1-20341cb5f1c8",
+		"variant_id": "923e4125-409f-41e2-83d7-e1df22262b96",
+		"currency_id": "2839ee0f-3980-8ab9-a367-09118cf6727b",
+		"amount": "55",
+		"min_quantity": null
+	},
+	{
+		"id": "befd7301-3d40-4c36-8c5f-0a05c982ac27",
+		"variant_id": "53c6e7bb-942f-4086-9ae1-eadd22a921fa",
+		"currency_id": "2839ee0f-3980-8ab9-a367-09118cf6727b",
+		"amount": "55",
+		"min_quantity": null
+	},
+	{
+		"id": "7eabdb88-89bf-489e-a1c6-9ad1aedb03f9",
+		"variant_id": "f08ef9f6-e6c5-4a1f-ba72-2a22ed43c296",
+		"currency_id": "2839ee0f-3980-8ab9-a367-09118cf6727b",
+		"amount": "17",
+		"min_quantity": null
+	},
+	{
+		"id": "59b18df0-5a61-4746-a173-7f2750c24273",
+		"variant_id": "69e134f4-175d-4dbc-a651-6890e8815c14",
+		"currency_id": "2839ee0f-3980-8ab9-a367-09118cf6727b",
+		"amount": "23",
+		"min_quantity": null
+	},
+	{
+		"id": "ae945d82-4ae9-4810-8b10-41d01da0d329",
+		"variant_id": "82644917-7379-458a-a98e-47b739186d2d",
+		"currency_id": "2839ee0f-3980-8ab9-a367-09118cf6727b",
+		"amount": "23",
+		"min_quantity": null
+	},
+	{
+		"id": "3fd2cde4-f916-4ae2-8603-17a5df845b03",
+		"variant_id": "1482e83d-fb9d-4980-82b6-0e68845ac3ed",
+		"currency_id": "2839ee0f-3980-8ab9-a367-09118cf6727b",
+		"amount": "23",
+		"min_quantity": null
+	},
+	{
+		"id": "4f7241ee-42a2-4035-afaa-005215339c99",
+		"variant_id": "923e4125-409f-41e2-83d7-e1df22262b96",
+		"currency_id": "15fecd01-3501-b520-7f52-b5cc8adef9f7",
+		"amount": "8500",
+		"min_quantity": null
+	},
+	{
+		"id": "148e2b18-66dd-4d95-8c24-0c3ef17ed0c3",
+		"variant_id": "f08ef9f6-e6c5-4a1f-ba72-2a22ed43c296",
+		"currency_id": "15fecd01-3501-b520-7f52-b5cc8adef9f7",
+		"amount": "2600",
+		"min_quantity": null
+	},
+	{
+		"id": "e07c103d-fef9-4230-b04b-3a297ba72ad3",
+		"variant_id": "69e134f4-175d-4dbc-a651-6890e8815c14",
+		"currency_id": "15fecd01-3501-b520-7f52-b5cc8adef9f7",
+		"amount": "3500",
+		"min_quantity": null
+	},
+	{
+		"id": "7ddbf4bf-c2ef-4c2a-9b3c-3d8fc7913803",
+		"variant_id": "82644917-7379-458a-a98e-47b739186d2d",
+		"currency_id": "15fecd01-3501-b520-7f52-b5cc8adef9f7",
+		"amount": "3500",
+		"min_quantity": null
+	},
+	{
+		"id": "95b88efc-cc69-47f5-bcf3-ed57bb599753",
+		"variant_id": "1482e83d-fb9d-4980-82b6-0e68845ac3ed",
+		"currency_id": "15fecd01-3501-b520-7f52-b5cc8adef9f7",
+		"amount": "3500",
+		"min_quantity": null
+	},
+	{
+		"id": "012432d6-7a13-4af8-84c0-b0f1497023df",
+		"variant_id": "82644917-7379-458a-a98e-47b739186d2d",
+		"currency_id": "2839ee0f-3980-8ab9-a367-09118cf6727b",
+		"amount": "22.5",
+		"min_quantity": null
+	}
+]

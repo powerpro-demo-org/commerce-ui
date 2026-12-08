@@ -1,0 +1,14 @@
+# Stock per item and location: commerce.v_inventory_level, where available is stocked less reserved.
+cubes:
+  - name: inventory_levels
+    sql: >
+      SELECT id, stocked_quantity, reserved_quantity, available_quantity
+      FROM commerce.v_inventory_level
+    dimensions:
+      - { name: id, sql: id, type: string, primary_key: true }
+      - { name: available_quantity, title: Available, sql: available_quantity, type: number }
+    measures:
+      - { name: count, type: count }
+      - { name: stocked, sql: stocked_quantity, type: sum }
+      - { name: reserved, sql: reserved_quantity, type: sum }
+      - { name: available, sql: available_quantity, type: sum }

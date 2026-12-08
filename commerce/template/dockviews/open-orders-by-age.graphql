@@ -1,0 +1,7 @@
+# Orders placed and not handed to fulfillment yet, by how long they have waited.
+query OpenOrdersByAge($oneHourAgo: Datetime!, $twoHoursAgo: Datetime!, $dayAgo: Datetime!) {
+  lt1h: orderCollection(filter: { status: { eq: pending }, fulfilled_by_channel: { eq: false }, order_managed_by: { eq: merchant }, fulfillment_released_at: { is: NULL }, placed_at: { gte: $oneHourAgo } }) { totalCount }
+  h1to2: orderCollection(filter: { status: { eq: pending }, fulfilled_by_channel: { eq: false }, order_managed_by: { eq: merchant }, fulfillment_released_at: { is: NULL }, placed_at: { lt: $oneHourAgo, gte: $twoHoursAgo } }) { totalCount }
+  h2to24: orderCollection(filter: { status: { eq: pending }, fulfilled_by_channel: { eq: false }, order_managed_by: { eq: merchant }, fulfillment_released_at: { is: NULL }, placed_at: { lt: $twoHoursAgo, gte: $dayAgo } }) { totalCount }
+  gt24h: orderCollection(filter: { status: { eq: pending }, fulfilled_by_channel: { eq: false }, order_managed_by: { eq: merchant }, fulfillment_released_at: { is: NULL }, placed_at: { lt: $dayAgo } }) { totalCount }
+}

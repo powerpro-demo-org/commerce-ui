@@ -1,0 +1,9 @@
+[
+	{
+		"id": "bba34b3a-e1b7-49f4-9a90-fb484850c997",
+		"price_id": "012432d6-7a13-4af8-84c0-b0f1497023df",
+		"attribute": "region_id",
+		"operator": "eq",
+		"value": "89bcc366-90e9-4669-a6e3-76738db3a6fa"
+	}
+]

@@ -1,0 +1,15 @@
+{
+	"$comment": "The storefront's shoppers (A5, decision-46): accounts are commerce.customer rows by their email. Every order a shopper places points at its customer (checkout finds or adds the row by email), so the order, shipment and refund emails reach them (template/subscriptions/shopper-*.json). Managed: the storefront binds to the name.",
+	"id": "5a3f0a8e-0014-4c6e-9a51-000000000001",
+	"name": "storefront",
+	"description": "The storefront's shoppers",
+	"accountTable": "commerce.customer",
+	"emailColumn": "email",
+	"guestRole": "5a3f0a8e-000d-4c6e-9a51-000000000008",
+	"accountRole": "5a3f0a8e-000d-4c6e-9a51-000000000009",
+	"signIn": {
+		"subject": "Your sign-in code for {{ org.name }}",
+		"body": "Your code is **{{ code }}**. It expires in 10 minutes.\n\nIf you didn't ask to sign in to {{ org.name }}, ignore this email."
+	},
+	"emailLayout": "storefront-email-layout.html"
+}

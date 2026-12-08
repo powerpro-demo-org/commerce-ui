@@ -1,0 +1,6 @@
+# Money refunded per reason: requests approved in the last 30 days, in usd.
+query RefundsByReason {
+  cube(where: { refunds: { status: { equals: "approved" }, currency_code: { equals: "usd" }, decided_at: { inDateRange: "from 29 days ago to now" } } }, orderBy: { refunds: { amount: desc } }) {
+    refunds { reason count amount }
+  }
+}

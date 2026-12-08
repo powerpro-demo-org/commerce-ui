@@ -1,0 +1,6 @@
+# Tasks waiting matching $where (each drill-down names the task forms), oldest first; Open opens the task's own form.
+query TasksList($where: bpmn_user_task_inboxFilter) {
+  bpmn_user_task_inboxCollection(filter: $where, orderBy: [{ created_at: AscNullsLast }], first: 100) {
+    edges { node { id name status created_at form_definition_id bpmn_instance_id bpmn_instance_step_id bpmn_instance { row_id bpmn_version_id } } }
+  }
+}

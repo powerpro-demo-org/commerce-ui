@@ -1,0 +1,10 @@
+{
+	"$comment": "HR decided an application, approved or rejected (its only moves out of submitted). The applicant hears of it (template/subscriptions).",
+	"id": "6c2b9e40-000f-4c6e-9a51-000000000002",
+	"name": "role_application.decided",
+	"description": "An application was approved or rejected",
+	"kind": "row",
+	"table": "hr.role_application",
+	"operations": ["UPDATE"],
+	"changedColumns": ["status"]
+}

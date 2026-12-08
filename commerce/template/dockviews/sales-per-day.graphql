@@ -1,0 +1,6 @@
+# Gross sales per day and channel, the last 14 days, in usd.
+query SalesPerDay {
+  cube(where: { sales: { currency_code: { equals: "usd" }, day: { inDateRange: "from 13 days ago to now" } } }, orderBy: { sales: { date: asc } }) {
+    sales { date channel_name currency_code gross }
+  }
+}

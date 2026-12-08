@@ -1,0 +1,7 @@
+# The orders behind one segment of a day's bar: placed that day (UTC) through that channel, in usd like the chart (an
+# org selling in another currency edits both).
+query SalesOfDay($date: String!, $channel: String!) {
+  cube(where: { sales: { date: { equals: $date }, channel_name: { equals: $channel }, currency_code: { equals: "usd" } } }, orderBy: { sales: { placed_at: asc } }) {
+    sales { order_id: id display_id placed_at { value } channel_name source currency_code order_gross order_net }
+  }
+}

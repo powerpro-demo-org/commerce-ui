@@ -1,0 +1,13 @@
+{
+	"id": "aafe7d78-6396-417a-9fba-9187021f35d7",
+	"name": "refund.approval_overdue",
+	"description": "Approve refund has waited 2 days",
+	"kind": "row",
+	"schema": "commerce",
+	"table": "public.bpmn_user_task_inbox",
+	"heldFor": "2 days",
+	"heldSince": "created_at",
+	"filter": {
+		"form_definition_id": "5a3f0a8e-000a-4c6e-9a51-00000000001a"
+	}
+}

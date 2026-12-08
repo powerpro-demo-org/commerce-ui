@@ -1,0 +1,313 @@
+{
+	"$comment": "\"Customers\" (TASK-83): who buys, who comes back, who costs us -- signed-in storefront customers (marketplaces keep their buyers). Cube (customer_orders, customer_stats: the customer's id only, never a name or an email): new customers and revenue from returning ones over 30 days, repeat rate over 90, customers with 3+ refunds in 90. New customers opens the customer list (Platform, row security), each with their orders and addresses. Cancels and refunds start from the Order card (Orders desk).",
+	"id": "5a3f0a8e-0006-4c6e-9a51-000000000105",
+	"name": "Customers",
+	"description": "Who buys, who comes back, who costs us",
+	"roles": [
+		{
+			"id": "5a3f0a8e-0009-4c6e-9a51-000000000072",
+			"role": "Owner / manager"
+		},
+		{
+			"id": "5a3f0a8e-0009-4c6e-9a51-000000000073",
+			"role": "Customer service"
+		}
+	],
+	"layout": [
+		{
+			"panels": [
+				"5a3f0a8e-0008-4c6e-9a51-000000000077"
+			],
+			"height": 1
+		},
+		{
+			"panels": [
+				"5a3f0a8e-0008-4c6e-9a51-000000000078",
+				"5a3f0a8e-0008-4c6e-9a51-000000000079"
+			],
+			"height": 3
+		}
+	],
+	"panels": [
+		{
+			"id": "5a3f0a8e-0008-4c6e-9a51-000000000077",
+			"name": "Summary",
+			"componentKey": "Stat",
+			"query": {
+				"id": "5a3f0a8e-0007-4c6e-9a51-000000000205",
+				"name": "Customers: summary",
+				"description": "New customers and returning revenue over 30 days against the 30 before; repeat rate over 90 days; customers with 3+ refunds in 90",
+				"engine": "Cube",
+				"connection": "cube",
+				"graphql": "customers-summary.graphql"
+			},
+			"stats": [
+				{
+					"id": "new",
+					"title": "New customers, 30 days",
+					"value": "recent[0].customer_orders.new_customers",
+					"drilldown": "5a3f0a8e-0007-4c6e-9a51-000000000202",
+					"previous": "before[0].customer_orders.new_customers",
+					"comparedTo": "vs the 30 days before"
+				},
+				{
+					"id": "repeat",
+					"title": "Repeat rate, 90 days",
+					"value": "stats[0].customer_stats.repeat_rate",
+					"format": "percent"
+				},
+				{
+					"id": "returning",
+					"title": "Revenue from returning",
+					"value": "recent[0].customer_orders.returning_share",
+					"format": "percent",
+					"previous": "before[0].customer_orders.returning_share",
+					"comparedTo": "vs the 30 days before"
+				},
+				{
+					"id": "high_refund",
+					"title": "High refund customers",
+					"value": "stats[0].customer_stats.high_refund",
+					"alertWhen": "positive"
+				}
+			],
+			"drilldowns": [
+				{
+					"layout": "sheet",
+					"query": {
+						"id": "5a3f0a8e-0007-4c6e-9a51-000000000202",
+						"name": "Customers",
+						"description": "Every customer, newest first; their orders and addresses open from the row",
+						"table": "commerce.customer",
+						"graphql": "customers.graphql"
+					},
+					"columns": [
+						{
+							"id": "email",
+							"title": "Email",
+							"type": "text",
+							"onClick": {
+								"kind": "open-drill-down",
+								"drilldownId": "5a3f0a8e-0007-4c6e-9a51-000000000203"
+							}
+						},
+						{
+							"id": "first_name",
+							"title": "First name",
+							"type": "text",
+							"onClick": {
+								"kind": "open-drill-down",
+								"drilldownId": "5a3f0a8e-0007-4c6e-9a51-000000000204"
+							}
+						},
+						{
+							"id": "last_name",
+							"title": "Last name",
+							"type": "text"
+						},
+						{
+							"id": "phone",
+							"title": "Phone",
+							"type": "text"
+						},
+						{
+							"id": "created_at",
+							"title": "Since",
+							"type": "timestamptz"
+						}
+					],
+					"drilldowns": [
+						{
+							"layout": "sheet",
+							"query": {
+								"id": "5a3f0a8e-0007-4c6e-9a51-000000000203",
+								"name": "Customer's orders",
+								"description": "Their orders, newest first",
+								"table": "commerce.order",
+								"graphql": "customer-orders.graphql",
+								"variables": {
+									"customer_id": "{{ thisRow.id }}"
+								}
+							},
+							"columns": [
+								{
+									"id": "display_id",
+									"title": "Order",
+									"type": "int4"
+								},
+								{
+									"id": "placed_at",
+									"title": "Placed",
+									"type": "timestamptz"
+								},
+								{
+									"id": "email",
+									"title": "Customer",
+									"type": "text"
+								},
+								{
+									"id": "channel",
+									"title": "Channel",
+									"type": "text",
+									"dataKey": "sales_channel.name"
+								},
+								{
+									"id": "status",
+									"title": "Status",
+									"type": "text"
+								},
+								{
+									"id": "fulfillment_status",
+									"title": "Fulfillment",
+									"type": "text"
+								},
+								{
+									"id": "payment_status",
+									"title": "Payment",
+									"type": "text",
+									"dataKey": "order_payment.status"
+								},
+								{
+									"id": "total",
+									"title": "Total",
+									"type": "numeric",
+									"dataKey": "order_payment.total"
+								},
+								{
+									"id": "paid",
+									"title": "Paid",
+									"type": "numeric",
+									"dataKey": "order_payment.paid"
+								},
+								{
+									"id": "refunded",
+									"title": "Refunded",
+									"type": "numeric",
+									"dataKey": "order_payment.refunded"
+								},
+								{
+									"id": "currency",
+									"title": "Currency",
+									"type": "text",
+									"dataKey": "order_payment.currency_code"
+								}
+							],
+							"customColumns": [
+								{
+									"id": "refund",
+									"title": "Refund",
+									"value": "Refund",
+									"display": "button",
+									"onClick": {
+										"kind": "open-form",
+										"formId": "5a3f0a8e-000a-4c6e-9a51-000000000019",
+										"seedRow": true
+									}
+								}
+							]
+						},
+						{
+							"layout": "sheet",
+							"query": {
+								"id": "5a3f0a8e-0007-4c6e-9a51-000000000204",
+								"name": "Customer's addresses",
+								"description": "Addresses they saved",
+								"table": "commerce.customer_address",
+								"graphql": "customer-addresses.graphql",
+								"variables": {
+									"customer_id": "{{ thisRow.id }}"
+								}
+							},
+							"columns": [
+								{
+									"id": "address",
+									"title": "Address",
+									"type": "jsonb"
+								},
+								{
+									"id": "is_default",
+									"title": "Default",
+									"type": "bool"
+								},
+								{
+									"id": "created_at",
+									"title": "Saved",
+									"type": "timestamptz"
+								}
+							]
+						}
+					]
+				}
+			],
+			"panel": {
+				"hideHeader": true
+			}
+		},
+		{
+			"id": "5a3f0a8e-0008-4c6e-9a51-000000000078",
+			"name": "New vs returning orders, by week",
+			"componentKey": "XY",
+			"query": {
+				"id": "5a3f0a8e-0007-4c6e-9a51-000000000206",
+				"name": "New vs returning orders",
+				"description": "Customers' orders per week, first orders and returning ones, the last 8 weeks",
+				"engine": "Cube",
+				"connection": "cube",
+				"graphql": "new-vs-returning.graphql"
+			},
+			"chart": {
+				"dimension": "week",
+				"xAxis": {},
+				"yAxis": {},
+				"series": {
+					"new_orders": {
+						"seriesType": "Bar",
+						"measure": "new_orders",
+						"visible": true,
+						"seriesProps": {
+							"name": "New",
+							"stackId": "orders"
+						}
+					},
+					"returning_orders": {
+						"seriesType": "Bar",
+						"measure": "returning_orders",
+						"visible": true,
+						"seriesProps": {
+							"name": "Returning",
+							"stackId": "orders"
+						}
+					}
+				}
+			}
+		},
+		{
+			"id": "5a3f0a8e-0008-4c6e-9a51-000000000079",
+			"name": "Customers by number of orders",
+			"componentKey": "XY",
+			"query": {
+				"id": "5a3f0a8e-0007-4c6e-9a51-000000000207",
+				"name": "Customers by number of orders",
+				"description": "Customers by how many orders they have placed",
+				"engine": "Cube",
+				"connection": "cube",
+				"graphql": "customers-by-orders.graphql"
+			},
+			"chart": {
+				"dimension": "orders_bucket",
+				"xAxis": {},
+				"yAxis": {},
+				"series": {
+					"count": {
+						"seriesType": "Bar",
+						"measure": "count",
+						"visible": true,
+						"seriesProps": {
+							"name": "Customers"
+						}
+					}
+				}
+			}
+		}
+	]
+}

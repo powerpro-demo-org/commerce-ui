@@ -1,0 +1,6 @@
+# Customers' orders per week, first orders and returning ones, the last 8 weeks.
+query NewVsReturning {
+  cube(where: { customer_orders: { placed_at: { inDateRange: "from 55 days ago to now" } } }, orderBy: { customer_orders: { week: asc } }) {
+    customer_orders { week new_orders returning_orders }
+  }
+}

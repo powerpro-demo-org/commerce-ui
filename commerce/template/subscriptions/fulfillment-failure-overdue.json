@@ -1,0 +1,14 @@
+{
+	"id": "a3723974-35f2-4c3c-84f5-24126db1d54b",
+	"name": "Fulfillment failure overdue",
+	"description": "Fulfillment failed has waited 2 days",
+	"fact": "170b6658-505f-4006-aec5-711e8fdb3c3d",
+	"roles": [
+		"Fulfillment"
+	],
+	"readersOnly": true,
+	"default": "on",
+	"title": "Fulfillment failure overdue",
+	"body": "fulfillment-failure-overdue.md",
+	"board": "5a3f0a8e-0006-4c6e-9a51-000000000102"
+}

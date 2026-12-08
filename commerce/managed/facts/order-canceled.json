@@ -1,0 +1,17 @@
+{
+	"$comment": "Status became canceled. Its fulfillments still waiting are canceled and a payment nothing captured is released (meta-actions/order-on-canceled).",
+	"id": "5a3f0a8e-000f-4c6e-9a51-000000000009",
+	"name": "order.canceled",
+	"description": "The order was canceled",
+	"kind": "row",
+	"table": "commerce.order",
+	"operations": [
+		"UPDATE"
+	],
+	"changedColumns": [
+		"status"
+	],
+	"filter": {
+		"status": "canceled"
+	}
+}

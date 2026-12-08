@@ -1,0 +1,3 @@
+query StorefrontMyOrders($limit: Int, $offset: Int) {
+  customer_orders(p_limit: $limit, p_offset: $offset)
+}

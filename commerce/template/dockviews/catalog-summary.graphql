@@ -1,0 +1,8 @@
+# Catalog & stock's numbers, live, per item and location (v_inventory_level). $days: reorder when fewer days of cover
+# than this (supplier lead time + safety days) and no reorder point is set -- edit it here.
+query CatalogSummary($days: BigFloat!) {
+  outSelling: v_inventory_levelCollection(filter: { available_quantity: { lte: 0 }, avg_daily_sales: { gt: "0" } }) { totalCount }
+  reorder: v_inventory_levelCollection(filter: { or: [{ below_reorder_point: { eq: true } }, { and: [{ reorder_point: { is: NULL } }, { days_of_cover: { lt: $days } }] }] }) { totalCount }
+  oversold: v_inventory_levelCollection(filter: { available_quantity: { lt: 0 } }) { totalCount }
+  incoming: v_inventory_levelCollection(filter: { incoming_quantity: { gt: 0 } }) { totalCount }
+}

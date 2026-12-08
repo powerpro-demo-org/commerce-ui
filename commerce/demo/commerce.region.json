@@ -1,0 +1,23 @@
+[
+	{
+		"id": "75a6d9b7-7de4-41ae-8acc-ec92f1b51552",
+		"name": "United States",
+		"currency_id": "60cce6d2-e01e-cad7-5213-7b91e336eb1a",
+		"automatic_taxes": true,
+		"is_tax_inclusive": false
+	},
+	{
+		"id": "89bcc366-90e9-4669-a6e3-76738db3a6fa",
+		"name": "Europe",
+		"currency_id": "2839ee0f-3980-8ab9-a367-09118cf6727b",
+		"automatic_taxes": true,
+		"is_tax_inclusive": true
+	},
+	{
+		"id": "188241d3-4939-4dc4-b80f-97df312d6756",
+		"name": "Japan",
+		"currency_id": "15fecd01-3501-b520-7f52-b5cc8adef9f7",
+		"automatic_taxes": true,
+		"is_tax_inclusive": true
+	}
+]

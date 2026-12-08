@@ -1,0 +1,11 @@
+# How many customers, and when they signed up. Nothing that names or reaches a person.
+cubes:
+  - name: customers
+    sql: >
+      SELECT id, created_at
+      FROM commerce.customer
+    dimensions:
+      - { name: id, sql: id, type: string, primary_key: true }
+      - { name: created_at, sql: created_at, type: time }
+    measures:
+      - { name: count, type: count }

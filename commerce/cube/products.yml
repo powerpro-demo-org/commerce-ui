@@ -1,0 +1,24 @@
+# Products and variants for sale. A deleted one keeps its row (deleted_at): filter it out.
+cubes:
+  - name: products
+    sql: >
+      SELECT id, status::text AS status, created_at, deleted_at
+      FROM commerce.product
+    dimensions:
+      - { name: id, sql: id, type: string, primary_key: true }
+      - { name: status, sql: status, type: string }
+      - { name: created_at, sql: created_at, type: time }
+      - { name: deleted_at, sql: deleted_at, type: time }
+    measures:
+      - { name: count, type: count }
+
+  - name: product_variants
+    sql: >
+      SELECT id, created_at, deleted_at
+      FROM commerce.product_variant
+    dimensions:
+      - { name: id, sql: id, type: string, primary_key: true }
+      - { name: created_at, sql: created_at, type: time }
+      - { name: deleted_at, sql: deleted_at, type: time }
+    measures:
+      - { name: count, type: count }

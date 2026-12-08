@@ -1,0 +1,9 @@
+{
+	"$comment": "Nightly, after the day's orders (02:20 UTC): time to refresh every inventory level's avg_daily_sales (meta-actions/inventory-refresh-sales). A sliding window isn't incremental, so it runs on a schedule; the job goes with this fact, so uninstalling or deactivating commerce stops it.",
+	"id": "5a3f0a8e-000f-4c6e-9a51-00000000000e",
+	"name": "inventory.sales_refresh_due",
+	"description": "Nightly: refresh average daily sales",
+	"kind": "schedule",
+	"schema": "commerce",
+	"schedule": "20 2 * * *"
+}

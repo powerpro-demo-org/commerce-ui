@@ -1,0 +1,6 @@
+# Customers' numbers: signed-in storefront customers (marketplaces keep their buyers). Cube: no names, no emails.
+query CustomersSummary {
+  recent: cube(where: { customer_orders: { placed_at: { inDateRange: "from 29 days ago to now" } } }) { customer_orders { new_customers returning_share } }
+  before: cube(where: { customer_orders: { placed_at: { inDateRange: "from 59 days ago to 30 days ago" } } }) { customer_orders { new_customers returning_share } }
+  stats: cube { customer_stats { repeat_rate high_refund } }
+}

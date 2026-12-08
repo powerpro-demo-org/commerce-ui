@@ -1,0 +1,27 @@
+{
+	"$comment": "Every storefront session holds it, signed in or not (realms/storefront.json): what a shopper may use once they have a session -- the cart and checkout, address lookups (meta-actions/storefront-*), who they are and their session's orders (queries/storefront-me, -order). Browsing needs no session: Storefront: anyone. External: nobody on staff is a member, it opens no portal.",
+	"id": "5a3f0a8e-000d-4c6e-9a51-000000000008",
+	"name": "Storefront: guest",
+	"description": "A storefront shopper, signed in or not",
+	"queries": [
+		"5a3f0a8e-0007-4c6e-9a51-000000000304",
+		"5a3f0a8e-0007-4c6e-9a51-000000000306"
+	],
+	"actions": [
+		"5a3f0a8e-0011-4c6e-9a51-00000000001e",
+		"5a3f0a8e-0011-4c6e-9a51-00000000001f",
+		"5a3f0a8e-0011-4c6e-9a51-000000000020",
+		"5a3f0a8e-0011-4c6e-9a51-000000000021",
+		"5a3f0a8e-0011-4c6e-9a51-000000000022",
+		"5a3f0a8e-0011-4c6e-9a51-000000000023",
+		"5a3f0a8e-0011-4c6e-9a51-000000000024",
+		"5a3f0a8e-0011-4c6e-9a51-000000000025",
+		"5a3f0a8e-0011-4c6e-9a51-000000000026",
+		"5a3f0a8e-0011-4c6e-9a51-000000000027",
+		"5a3f0a8e-0011-4c6e-9a51-00000000002a",
+		"5a3f0a8e-0011-4c6e-9a51-00000000002b",
+		"5a3f0a8e-0011-4c6e-9a51-00000000002d",
+		"5a3f0a8e-0011-4c6e-9a51-00000000002e",
+		"5a3f0a8e-0011-4c6e-9a51-00000000002f"
+	]
+}

@@ -1,0 +1,6 @@
+# Every application, newest first.
+query Applications {
+  v_role_applicationCollection(orderBy: [{ created_at: DescNullsLast }], first: 100) {
+    edges { node { id role_name applicant_name status reason created_at decided_at } }
+  }
+}

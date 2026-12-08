@@ -1,0 +1,6 @@
+# Orders' payments matching $where. order_id: what the Order card beside the lists reads.
+query PaymentsList($where: v_order_paymentFilter) {
+  v_order_paymentCollection(filter: $where, first: 100) {
+    edges { node { order_id status currency_code total authorized captured refunded order { display_id placed_at email } } }
+  }
+}

@@ -1,0 +1,23 @@
+{
+	"$comment": "Stripe: a refund was created or changed -- ours (metadata.refund_id) confirmed, or one made in the dashboard. Its sql action records a succeeded one in the receiving transaction.",
+	"id": "5a3f0a8e-000f-4c6e-9a51-000000000014",
+	"name": "stripe.refund",
+	"description": "Stripe: a refund was created or updated",
+	"kind": "received",
+	"schema": "commerce",
+	"endpoint": "stripe/events",
+	"filter": { "data": { "object": { "object": "refund" } } },
+	"jsonSchema": {
+		"type": "object",
+		"required": ["id", "type", "data"],
+		"properties": {
+			"id": { "type": "string", "description": "Stripe event id (evt_...)" },
+			"type": { "type": "string" },
+			"data": {
+				"type": "object",
+				"required": ["object"],
+				"properties": { "object": { "type": "object", "required": ["id", "object"], "properties": { "id": { "type": "string" }, "object": { "type": "string" } } } }
+			}
+		}
+	}
+}

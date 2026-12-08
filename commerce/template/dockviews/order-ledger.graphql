@@ -1,0 +1,16 @@
+query OrderLedger($order_id: UUID!) {
+  order_transactionCollection(filter: { order_id: { eq: $order_id } }, orderBy: [{ created_at: AscNullsLast }]) {
+    edges {
+      node {
+        id
+        kind
+        amount
+        payment_refund {
+          reason
+        }
+        note
+        created_at
+      }
+    }
+  }
+}

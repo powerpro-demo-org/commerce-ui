@@ -1,0 +1,183 @@
+{
+	"$comment": "\"Role applications\" (TASK-85): HR's. Applications to review (the process's tasks; on HR's Home too), every application, and who may apply for which role (Who may apply: the roles someone must hold, any or all).",
+	"id": "6c2b9e40-0006-4c6e-9a51-000000000002",
+	"name": "Role applications",
+	"description": "Review applications; decide who may apply for which role",
+	"roles": [
+		{
+			"id": "6c2b9e40-0009-4c6e-9a51-000000000002",
+			"role": "HR"
+		}
+	],
+	"layout": [
+		{
+			"panels": [
+				"6c2b9e40-0008-4c6e-9a51-000000000010"
+			],
+			"height": 2
+		},
+		{
+			"panels": [
+				"6c2b9e40-0008-4c6e-9a51-000000000011",
+				"6c2b9e40-0008-4c6e-9a51-000000000012"
+			],
+			"height": 3
+		}
+	],
+	"panels": [
+		{
+			"id": "6c2b9e40-0008-4c6e-9a51-000000000010",
+			"name": "To review",
+			"query": {
+				"id": "6c2b9e40-0007-4c6e-9a51-000000000010",
+				"name": "Role applications: to review",
+				"description": "Review application tasks waiting for HR, oldest first",
+				"table": "public.bpmn_user_task_inbox",
+				"graphql": "review-tasks.graphql"
+			},
+			"columns": [
+				{
+					"id": "name",
+					"title": "Task",
+					"type": "text",
+					"onClick": {
+						"kind": "open-drill-down",
+						"drilldownId": "6c2b9e40-0007-4c6e-9a51-000000000013"
+					}
+				},
+				{
+					"id": "status",
+					"title": "Status",
+					"type": "text"
+				},
+				{
+					"id": "created_at",
+					"title": "Waiting since",
+					"type": "timestamptz"
+				}
+			],
+			"customColumns": [
+				{
+					"id": "open",
+					"title": "",
+					"value": "Open",
+					"display": "button",
+					"onClick": {
+						"kind": "open-form",
+						"formId": "{{ thisRow.form_definition_id }}",
+						"seedRow": true
+					}
+				}
+			],
+			"homeRoles": [
+				"HR"
+			],
+			"drilldowns": [
+				{
+					"layout": "sheet",
+					"query": {
+						"id": "6c2b9e40-0007-4c6e-9a51-000000000013",
+						"name": "Task's process",
+						"description": "The process the task is in: its diagram and steps, the waiting node opens the task",
+						"table": "public.bpmn_instance",
+						"graphql": "instance-diagram.graphql",
+						"variables": {
+							"version_id": "{{ thisRow.bpmn_instance.bpmn_version_id }}",
+							"instance_id": "{{ thisRow.bpmn_instance_id }}"
+						}
+					},
+					"componentKey": "Bpmn"
+				}
+			]
+		},
+		{
+			"id": "6c2b9e40-0008-4c6e-9a51-000000000011",
+			"name": "Applications",
+			"query": {
+				"id": "6c2b9e40-0007-4c6e-9a51-000000000011",
+				"name": "Role applications: all",
+				"description": "Every application, newest first",
+				"table": "hr.v_role_application",
+				"graphql": "applications.graphql"
+			},
+			"columns": [
+				{
+					"id": "role_name",
+					"title": "Role",
+					"type": "text"
+				},
+				{
+					"id": "applicant_name",
+					"title": "Applicant",
+					"type": "text"
+				},
+				{
+					"id": "status",
+					"title": "Status",
+					"type": "text"
+				},
+				{
+					"id": "reason",
+					"title": "Why",
+					"type": "text"
+				},
+				{
+					"id": "created_at",
+					"title": "Applied",
+					"type": "timestamptz"
+				},
+				{
+					"id": "decided_at",
+					"title": "Decided",
+					"type": "timestamptz"
+				}
+			]
+		},
+		{
+			"id": "6c2b9e40-0008-4c6e-9a51-000000000012",
+			"name": "Who may apply",
+			"query": {
+				"id": "6c2b9e40-0007-4c6e-9a51-000000000012",
+				"name": "Role applications: who may apply",
+				"description": "The roles someone must hold to apply for a role, any or all",
+				"table": "hr.v_role_policy",
+				"graphql": "role-policies.graphql"
+			},
+			"columns": [
+				{
+					"id": "role_name",
+					"title": "Role",
+					"type": "text"
+				},
+				{
+					"id": "requires",
+					"title": "Requires",
+					"type": "text"
+				}
+			],
+			"customColumns": [
+				{
+					"id": "edit",
+					"title": "",
+					"value": "Edit",
+					"display": "button",
+					"onClick": {
+						"kind": "open-form",
+						"formId": "6c2b9e40-000a-4c6e-9a51-000000000003",
+						"seedRow": true
+					}
+				}
+			],
+			"tableActions": [
+				{
+					"id": "new",
+					"title": "New",
+					"onClick": {
+						"kind": "open-form",
+						"formId": "6c2b9e40-000a-4c6e-9a51-000000000003"
+					}
+				}
+			]
+		}
+	]
+}

@@ -1,0 +1,15 @@
+# An order's payment state: commerce.v_order_payment, one row per order. Money only adds up within a currency.
+cubes:
+  - name: payments
+    sql: >
+      SELECT order_id, status, currency_code, total, captured, refunded
+      FROM commerce.v_order_payment
+    dimensions:
+      - { name: order_id, sql: order_id, type: string, primary_key: true }
+      - { name: status, sql: status, type: string }
+      - { name: currency_code, title: Currency, sql: currency_code, type: string }
+    measures:
+      - { name: count, type: count }
+      - { name: total, sql: total, type: sum }
+      - { name: captured, sql: captured, type: sum }
+      - { name: refunded, sql: refunded, type: sum }

@@ -1,0 +1,6 @@
+# Who may apply for each role that has a policy; Edit opens Who may apply on the row (id = the policy's).
+query RolePolicies {
+  v_role_policyCollection(orderBy: [{ role_name: AscNullsLast }], first: 100) {
+    edges { node { id role_id role_name requires_all requires } }
+  }
+}

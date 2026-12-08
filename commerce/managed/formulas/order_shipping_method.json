@@ -1,0 +1,30 @@
+{
+	"$comment": "A shipping method's tax and AmountBreakdown, the same as an order line's.",
+	"table": "commerce.order_shipping_method",
+	"formulas": [
+		{
+			"column": "tax_total",
+			"formula": "COALESCE(SUM(order_shipping_method_tax_line, amount), 0)"
+		},
+		{
+			"column": "original_tax_total",
+			"formula": "COALESCE(SUM(order_shipping_method_tax_line, original_amount), 0)"
+		},
+		{
+			"column": "discount_tax_total",
+			"formula": "original_tax_total - tax_total"
+		},
+		{
+			"column": "discount_total",
+			"formula": "discount_subtotal + discount_tax_total"
+		},
+		{
+			"column": "total",
+			"formula": "subtotal - discount_subtotal + tax_total"
+		},
+		{
+			"column": "original_total",
+			"formula": "subtotal + original_tax_total"
+		}
+	]
+}

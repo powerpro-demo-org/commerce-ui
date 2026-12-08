@@ -1,0 +1,17 @@
+{
+	"$comment": "The provider can't ship it (status became failed); staff retry or reroute.",
+	"id": "5a3f0a8e-000f-4c6e-9a51-000000000007",
+	"name": "fulfillment.failed",
+	"description": "The provider can't ship it",
+	"kind": "row",
+	"table": "commerce.fulfillment",
+	"operations": [
+		"UPDATE"
+	],
+	"changedColumns": [
+		"status"
+	],
+	"filter": {
+		"status": "failed"
+	}
+}

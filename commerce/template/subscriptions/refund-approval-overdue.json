@@ -1,0 +1,14 @@
+{
+	"id": "08815575-628d-48b6-8d73-235b68b5829d",
+	"name": "Refund approval overdue",
+	"description": "Approve refund has waited 2 days",
+	"fact": "aafe7d78-6396-417a-9fba-9187021f35d7",
+	"roles": [
+		"Finance"
+	],
+	"readersOnly": true,
+	"default": "on",
+	"title": "Refund approval overdue",
+	"body": "refund-approval-overdue.md",
+	"board": "5a3f0a8e-0006-4c6e-9a51-000000000103"
+}

@@ -1,0 +1,9 @@
+{
+	"$comment": "Hourly: look for Amazon orders that didn't reach us (meta-actions/amazon-orders-pull). Push (TASK-93.6) is the main way in; this is the backstop, so hourly is enough -- Amazon's ship-by gives a day or more, and searchOrders allows about one call per 3 minutes.",
+	"id": "5a3f0a8e-000f-4c6e-9a51-000000000011",
+	"name": "amazon.orders_pull_due",
+	"description": "Hourly: pull Amazon orders that didn't reach us",
+	"kind": "schedule",
+	"schema": "commerce",
+	"schedule": "7 * * * *"
+}

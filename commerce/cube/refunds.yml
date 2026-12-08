@@ -1,0 +1,22 @@
+# Refund requests by status and reason. Money only adds up within a currency. hours_to_decide: requested to decided, the median.
+cubes:
+  - name: refunds
+    sql: >
+      SELECT r.id, r.status::text AS status, r.reason::text AS reason, r.amount, r.created_at, r.decided_at, cur.code AS currency_code
+      FROM commerce.refund_request r
+      JOIN commerce."order" o ON o.id = r.order_id
+      JOIN commerce.currency cur ON cur.id = o.currency_id
+    dimensions:
+      - { name: id, sql: id, type: string, primary_key: true }
+      - { name: status, sql: status, type: string }
+      - { name: reason, title: Reason, sql: reason, type: string }
+      - { name: currency_code, title: Currency, sql: currency_code, type: string }
+      - { name: created_at, sql: created_at, type: time }
+      - { name: decided_at, sql: decided_at, type: time }
+    measures:
+      - { name: count, type: count }
+      - { name: amount, sql: amount, type: sum }
+      - name: hours_to_decide
+        title: Hours to decide (median)
+        type: number
+        sql: "percentile_cont(0.5) WITHIN GROUP (ORDER BY EXTRACT(EPOCH FROM ({CUBE}.decided_at - {CUBE}.created_at)) / 3600)"

@@ -1,0 +1,8 @@
+{
+	"$comment": "Called by name (the Fulfillment Process, staff's choice on Fulfillment failed) with {fulfillmentId, locationId}.",
+	"id": "5a3f0a8e-0011-4c6e-9a51-000000000018",
+	"name": "commerce.fulfillment_reroute",
+	"description": "Ship a fulfillment's lines from another location: a new fulfillment there, the old one canceled",
+	"engine": "sql",
+	"script": "fulfillment-reroute.sql"
+}

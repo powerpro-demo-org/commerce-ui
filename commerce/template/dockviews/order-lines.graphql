@@ -1,0 +1,14 @@
+query OrderLines($order_id: UUID!) {
+  order_line_itemCollection(filter: { order_id: { eq: $order_id } }, orderBy: [{ created_at: AscNullsLast }]) {
+    edges {
+      node {
+        id
+        product_title
+        variant_title
+        sku
+        quantity
+        unit_price
+      }
+    }
+  }
+}

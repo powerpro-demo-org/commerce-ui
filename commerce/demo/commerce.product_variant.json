@@ -1,0 +1,68 @@
+[
+	{
+		"id": "1482e83d-fb9d-4980-82b6-0e68845ac3ed",
+		"product_id": "ef37a5d4-1ed9-467e-81d9-0ff23250aef8",
+		"title": "L",
+		"sku": "TEE-L",
+		"variant_rank": 2,
+		"options": {
+			"Size": "L"
+		}
+	},
+	{
+		"id": "82644917-7379-458a-a98e-47b739186d2d",
+		"product_id": "ef37a5d4-1ed9-467e-81d9-0ff23250aef8",
+		"title": "M",
+		"sku": "TEE-M",
+		"variant_rank": 1,
+		"options": {
+			"Size": "M"
+		}
+	},
+	{
+		"id": "69e134f4-175d-4dbc-a651-6890e8815c14",
+		"product_id": "ef37a5d4-1ed9-467e-81d9-0ff23250aef8",
+		"title": "S",
+		"sku": "TEE-S",
+		"variant_rank": 0,
+		"options": {
+			"Size": "S"
+		}
+	},
+	{
+		"id": "f08ef9f6-e6c5-4a1f-ba72-2a22ed43c296",
+		"product_id": "800c2a2b-01b6-4341-84a9-0d0727dd79b6",
+		"title": "One size",
+		"sku": "TOTE-1",
+		"variant_rank": 0,
+		"options": {}
+	},
+	{
+		"id": "53c6e7bb-942f-4086-9ae1-eadd22a921fa",
+		"product_id": "5b89b61b-00b4-4ec0-91af-db782bec3630",
+		"title": "Grey",
+		"sku": "HOOD-GRY",
+		"variant_rank": 1,
+		"options": {
+			"Color": "Grey"
+		}
+	},
+	{
+		"id": "923e4125-409f-41e2-83d7-e1df22262b96",
+		"product_id": "5b89b61b-00b4-4ec0-91af-db782bec3630",
+		"title": "Black",
+		"sku": "HOOD-BLK",
+		"variant_rank": 0,
+		"options": {
+			"Color": "Black"
+		}
+	},
+	{
+		"id": "85dd93f4-b8ed-48a8-a61b-9f6f23068689",
+		"product_id": "6dfb5470-bbbe-4b14-9513-b4f273a3f23f",
+		"title": "Only",
+		"sku": "PROTO-1",
+		"variant_rank": 0,
+		"options": {}
+	}
+]

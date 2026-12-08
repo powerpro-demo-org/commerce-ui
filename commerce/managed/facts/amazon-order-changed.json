@@ -1,0 +1,17 @@
+{
+	"$comment": "Something about an Amazon order changed: emitted by the hourly pull (meta-actions/amazon-orders-pull) for orders not in commerce yet, and by Amazon's push (meta-actions/amazon-notification, TASK-93.6). The one way in: meta-actions/amazon-order-import reads the order and imports it.",
+	"id": "5a3f0a8e-000f-4c6e-9a51-000000000010",
+	"name": "amazon.order_changed",
+	"description": "An Amazon order is new or changed",
+	"kind": "declared",
+	"schema": "commerce",
+	"jsonSchema": {
+		"type": "object",
+		"properties": {
+			"channelId": { "type": "string", "format": "uuid", "description": "The Amazon sales_channel" },
+			"orderId": { "type": "string", "description": "Amazon's order id" },
+			"source": { "type": "string", "enum": ["pull", "push"], "description": "pull: the hourly pull found it; push: Amazon told us" }
+		},
+		"required": ["channelId", "orderId", "source"]
+	}
+}

@@ -1,0 +1,14 @@
+{
+	"$comment": "The shopper asked to cancel (order.cancel_requested_at became set). The Order Process cancels while its cancel window is open.",
+	"id": "5a3f0a8e-000f-4c6e-9a51-000000000002",
+	"name": "order.cancel_requested",
+	"description": "The shopper asked to cancel",
+	"kind": "row",
+	"table": "commerce.order",
+	"operations": [
+		"UPDATE"
+	],
+	"changedColumns": [
+		"cancel_requested_at"
+	]
+}

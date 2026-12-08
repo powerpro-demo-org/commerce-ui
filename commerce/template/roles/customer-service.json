@@ -1,0 +1,9 @@
+{
+	"$comment": "Staff who answer shoppers (\"Orders desk\", \"Customers\"). They see orders and ask for refunds; Finance decides. Add people with user_role.",
+	"id": "5a3f0a8e-000d-4c6e-9a51-000000000004",
+	"name": "Customer service",
+	"description": "Answer shoppers: orders, cancel requests, refund requests",
+	"portals": [
+		"operations"
+	]
+}

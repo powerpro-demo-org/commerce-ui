@@ -1,0 +1,14 @@
+[
+	{
+		"id": "ffe4f0d8-b739-4c9b-a40f-aba341c5dd0e",
+		"name": "Main warehouse",
+		"cutoff_time": "14:00:00",
+		"timezone": "America/Los_Angeles"
+	},
+	{
+		"id": "2ebf1fd0-a353-46ae-a92c-dd29072cdeee",
+		"name": "East warehouse",
+		"cutoff_time": "16:00:00",
+		"timezone": "America/New_York"
+	}
+]

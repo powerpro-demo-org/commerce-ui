@@ -1,0 +1,8 @@
+{
+	"$comment": "Called by name with {checkoutSessionId}: the received fact stripe.checkout_completed (commerce.stripe_checkout_completed), and the storefront's return from Stripe (A5.5). Reads the session from Stripe, places the order in SQL, releases an authorization no order took.",
+	"id": "5a3f0a8e-0011-4c6e-9a51-00000000001d",
+	"name": "commerce.stripe_checkout_session_complete",
+	"description": "Place the order a paid Stripe Checkout Session pays for",
+	"engine": "js",
+	"script": "stripe-checkout-session-complete.js"
+}

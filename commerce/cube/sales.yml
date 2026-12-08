@@ -1,0 +1,39 @@
+# Sales: commerce.v_order_sales, one row per order placed and not canceled, the definition the boards' Sales by
+# channel table adds up too. A chart sums these rows; clicking it opens the rows themselves (drill_members): the
+# orders behind the number. id is public: a drill-down's rows open the Order card by it. Days are UTC, as the view's.
+# Money only adds up within a currency: filter or group by currency_code.
+cubes:
+  - name: sales
+    sql: >
+      SELECT id, display_id, placed_at, day, channel_name, channel_kind::text AS channel_kind, source, currency_code,
+             items, gross, refunded, fees, net
+      FROM commerce.v_order_sales
+    dimensions:
+      - { name: id, sql: id, type: string, primary_key: true, public: true }
+      - { name: display_id, title: Order, sql: display_id, type: number }
+      - { name: placed_at, title: Placed, sql: placed_at, type: time }
+      - { name: day, sql: day, type: time }
+      - { name: date, title: Day, sql: "day::text", type: string }
+      - { name: channel_name, title: Channel, sql: channel_name, type: string }
+      - { name: channel_kind, title: Channel kind, sql: channel_kind, type: string }
+      - { name: source, sql: source, type: string }
+      - { name: currency_code, title: Currency, sql: currency_code, type: string }
+      - { name: order_gross, title: Total, sql: gross, type: number }
+      - { name: order_net, title: Net, sql: net, type: number }
+    measures:
+      - name: orders
+        type: count
+        drill_members: [display_id, placed_at, channel_name, currency_code, order_gross, order_net]
+      - { name: items, sql: items, type: sum }
+      - name: gross
+        sql: gross
+        type: sum
+        drill_members: [display_id, placed_at, channel_name, currency_code, order_gross]
+      - { name: refunded, sql: refunded, type: sum }
+      - { name: aov, title: Average order, sql: "{CUBE.gross} / NULLIF({CUBE.orders}, 0)", type: number }
+      - { name: refund_rate, title: Refund rate, sql: "{CUBE.refunded} / NULLIF({CUBE.gross}, 0)", type: number }
+      - { name: fees, sql: fees, type: sum }
+      - name: net
+        sql: net
+        type: sum
+        drill_members: [display_id, placed_at, channel_name, currency_code, order_net]

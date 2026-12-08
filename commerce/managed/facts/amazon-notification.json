@@ -1,0 +1,43 @@
+{
+	"$comment": "Amazon pushed an ORDER_CHANGE notification (through the org's SQS queue and EventBridge Pipe, which wraps its body as {notification}). Its sql action turns one for an order commerce doesn't have yet into amazon.order_changed {source: push}.",
+	"id": "5a3f0a8e-000f-4c6e-9a51-000000000015",
+	"name": "amazon.notification",
+	"description": "Amazon: an order's status changed",
+	"kind": "received",
+	"schema": "commerce",
+	"endpoint": "amazon_sp_api/notifications",
+	"filter": { "notification": { "NotificationType": "ORDER_CHANGE" } },
+	"jsonSchema": {
+		"type": "object",
+		"required": ["notification"],
+		"properties": {
+			"notification": {
+				"type": "object",
+				"required": ["NotificationType", "Payload", "NotificationMetadata"],
+				"properties": {
+					"NotificationType": { "type": "string" },
+					"Payload": {
+						"type": "object",
+						"required": ["OrderChangeNotification"],
+						"properties": {
+							"OrderChangeNotification": {
+								"type": "object",
+								"required": ["AmazonOrderId", "Summary"],
+								"properties": {
+									"AmazonOrderId": { "type": "string" },
+									"SellerId": { "type": "string" },
+									"Summary": {
+										"type": "object",
+										"required": ["MarketplaceId", "OrderStatus"],
+										"properties": { "MarketplaceId": { "type": "string" }, "OrderStatus": { "type": "string", "description": "Pending, Unshipped, PartiallyShipped, Shipped, Canceled, ..." } }
+									}
+								}
+							}
+						}
+					},
+					"NotificationMetadata": { "type": "object", "required": ["NotificationId"], "properties": { "NotificationId": { "type": "string" } } }
+				}
+			}
+		}
+	}
+}

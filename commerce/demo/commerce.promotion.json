@@ -1,0 +1,38 @@
+[
+	{
+		"id": "1436919b-7a41-4532-9ff0-5adb5b6fc968",
+		"code": "SAVE10",
+		"status": "active",
+		"is_automatic": false,
+		"limit": null,
+		"used": 0,
+		"campaign_id": null
+	},
+	{
+		"id": "1092f3c7-9887-4820-84ee-880306f9a322",
+		"code": "FREESHIP",
+		"status": "active",
+		"is_automatic": true,
+		"limit": null,
+		"used": 0,
+		"campaign_id": null
+	},
+	{
+		"id": "8129baa2-683f-4983-b6bb-c19899b9bdf8",
+		"code": "MAXED",
+		"status": "active",
+		"is_automatic": false,
+		"limit": 1,
+		"used": 1,
+		"campaign_id": null
+	},
+	{
+		"id": "faa6348b-b463-4afb-9078-94f37c26f410",
+		"code": "SUMMER",
+		"status": "active",
+		"is_automatic": false,
+		"limit": null,
+		"used": 0,
+		"campaign_id": "1c7bf0a5-c8c1-404d-a297-a8836703f267"
+	}
+]

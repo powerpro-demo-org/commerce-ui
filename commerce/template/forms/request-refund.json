@@ -1,0 +1,18 @@
+{
+	"$comment": "\"Orders\" row button: staff ask to give money back. No money moves here: commerce records the refund request (refusing more than is left, or a marketplace order) and the Refund Process takes it from there -- approval in \"Refund tasks\", then the refund and the shopper's email.",
+	"id": "5a3f0a8e-000a-4c6e-9a51-000000000019",
+	"title": "Request refund",
+	"description": "Order: ask to refund part or all of what was paid",
+	"table": "commerce.order",
+	"dialog": {
+		"id": "5a3f0a8e-000b-4c6e-9a51-000000000056",
+		"title": "Request a refund",
+		"description": "Goes to Finance first (\"Refund tasks\"); the money moves once one approves it."
+	},
+	"fields": [
+		{ "id": "5a3f0a8e-000b-4c6e-9a51-000000000057", "type": "textInput", "name": "refund_amount", "label": "Amount", "placeholder": "12.50", "required": true },
+		{ "id": "5a3f0a8e-000b-4c6e-9a51-000000000058", "type": "selectionField", "name": "refund_reason", "label": "Reason", "required": true, "options": { "manual": [{ "label": "Damaged", "value": "damaged" }, { "label": "Wrong item", "value": "wrong_item" }, { "label": "Not as described", "value": "not_as_described" }, { "label": "Arrived late", "value": "late" }, { "label": "Changed mind", "value": "changed_mind" }, { "label": "Other", "value": "other" }] } },
+		{ "id": "5a3f0a8e-000b-4c6e-9a51-000000000059", "type": "textarea", "name": "refund_note", "label": "Note: what happened", "dataType": "plain-text" }
+	],
+	"button": { "id": "5a3f0a8e-000b-4c6e-9a51-00000000005a", "label": "Request refund", "script": "request-refund.js" }
+}

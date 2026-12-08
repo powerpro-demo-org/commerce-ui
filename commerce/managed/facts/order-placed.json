@@ -1,0 +1,17 @@
+{
+	"$comment": "An order was placed: draft -> pending (a storefront checkout, a marketplace import). Starts the Order Process; its stock is reserved in the same transaction (meta-actions/reserve-on-placed).",
+	"id": "5a3f0a8e-000f-4c6e-9a51-000000000001",
+	"name": "order.placed",
+	"description": "An order was placed",
+	"kind": "row",
+	"table": "commerce.order",
+	"operations": [
+		"UPDATE"
+	],
+	"changedColumns": [
+		"status"
+	],
+	"filter": {
+		"status": "pending"
+	}
+}

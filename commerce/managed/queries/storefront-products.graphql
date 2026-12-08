@@ -1,0 +1,3 @@
+query StorefrontProducts($regionId: UUID, $countryCode: String, $limit: Int, $offset: Int) {
+  store_products(p_region_id: $regionId, p_country_code: $countryCode, p_limit: $limit, p_offset: $offset)
+}

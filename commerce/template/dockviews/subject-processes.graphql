@@ -1,0 +1,20 @@
+query SubjectProcesses($row_id: UUID!) {
+  bpmn_instanceCollection(
+    filter: { row_id: { eq: $row_id } }
+    orderBy: [{ created_at: AscNullsLast }]
+    first: 100
+  ) {
+    edges {
+      node {
+        bpmn {
+          name
+        }
+        status
+        created_at
+        updated_at
+        id
+        bpmn_version_id
+      }
+    }
+  }
+}

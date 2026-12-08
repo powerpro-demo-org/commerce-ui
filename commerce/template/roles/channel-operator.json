@@ -1,0 +1,9 @@
+{
+	"$comment": "Staff who run the marketplace accounts (\"Channel health\", \"Catalog & stock\", \"Orders desk\", \"Sales overview\"): keep each channel inside its limits, stop selling what is gone. Add people with user_role.",
+	"id": "5a3f0a8e-000d-4c6e-9a51-000000000006",
+	"name": "Channel operator",
+	"description": "Run the sales channels: their limits, their listings, their orders",
+	"portals": [
+		"operations"
+	]
+}

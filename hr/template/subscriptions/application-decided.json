@@ -1,0 +1,13 @@
+{
+	"$comment": "The applicant hears when HR decides their application. Offered to everyone, but readersOnly: only who may read the row -- the applicant (hr.role_application's RLS) -- is told.",
+	"id": "6c2b9e40-0013-4c6e-9a51-000000000001",
+	"name": "Application decided",
+	"description": "HR approved or rejected your role application",
+	"fact": "6c2b9e40-000f-4c6e-9a51-000000000002",
+	"roles": ["Everyone"],
+	"readersOnly": true,
+	"default": "on",
+	"title": "Your role application was {{ event.status }}",
+	"body": "application-decided.md",
+	"board": "6c2b9e40-0006-4c6e-9a51-000000000001"
+}

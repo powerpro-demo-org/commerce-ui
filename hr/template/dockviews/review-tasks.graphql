@@ -1,0 +1,10 @@
+# Review application tasks waiting for HR, oldest first; Open opens the task's form.
+query ReviewTasks {
+  bpmn_user_task_inboxCollection(
+    filter: { form_definition_id: { eq: "6c2b9e40-000a-4c6e-9a51-000000000002" }, status: { in: ["Waiting", "Claimed"] } }
+    orderBy: [{ created_at: AscNullsLast }]
+    first: 100
+  ) {
+    edges { node { id name status created_at form_definition_id bpmn_instance_id bpmn_instance_step_id bpmn_instance { bpmn_version_id } } }
+  }
+}

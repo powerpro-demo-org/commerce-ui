@@ -1,0 +1,18 @@
+{
+	"$comment": "\"Channel health\" row button on a channel: what it promises buyers (handling days, its order cut-off and timezone) and the limits it holds us to. ship_by of its next orders follows; orders already placed keep theirs.",
+	"id": "5a3f0a8e-000a-4c6e-9a51-00000000001e",
+	"title": "Channel settings",
+	"description": "Sales channel: handling time, cut-off, its limits, active",
+	"table": "commerce.sales_channel",
+	"dialog": { "id": "5a3f0a8e-000b-4c6e-9a51-0000000000aa", "title": "Channel settings", "description": "Limits are fractions (0.04 = 4%); leave one empty when the channel has none. New orders take the handling days and cut-off; placed ones keep their ship-by." },
+	"fields": [
+		{ "id": "5a3f0a8e-000b-4c6e-9a51-0000000000ab", "type": "textInput", "name": "handling_days", "label": "Handling days (working days to ship)", "placeholder": "1", "required": true },
+		{ "id": "5a3f0a8e-000b-4c6e-9a51-0000000000ac", "type": "textInput", "name": "order_cutoff_time", "label": "Order cut-off (later orders count from the next working day)", "placeholder": "14:00" },
+		{ "id": "5a3f0a8e-000b-4c6e-9a51-0000000000ad", "type": "textInput", "name": "timezone", "label": "Timezone of the cut-off", "placeholder": "America/Los_Angeles" },
+		{ "id": "5a3f0a8e-000b-4c6e-9a51-0000000000ae", "type": "textInput", "name": "late_ship_limit", "label": "Late ship limit (at most)", "placeholder": "0.04" },
+		{ "id": "5a3f0a8e-000b-4c6e-9a51-0000000000af", "type": "textInput", "name": "valid_tracking_min", "label": "Valid tracking (at least)", "placeholder": "0.95" },
+		{ "id": "5a3f0a8e-000b-4c6e-9a51-0000000000b0", "type": "textInput", "name": "seller_cancel_limit", "label": "Seller cancel limit (at most)", "placeholder": "0.025" },
+		{ "id": "5a3f0a8e-000b-4c6e-9a51-0000000000b1", "type": "selectionField", "name": "is_active", "label": "Active", "required": true, "options": { "manual": [{ "label": "Active: sells, counted on the boards", "value": "true" }, { "label": "Paused", "value": "false" }] } }
+	],
+	"button": { "id": "5a3f0a8e-000b-4c6e-9a51-0000000000b2", "label": "Save", "script": "channel-settings.js" }
+}

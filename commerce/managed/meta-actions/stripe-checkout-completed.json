@@ -1,0 +1,9 @@
+{
+	"$comment": "An external read then commerce's checkout (engine js): after commit, retried on outages; placing the order is idempotent on the cart.",
+	"id": "5a3f0a8e-0011-4c6e-9a51-000000000010",
+	"name": "commerce.stripe_checkout_completed",
+	"description": "Place the order of a paid Stripe Checkout Session",
+	"fact": "5a3f0a8e-000f-4c6e-9a51-000000000012",
+	"engine": "js",
+	"script": "stripe-checkout-completed.js"
+}

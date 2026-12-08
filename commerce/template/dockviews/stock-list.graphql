@@ -1,0 +1,6 @@
+# Stock levels (item x location) matching $where (each drill-down says which), fewest days of cover first.
+query StockList($where: v_inventory_levelFilter) {
+  v_inventory_levelCollection(filter: $where, orderBy: [{ days_of_cover: AscNullsFirst }], first: 100) {
+    edges { node { id stocked_quantity reserved_quantity available_quantity incoming_quantity reorder_point avg_daily_sales days_of_cover inventory_item { sku title } location { name } } }
+  }
+}

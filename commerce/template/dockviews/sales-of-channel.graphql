@@ -1,0 +1,5 @@
+query SalesOfChannel($channel: String!) {
+  cube(where: { sales: { channel_name: { equals: $channel }, currency_code: { equals: "usd" }, day: { inDateRange: "from 29 days ago to now" } } }, orderBy: { sales: { placed_at: desc } }) {
+    sales { order_id: id display_id placed_at { value } channel_name source currency_code order_gross order_net }
+  }
+}

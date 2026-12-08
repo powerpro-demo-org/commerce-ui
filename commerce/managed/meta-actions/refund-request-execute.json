@@ -1,0 +1,8 @@
+{
+	"$comment": "Called by name (the Refund Process, the Order Process's refund in full) with {refundRequestId}: a provider call (engine js) between two writes; idempotent on the refund row.",
+	"id": "5a3f0a8e-0011-4c6e-9a51-00000000001c",
+	"name": "commerce.refund_request_execute",
+	"description": "Carry an approved refund request out at the payment provider",
+	"engine": "js",
+	"script": "refund-request-execute.js"
+}

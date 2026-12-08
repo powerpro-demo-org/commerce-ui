@@ -1,0 +1,17 @@
+{
+	"$comment": "Its order canceled, or rerouted. The stock it held is freed (meta-actions/fulfillment-on-canceled).",
+	"id": "5a3f0a8e-000f-4c6e-9a51-00000000000b",
+	"name": "fulfillment.canceled",
+	"description": "The fulfillment was canceled",
+	"kind": "row",
+	"table": "commerce.fulfillment",
+	"operations": [
+		"UPDATE"
+	],
+	"changedColumns": [
+		"status"
+	],
+	"filter": {
+		"status": "canceled"
+	}
+}

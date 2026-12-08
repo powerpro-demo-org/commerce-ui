@@ -1,0 +1,18 @@
+{
+	"$comment": "Written succeeded or pending -> succeeded. The ledger gets its - (meta-actions/refund-on-succeeded).",
+	"id": "5a3f0a8e-000f-4c6e-9a51-00000000000d",
+	"name": "refund.succeeded",
+	"description": "A refund succeeded",
+	"kind": "row",
+	"table": "commerce.payment_refund",
+	"operations": [
+		"INSERT",
+		"UPDATE"
+	],
+	"changedColumns": [
+		"status"
+	],
+	"filter": {
+		"status": "succeeded"
+	}
+}

@@ -1,0 +1,24 @@
+# One row per customer who ever ordered: how many orders (bucketed), and in the last 90 days its orders and refund requests.
+# Repeat rate = customers with 2+ orders in 90 days / those with any. No names, no emails.
+cubes:
+  - name: customer_stats
+    sql: >
+      SELECT o.customer_id AS id, count(*) AS orders,
+             count(*) FILTER (WHERE o.placed_at >= now() - interval '90 days') AS orders_90d,
+             (SELECT count(*) FROM commerce.refund_request r JOIN commerce."order" ro ON ro.id = r.order_id
+               WHERE ro.customer_id = o.customer_id AND r.created_at >= now() - interval '90 days') AS refunds_90d
+      FROM commerce."order" o
+      WHERE o.customer_id IS NOT NULL AND o.status NOT IN ('draft', 'canceled')
+      GROUP BY o.customer_id
+    dimensions:
+      - { name: id, sql: id, type: string, primary_key: true }
+      - name: orders_bucket
+        title: Orders
+        type: string
+        sql: "CASE WHEN orders = 1 THEN '1' WHEN orders = 2 THEN '2' WHEN orders <= 5 THEN '3-5' ELSE '6+' END"
+    measures:
+      - { name: count, title: Customers, type: count }
+      - { name: active_90d, type: count, filters: [{ sql: "{CUBE}.orders_90d >= 1" }] }
+      - { name: repeat_90d, type: count, filters: [{ sql: "{CUBE}.orders_90d >= 2" }] }
+      - { name: repeat_rate, title: "Repeat rate, 90 days", sql: "{CUBE.repeat_90d}::numeric / NULLIF({CUBE.active_90d}, 0)", type: number }
+      - { name: high_refund, title: High refund customers, type: count, filters: [{ sql: "{CUBE}.refunds_90d >= 3" }] }

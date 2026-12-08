@@ -1,0 +1,17 @@
+query OrderRefundRequests($order_id: UUID!) {
+  refund_requestCollection(filter: { order_id: { eq: $order_id } }, orderBy: [{ created_at: AscNullsLast }]) {
+    edges {
+      node {
+        id
+        amount
+        reason
+        status
+        refund {
+          status
+          failure
+        }
+        created_at
+      }
+    }
+  }
+}

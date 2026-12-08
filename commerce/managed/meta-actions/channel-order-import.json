@@ -1,0 +1,8 @@
+{
+	"$comment": "Called by name (public.meta_action_call) with {channelId, input}: a marketplace's order, normalized by its adapter (OMS O4/O5). The other way an order is captured; cart-complete is the first (OMS core D5).",
+	"id": "5a3f0a8e-0011-4c6e-9a51-000000000009",
+	"name": "commerce.channel_order_import",
+	"description": "Record an order a marketplace took: draft, its lines as charged, then pending",
+	"engine": "sql",
+	"script": "channel-order-import.sql"
+}

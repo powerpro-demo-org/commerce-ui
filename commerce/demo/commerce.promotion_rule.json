@@ -1,0 +1,12 @@
+[
+	{
+		"id": "b83b7081-fc71-404f-bcdd-500251c5222c",
+		"promotion_id": "1092f3c7-9887-4820-84ee-880306f9a322",
+		"scope": "eligibility",
+		"attribute": "order_total",
+		"operator": "gte",
+		"values": [
+			"50"
+		]
+	}
+]

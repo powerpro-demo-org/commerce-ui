@@ -1,0 +1,10 @@
+{
+	"$comment": "The HR app (TASK-85): people apply for roles. A role takes applications when it names an application form and an approval process (public.role, set in Access › Role); HR reviews in the process and public.role_grant adds the applicant. Who may apply for a role (the roles they must already hold) is HR's: hr.role_policy + hr.role_requirement. schema/ is its Postgres schema; managed/ the rules and facts other content binds to; template/ the forms, process, boards and subscription each org copies once and changes. Design: backlog/docs/designs/2026-11-24-role-applications/. Install: pnpm tsx ../platform/tools/supabase/apps/install.mjs hr --target local.",
+	"id": "hr",
+	"version": "0.1.0",
+	"name": "HR",
+	"description": "Role applications: who may apply for a role, the application, HR's review",
+	"icon": "users",
+	"schema": "hr",
+	"requires": { "apps": ["platform"] }
+}

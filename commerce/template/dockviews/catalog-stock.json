@@ -1,0 +1,1084 @@
+{
+	"$comment": "\"Catalog & stock\" (TASK-83): keep what sells in stock, reorder in time, stop selling what is gone. Live, per item and location (Platform, v_inventory_level): out of stock while it sells, reorder now (below its reorder point, or under 14 days of cover -- supplier lead time + safety days, the summary query's $days), oversold, stock incoming; days of cover in buckets. Each list's Edit sets what was counted, what is incoming and the reorder point. Top sellers (Cube).",
+	"id": "5a3f0a8e-0006-4c6e-9a51-000000000104",
+	"name": "Catalog & stock",
+	"description": "Keep what sells in stock, reorder in time, stop selling what is gone",
+	"roles": [
+		{
+			"id": "5a3f0a8e-0009-4c6e-9a51-00000000006b",
+			"role": "Owner / manager"
+		},
+		{
+			"id": "5a3f0a8e-0009-4c6e-9a51-00000000006c",
+			"role": "Channel operator"
+		},
+		{
+			"id": "5a3f0a8e-0009-4c6e-9a51-00000000006d",
+			"role": "Fulfillment"
+		},
+		{
+			"id": "5a3f0a8e-0009-4c6e-9a51-00000000006e",
+			"role": "Purchasing"
+		}
+	],
+	"layout": [
+		{
+			"panels": [
+				"5a3f0a8e-0008-4c6e-9a51-000000000071"
+			],
+			"height": 1
+		},
+		{
+			"panels": [
+				"5a3f0a8e-0008-4c6e-9a51-000000000072",
+				"5a3f0a8e-0008-4c6e-9a51-000000000073"
+			],
+			"height": 3
+		}
+	],
+	"panels": [
+		{
+			"id": "5a3f0a8e-0008-4c6e-9a51-000000000071",
+			"name": "Summary",
+			"componentKey": "Stat",
+			"query": {
+				"id": "5a3f0a8e-0007-4c6e-9a51-0000000001e1",
+				"name": "Catalog & stock: summary",
+				"description": "Out of stock while selling, to reorder, oversold, with stock incoming -- live, per item and location",
+				"table": "commerce.v_inventory_level",
+				"graphql": "catalog-summary.graphql",
+				"variables": {
+					"days": "14"
+				}
+			},
+			"stats": [
+				{
+					"id": "out",
+					"title": "Out of stock, still selling",
+					"value": "outSelling.totalCount",
+					"drilldown": "5a3f0a8e-0007-4c6e-9a51-0000000001dd",
+					"alertWhen": "positive"
+				},
+				{
+					"id": "reorder",
+					"title": "Reorder now",
+					"value": "reorder.totalCount",
+					"drilldown": "5a3f0a8e-0007-4c6e-9a51-0000000001de",
+					"alertWhen": "positive"
+				},
+				{
+					"id": "oversold",
+					"title": "Oversold",
+					"value": "oversold.totalCount",
+					"drilldown": "5a3f0a8e-0007-4c6e-9a51-0000000001df",
+					"alertWhen": "positive"
+				},
+				{
+					"id": "incoming",
+					"title": "Items with stock incoming",
+					"value": "incoming.totalCount",
+					"drilldown": "5a3f0a8e-0007-4c6e-9a51-0000000001e0"
+				}
+			],
+			"drilldowns": [
+				{
+					"layout": "sheet",
+					"query": {
+						"id": "5a3f0a8e-0007-4c6e-9a51-0000000001dd",
+						"name": "Out of stock, still selling",
+						"description": "Sells here, nothing available",
+						"table": "commerce.v_inventory_level",
+						"graphql": "stock-list.graphql",
+						"variables": {
+							"where": {
+								"avg_daily_sales": {
+									"gt": "0"
+								},
+								"available_quantity": {
+									"lte": 0
+								}
+							}
+						}
+					},
+					"columns": [
+						{
+							"id": "sku",
+							"title": "SKU",
+							"type": "text",
+							"dataKey": "inventory_item.sku"
+						},
+						{
+							"id": "title",
+							"title": "Item",
+							"type": "text",
+							"dataKey": "inventory_item.title"
+						},
+						{
+							"id": "location",
+							"title": "Location",
+							"type": "text",
+							"dataKey": "location.name"
+						},
+						{
+							"id": "stocked_quantity",
+							"title": "Stocked",
+							"type": "int4"
+						},
+						{
+							"id": "reserved_quantity",
+							"title": "Held",
+							"type": "int4"
+						},
+						{
+							"id": "available_quantity",
+							"title": "Available",
+							"type": "int4"
+						},
+						{
+							"id": "incoming_quantity",
+							"title": "Incoming",
+							"type": "int4"
+						},
+						{
+							"id": "reorder_point",
+							"title": "Reorder point",
+							"type": "int4"
+						},
+						{
+							"id": "avg_daily_sales",
+							"title": "Sold a day",
+							"type": "numeric"
+						},
+						{
+							"id": "days_of_cover",
+							"title": "Days of cover",
+							"type": "numeric"
+						}
+					],
+					"customColumns": [
+						{
+							"id": "edit",
+							"title": "Edit",
+							"value": "Edit",
+							"display": "button",
+							"onClick": {
+								"kind": "open-form",
+								"formId": "5a3f0a8e-000a-4c6e-9a51-00000000001f",
+								"seedRow": true
+							}
+						}
+					]
+				},
+				{
+					"layout": "sheet",
+					"query": {
+						"id": "5a3f0a8e-0007-4c6e-9a51-0000000001de",
+						"name": "Reorder now",
+						"description": "Below its reorder point, or fewer than 14 days of cover when it has none",
+						"table": "commerce.v_inventory_level",
+						"graphql": "stock-list.graphql",
+						"variables": {
+							"where": {
+								"or": [
+									{
+										"below_reorder_point": {
+											"eq": true
+										}
+									},
+									{
+										"and": [
+											{
+												"reorder_point": {
+													"is": "NULL"
+												}
+											},
+											{
+												"days_of_cover": {
+													"lt": "14"
+												}
+											}
+										]
+									}
+								]
+							}
+						}
+					},
+					"columns": [
+						{
+							"id": "sku",
+							"title": "SKU",
+							"type": "text",
+							"dataKey": "inventory_item.sku"
+						},
+						{
+							"id": "title",
+							"title": "Item",
+							"type": "text",
+							"dataKey": "inventory_item.title"
+						},
+						{
+							"id": "location",
+							"title": "Location",
+							"type": "text",
+							"dataKey": "location.name"
+						},
+						{
+							"id": "stocked_quantity",
+							"title": "Stocked",
+							"type": "int4"
+						},
+						{
+							"id": "reserved_quantity",
+							"title": "Held",
+							"type": "int4"
+						},
+						{
+							"id": "available_quantity",
+							"title": "Available",
+							"type": "int4"
+						},
+						{
+							"id": "incoming_quantity",
+							"title": "Incoming",
+							"type": "int4"
+						},
+						{
+							"id": "reorder_point",
+							"title": "Reorder point",
+							"type": "int4"
+						},
+						{
+							"id": "avg_daily_sales",
+							"title": "Sold a day",
+							"type": "numeric"
+						},
+						{
+							"id": "days_of_cover",
+							"title": "Days of cover",
+							"type": "numeric"
+						}
+					],
+					"customColumns": [
+						{
+							"id": "edit",
+							"title": "Edit",
+							"value": "Edit",
+							"display": "button",
+							"onClick": {
+								"kind": "open-form",
+								"formId": "5a3f0a8e-000a-4c6e-9a51-00000000001f",
+								"seedRow": true
+							}
+						}
+					]
+				},
+				{
+					"layout": "sheet",
+					"query": {
+						"id": "5a3f0a8e-0007-4c6e-9a51-0000000001df",
+						"name": "Oversold",
+						"description": "More held for orders than is on the shelf",
+						"table": "commerce.v_inventory_level",
+						"graphql": "stock-list.graphql",
+						"variables": {
+							"where": {
+								"available_quantity": {
+									"lt": 0
+								}
+							}
+						}
+					},
+					"columns": [
+						{
+							"id": "sku",
+							"title": "SKU",
+							"type": "text",
+							"dataKey": "inventory_item.sku"
+						},
+						{
+							"id": "title",
+							"title": "Item",
+							"type": "text",
+							"dataKey": "inventory_item.title"
+						},
+						{
+							"id": "location",
+							"title": "Location",
+							"type": "text",
+							"dataKey": "location.name"
+						},
+						{
+							"id": "stocked_quantity",
+							"title": "Stocked",
+							"type": "int4"
+						},
+						{
+							"id": "reserved_quantity",
+							"title": "Held",
+							"type": "int4"
+						},
+						{
+							"id": "available_quantity",
+							"title": "Available",
+							"type": "int4"
+						},
+						{
+							"id": "incoming_quantity",
+							"title": "Incoming",
+							"type": "int4"
+						},
+						{
+							"id": "reorder_point",
+							"title": "Reorder point",
+							"type": "int4"
+						},
+						{
+							"id": "avg_daily_sales",
+							"title": "Sold a day",
+							"type": "numeric"
+						},
+						{
+							"id": "days_of_cover",
+							"title": "Days of cover",
+							"type": "numeric"
+						}
+					],
+					"customColumns": [
+						{
+							"id": "edit",
+							"title": "Edit",
+							"value": "Edit",
+							"display": "button",
+							"onClick": {
+								"kind": "open-form",
+								"formId": "5a3f0a8e-000a-4c6e-9a51-00000000001f",
+								"seedRow": true
+							}
+						}
+					]
+				},
+				{
+					"layout": "sheet",
+					"query": {
+						"id": "5a3f0a8e-0007-4c6e-9a51-0000000001e0",
+						"name": "Incoming",
+						"description": "Stock on its way (typed in by hand: no purchase orders yet)",
+						"table": "commerce.v_inventory_level",
+						"graphql": "stock-list.graphql",
+						"variables": {
+							"where": {
+								"incoming_quantity": {
+									"gt": 0
+								}
+							}
+						}
+					},
+					"columns": [
+						{
+							"id": "sku",
+							"title": "SKU",
+							"type": "text",
+							"dataKey": "inventory_item.sku"
+						},
+						{
+							"id": "title",
+							"title": "Item",
+							"type": "text",
+							"dataKey": "inventory_item.title"
+						},
+						{
+							"id": "location",
+							"title": "Location",
+							"type": "text",
+							"dataKey": "location.name"
+						},
+						{
+							"id": "stocked_quantity",
+							"title": "Stocked",
+							"type": "int4"
+						},
+						{
+							"id": "reserved_quantity",
+							"title": "Held",
+							"type": "int4"
+						},
+						{
+							"id": "available_quantity",
+							"title": "Available",
+							"type": "int4"
+						},
+						{
+							"id": "incoming_quantity",
+							"title": "Incoming",
+							"type": "int4"
+						},
+						{
+							"id": "reorder_point",
+							"title": "Reorder point",
+							"type": "int4"
+						},
+						{
+							"id": "avg_daily_sales",
+							"title": "Sold a day",
+							"type": "numeric"
+						},
+						{
+							"id": "days_of_cover",
+							"title": "Days of cover",
+							"type": "numeric"
+						}
+					],
+					"customColumns": [
+						{
+							"id": "edit",
+							"title": "Edit",
+							"value": "Edit",
+							"display": "button",
+							"onClick": {
+								"kind": "open-form",
+								"formId": "5a3f0a8e-000a-4c6e-9a51-00000000001f",
+								"seedRow": true
+							}
+						}
+					]
+				}
+			],
+			"panel": {
+				"hideHeader": true
+			},
+			"homeRoles": [
+				"Channel operator",
+				"Purchasing"
+			]
+		},
+		{
+			"id": "5a3f0a8e-0008-4c6e-9a51-000000000072",
+			"name": "Days of cover, items that sell",
+			"componentKey": "XY",
+			"query": {
+				"id": "5a3f0a8e-0007-4c6e-9a51-0000000001e8",
+				"name": "Days of cover",
+				"description": "Items that sell, by days of cover: (stocked + incoming - held) / units a day over 28 days -- live",
+				"table": "commerce.v_inventory_level",
+				"graphql": "days-of-cover.graphql"
+			},
+			"chart": {
+				"values": [
+					{
+						"id": "none",
+						"title": "0",
+						"value": "none.totalCount",
+						"drilldown": "5a3f0a8e-0007-4c6e-9a51-0000000001e2",
+						"tone": "critical"
+					},
+					{
+						"id": "d1to7",
+						"title": "1-7",
+						"value": "d1to7.totalCount",
+						"drilldown": "5a3f0a8e-0007-4c6e-9a51-0000000001e3",
+						"tone": "critical"
+					},
+					{
+						"id": "d8to14",
+						"title": "8-14",
+						"value": "d8to14.totalCount",
+						"drilldown": "5a3f0a8e-0007-4c6e-9a51-0000000001e4",
+						"tone": "warning"
+					},
+					{
+						"id": "d15to30",
+						"title": "15-30",
+						"value": "d15to30.totalCount",
+						"drilldown": "5a3f0a8e-0007-4c6e-9a51-0000000001e5"
+					},
+					{
+						"id": "d31to90",
+						"title": "31-90",
+						"value": "d31to90.totalCount",
+						"drilldown": "5a3f0a8e-0007-4c6e-9a51-0000000001e6"
+					},
+					{
+						"id": "over90",
+						"title": "> 90 (slow)",
+						"value": "over90.totalCount",
+						"drilldown": "5a3f0a8e-0007-4c6e-9a51-0000000001e7",
+						"tone": "warning"
+					}
+				],
+				"series": {
+					"value": {
+						"seriesType": "Bar",
+						"measure": "value",
+						"visible": true,
+						"seriesProps": {
+							"name": "Count"
+						}
+					}
+				}
+			},
+			"drilldowns": [
+				{
+					"layout": "sheet",
+					"query": {
+						"id": "5a3f0a8e-0007-4c6e-9a51-0000000001e2",
+						"name": "0 days of cover",
+						"description": "Items that sell with 0 days of cover",
+						"table": "commerce.v_inventory_level",
+						"graphql": "stock-list.graphql",
+						"variables": {
+							"where": {
+								"avg_daily_sales": {
+									"gt": "0"
+								},
+								"days_of_cover": {
+									"lte": "0"
+								}
+							}
+						}
+					},
+					"columns": [
+						{
+							"id": "sku",
+							"title": "SKU",
+							"type": "text",
+							"dataKey": "inventory_item.sku"
+						},
+						{
+							"id": "title",
+							"title": "Item",
+							"type": "text",
+							"dataKey": "inventory_item.title"
+						},
+						{
+							"id": "location",
+							"title": "Location",
+							"type": "text",
+							"dataKey": "location.name"
+						},
+						{
+							"id": "stocked_quantity",
+							"title": "Stocked",
+							"type": "int4"
+						},
+						{
+							"id": "reserved_quantity",
+							"title": "Held",
+							"type": "int4"
+						},
+						{
+							"id": "available_quantity",
+							"title": "Available",
+							"type": "int4"
+						},
+						{
+							"id": "incoming_quantity",
+							"title": "Incoming",
+							"type": "int4"
+						},
+						{
+							"id": "reorder_point",
+							"title": "Reorder point",
+							"type": "int4"
+						},
+						{
+							"id": "avg_daily_sales",
+							"title": "Sold a day",
+							"type": "numeric"
+						},
+						{
+							"id": "days_of_cover",
+							"title": "Days of cover",
+							"type": "numeric"
+						}
+					],
+					"customColumns": [
+						{
+							"id": "edit",
+							"title": "Edit",
+							"value": "Edit",
+							"display": "button",
+							"onClick": {
+								"kind": "open-form",
+								"formId": "5a3f0a8e-000a-4c6e-9a51-00000000001f",
+								"seedRow": true
+							}
+						}
+					]
+				},
+				{
+					"layout": "sheet",
+					"query": {
+						"id": "5a3f0a8e-0007-4c6e-9a51-0000000001e3",
+						"name": "1-7 days of cover",
+						"description": "Items that sell with 1-7 days of cover",
+						"table": "commerce.v_inventory_level",
+						"graphql": "stock-list.graphql",
+						"variables": {
+							"where": {
+								"avg_daily_sales": {
+									"gt": "0"
+								},
+								"days_of_cover": {
+									"gt": "0",
+									"lte": "7"
+								}
+							}
+						}
+					},
+					"columns": [
+						{
+							"id": "sku",
+							"title": "SKU",
+							"type": "text",
+							"dataKey": "inventory_item.sku"
+						},
+						{
+							"id": "title",
+							"title": "Item",
+							"type": "text",
+							"dataKey": "inventory_item.title"
+						},
+						{
+							"id": "location",
+							"title": "Location",
+							"type": "text",
+							"dataKey": "location.name"
+						},
+						{
+							"id": "stocked_quantity",
+							"title": "Stocked",
+							"type": "int4"
+						},
+						{
+							"id": "reserved_quantity",
+							"title": "Held",
+							"type": "int4"
+						},
+						{
+							"id": "available_quantity",
+							"title": "Available",
+							"type": "int4"
+						},
+						{
+							"id": "incoming_quantity",
+							"title": "Incoming",
+							"type": "int4"
+						},
+						{
+							"id": "reorder_point",
+							"title": "Reorder point",
+							"type": "int4"
+						},
+						{
+							"id": "avg_daily_sales",
+							"title": "Sold a day",
+							"type": "numeric"
+						},
+						{
+							"id": "days_of_cover",
+							"title": "Days of cover",
+							"type": "numeric"
+						}
+					],
+					"customColumns": [
+						{
+							"id": "edit",
+							"title": "Edit",
+							"value": "Edit",
+							"display": "button",
+							"onClick": {
+								"kind": "open-form",
+								"formId": "5a3f0a8e-000a-4c6e-9a51-00000000001f",
+								"seedRow": true
+							}
+						}
+					]
+				},
+				{
+					"layout": "sheet",
+					"query": {
+						"id": "5a3f0a8e-0007-4c6e-9a51-0000000001e4",
+						"name": "8-14 days of cover",
+						"description": "Items that sell with 8-14 days of cover",
+						"table": "commerce.v_inventory_level",
+						"graphql": "stock-list.graphql",
+						"variables": {
+							"where": {
+								"avg_daily_sales": {
+									"gt": "0"
+								},
+								"days_of_cover": {
+									"gt": "7",
+									"lte": "14"
+								}
+							}
+						}
+					},
+					"columns": [
+						{
+							"id": "sku",
+							"title": "SKU",
+							"type": "text",
+							"dataKey": "inventory_item.sku"
+						},
+						{
+							"id": "title",
+							"title": "Item",
+							"type": "text",
+							"dataKey": "inventory_item.title"
+						},
+						{
+							"id": "location",
+							"title": "Location",
+							"type": "text",
+							"dataKey": "location.name"
+						},
+						{
+							"id": "stocked_quantity",
+							"title": "Stocked",
+							"type": "int4"
+						},
+						{
+							"id": "reserved_quantity",
+							"title": "Held",
+							"type": "int4"
+						},
+						{
+							"id": "available_quantity",
+							"title": "Available",
+							"type": "int4"
+						},
+						{
+							"id": "incoming_quantity",
+							"title": "Incoming",
+							"type": "int4"
+						},
+						{
+							"id": "reorder_point",
+							"title": "Reorder point",
+							"type": "int4"
+						},
+						{
+							"id": "avg_daily_sales",
+							"title": "Sold a day",
+							"type": "numeric"
+						},
+						{
+							"id": "days_of_cover",
+							"title": "Days of cover",
+							"type": "numeric"
+						}
+					],
+					"customColumns": [
+						{
+							"id": "edit",
+							"title": "Edit",
+							"value": "Edit",
+							"display": "button",
+							"onClick": {
+								"kind": "open-form",
+								"formId": "5a3f0a8e-000a-4c6e-9a51-00000000001f",
+								"seedRow": true
+							}
+						}
+					]
+				},
+				{
+					"layout": "sheet",
+					"query": {
+						"id": "5a3f0a8e-0007-4c6e-9a51-0000000001e5",
+						"name": "15-30 days of cover",
+						"description": "Items that sell with 15-30 days of cover",
+						"table": "commerce.v_inventory_level",
+						"graphql": "stock-list.graphql",
+						"variables": {
+							"where": {
+								"avg_daily_sales": {
+									"gt": "0"
+								},
+								"days_of_cover": {
+									"gt": "14",
+									"lte": "30"
+								}
+							}
+						}
+					},
+					"columns": [
+						{
+							"id": "sku",
+							"title": "SKU",
+							"type": "text",
+							"dataKey": "inventory_item.sku"
+						},
+						{
+							"id": "title",
+							"title": "Item",
+							"type": "text",
+							"dataKey": "inventory_item.title"
+						},
+						{
+							"id": "location",
+							"title": "Location",
+							"type": "text",
+							"dataKey": "location.name"
+						},
+						{
+							"id": "stocked_quantity",
+							"title": "Stocked",
+							"type": "int4"
+						},
+						{
+							"id": "reserved_quantity",
+							"title": "Held",
+							"type": "int4"
+						},
+						{
+							"id": "available_quantity",
+							"title": "Available",
+							"type": "int4"
+						},
+						{
+							"id": "incoming_quantity",
+							"title": "Incoming",
+							"type": "int4"
+						},
+						{
+							"id": "reorder_point",
+							"title": "Reorder point",
+							"type": "int4"
+						},
+						{
+							"id": "avg_daily_sales",
+							"title": "Sold a day",
+							"type": "numeric"
+						},
+						{
+							"id": "days_of_cover",
+							"title": "Days of cover",
+							"type": "numeric"
+						}
+					],
+					"customColumns": [
+						{
+							"id": "edit",
+							"title": "Edit",
+							"value": "Edit",
+							"display": "button",
+							"onClick": {
+								"kind": "open-form",
+								"formId": "5a3f0a8e-000a-4c6e-9a51-00000000001f",
+								"seedRow": true
+							}
+						}
+					]
+				},
+				{
+					"layout": "sheet",
+					"query": {
+						"id": "5a3f0a8e-0007-4c6e-9a51-0000000001e6",
+						"name": "31-90 days of cover",
+						"description": "Items that sell with 31-90 days of cover",
+						"table": "commerce.v_inventory_level",
+						"graphql": "stock-list.graphql",
+						"variables": {
+							"where": {
+								"avg_daily_sales": {
+									"gt": "0"
+								},
+								"days_of_cover": {
+									"gt": "30",
+									"lte": "90"
+								}
+							}
+						}
+					},
+					"columns": [
+						{
+							"id": "sku",
+							"title": "SKU",
+							"type": "text",
+							"dataKey": "inventory_item.sku"
+						},
+						{
+							"id": "title",
+							"title": "Item",
+							"type": "text",
+							"dataKey": "inventory_item.title"
+						},
+						{
+							"id": "location",
+							"title": "Location",
+							"type": "text",
+							"dataKey": "location.name"
+						},
+						{
+							"id": "stocked_quantity",
+							"title": "Stocked",
+							"type": "int4"
+						},
+						{
+							"id": "reserved_quantity",
+							"title": "Held",
+							"type": "int4"
+						},
+						{
+							"id": "available_quantity",
+							"title": "Available",
+							"type": "int4"
+						},
+						{
+							"id": "incoming_quantity",
+							"title": "Incoming",
+							"type": "int4"
+						},
+						{
+							"id": "reorder_point",
+							"title": "Reorder point",
+							"type": "int4"
+						},
+						{
+							"id": "avg_daily_sales",
+							"title": "Sold a day",
+							"type": "numeric"
+						},
+						{
+							"id": "days_of_cover",
+							"title": "Days of cover",
+							"type": "numeric"
+						}
+					],
+					"customColumns": [
+						{
+							"id": "edit",
+							"title": "Edit",
+							"value": "Edit",
+							"display": "button",
+							"onClick": {
+								"kind": "open-form",
+								"formId": "5a3f0a8e-000a-4c6e-9a51-00000000001f",
+								"seedRow": true
+							}
+						}
+					]
+				},
+				{
+					"layout": "sheet",
+					"query": {
+						"id": "5a3f0a8e-0007-4c6e-9a51-0000000001e7",
+						"name": "> 90 (slow) days of cover",
+						"description": "Items that sell with > 90 (slow) days of cover",
+						"table": "commerce.v_inventory_level",
+						"graphql": "stock-list.graphql",
+						"variables": {
+							"where": {
+								"avg_daily_sales": {
+									"gt": "0"
+								},
+								"days_of_cover": {
+									"gt": "90"
+								}
+							}
+						}
+					},
+					"columns": [
+						{
+							"id": "sku",
+							"title": "SKU",
+							"type": "text",
+							"dataKey": "inventory_item.sku"
+						},
+						{
+							"id": "title",
+							"title": "Item",
+							"type": "text",
+							"dataKey": "inventory_item.title"
+						},
+						{
+							"id": "location",
+							"title": "Location",
+							"type": "text",
+							"dataKey": "location.name"
+						},
+						{
+							"id": "stocked_quantity",
+							"title": "Stocked",
+							"type": "int4"
+						},
+						{
+							"id": "reserved_quantity",
+							"title": "Held",
+							"type": "int4"
+						},
+						{
+							"id": "available_quantity",
+							"title": "Available",
+							"type": "int4"
+						},
+						{
+							"id": "incoming_quantity",
+							"title": "Incoming",
+							"type": "int4"
+						},
+						{
+							"id": "reorder_point",
+							"title": "Reorder point",
+							"type": "int4"
+						},
+						{
+							"id": "avg_daily_sales",
+							"title": "Sold a day",
+							"type": "numeric"
+						},
+						{
+							"id": "days_of_cover",
+							"title": "Days of cover",
+							"type": "numeric"
+						}
+					],
+					"customColumns": [
+						{
+							"id": "edit",
+							"title": "Edit",
+							"value": "Edit",
+							"display": "button",
+							"onClick": {
+								"kind": "open-form",
+								"formId": "5a3f0a8e-000a-4c6e-9a51-00000000001f",
+								"seedRow": true
+							}
+						}
+					]
+				}
+			]
+		},
+		{
+			"id": "5a3f0a8e-0008-4c6e-9a51-000000000073",
+			"name": "Top sellers, 30 days (units)",
+			"componentKey": "XY",
+			"query": {
+				"id": "5a3f0a8e-0007-4c6e-9a51-0000000001e9",
+				"name": "Top sellers",
+				"description": "Units sold per item, orders placed in the last 30 days, the top 10",
+				"engine": "Cube",
+				"connection": "cube",
+				"graphql": "top-sellers.graphql"
+			},
+			"chart": {
+				"dimension": "item_title",
+				"horizontal": true,
+				"xAxis": {},
+				"yAxis": {},
+				"series": {
+					"quantity": {
+						"seriesType": "Bar",
+						"measure": "quantity",
+						"visible": true,
+						"seriesProps": {
+							"name": "Units"
+						}
+					}
+				}
+			}
+		}
+	]
+}

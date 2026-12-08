@@ -1,0 +1,12 @@
+{
+	"$comment": "The refund process's \"Refund failed\" task form: try again, or give up and cancel the request. Its roles come from the node.",
+	"id": "5a3f0a8e-000a-4c6e-9a51-00000000001c",
+	"title": "Resolve refund",
+	"description": "Refund process: retry a failed refund, or give up",
+	"table": "public.bpmn_user_task_inbox",
+	"dialog": {"id": "5a3f0a8e-000b-4c6e-9a51-000000000061", "title": "Resolve the failed refund", "description": "Retry goes back to the refund step. Giving up cancels the request, and no money moves."},
+	"fields": [
+		{"id": "5a3f0a8e-000b-4c6e-9a51-0000000000a6", "type": "selectionField", "name": "decision", "label": "Decision", "required": true, "options": {"manual": [{"label": "Retry", "value": "retry"}, {"label": "Give up", "value": "give_up"}]}}
+	],
+	"button": {"id": "5a3f0a8e-000b-4c6e-9a51-000000000062", "label": "Submit", "script": "resolve-refund.js"}
+}

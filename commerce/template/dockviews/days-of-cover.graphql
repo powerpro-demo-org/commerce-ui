@@ -1,0 +1,9 @@
+# Items that sell, by days of cover: (stocked + incoming - reserved) / units a day over 28 days.
+query DaysOfCover {
+  none: v_inventory_levelCollection(filter: { avg_daily_sales: { gt: "0" }, days_of_cover: { lte: "0" } }) { totalCount }
+  d1to7: v_inventory_levelCollection(filter: { avg_daily_sales: { gt: "0" }, days_of_cover: { gt: "0", lte: "7" } }) { totalCount }
+  d8to14: v_inventory_levelCollection(filter: { avg_daily_sales: { gt: "0" }, days_of_cover: { gt: "7", lte: "14" } }) { totalCount }
+  d15to30: v_inventory_levelCollection(filter: { avg_daily_sales: { gt: "0" }, days_of_cover: { gt: "14", lte: "30" } }) { totalCount }
+  d31to90: v_inventory_levelCollection(filter: { avg_daily_sales: { gt: "0" }, days_of_cover: { gt: "30", lte: "90" } }) { totalCount }
+  over90: v_inventory_levelCollection(filter: { avg_daily_sales: { gt: "0" }, days_of_cover: { gt: "90" } }) { totalCount }
+}

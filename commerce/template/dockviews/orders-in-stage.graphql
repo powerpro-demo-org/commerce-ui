@@ -1,0 +1,6 @@
+# Orders matching $where (each funnel step says which stage), oldest first.
+query OrdersInStage($where: RootWhereInput) {
+  cube(where: $where, orderBy: { orders: { placed_at: asc } }) {
+    orders { order_id: id display_id placed_at { value } channel_name status fulfillment_status }
+  }
+}

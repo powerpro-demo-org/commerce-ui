@@ -1,0 +1,288 @@
+{
+	"$comment": [
+		"The Refund Process (slug refund-process, subject = the commerce.refund_request row): one per staff refund request.",
+		"It starts on the row fact refund.requested (vars.refundRequest = the request row, from the Refund button on \"Orders\"); a",
+		"refund the order process decided itself (canceled in the window) is born approved and never comes here.",
+		"'Approve refund' (user task, \"Refund tasks\", role Finance)",
+		"  -> Record decision (writes the request's status) -> rejected: Rejected | approved: Refund",
+		"  (refundRequests.execute: the money moves here, once; a retry resumes the same refund) -> refunded: Refunded (the",
+		"  shopper hears from the subscription 'Shopper: refunded') | refused by the provider: 'Refund failed' (user task)",
+		"  -> retry: Refund again | give up: Cancel request (writes it canceled) -> Given up.",
+		"v2 (TASK-16): no Load request (it fed reminders that are facts now)."
+	],
+	"id": "5a3f0a8e-0001-4c6e-9a51-000000000003",
+	"name": "Refund Process",
+	"versions": [
+		{
+			"id": "5a3f0a8e-0002-4c6f-9a51-000000000201",
+			"name": "v2",
+			"nodes": [
+				{
+					"id": "5a3f0a8e-0003-4c6f-9a51-000000000800",
+					"name": "Refund requested",
+					"type": "bpmn:startEvent",
+					"at": [
+						40,
+						100
+					],
+					"on": {
+						"fact": "5a3f0a8e-000f-4c6e-9a51-000000000008",
+						"writesAs": "refundRequest"
+					},
+					"scenarios": [
+						{
+							"id": "5a3f0a8e-0005-4c6f-9a51-00000000010a",
+							"name": "partial refund",
+							"answers": [
+								{
+									"kind": "fact",
+									"setup": "refund-process/scenarios/refund-requested.js"
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "5a3f0a8e-0003-4c6f-9a51-000000000802",
+					"name": "Approve refund",
+					"type": "bpmn:userTask",
+					"roles": [
+						{
+							"id": "5a3f0a8e-0012-4c6f-9a51-000000000001",
+							"role": "Finance"
+						}
+					],
+					"at": [
+						170,
+						90
+					],
+					"size": [
+						140,
+						80
+					],
+					"form": "5a3f0a8e-000a-4c6e-9a51-00000000001a",
+					"scenarios": [
+						{
+							"id": "5a3f0a8e-0005-4c6f-9a51-00000000010b",
+							"name": "approve",
+							"answers": [
+								{
+									"kind": "complete",
+									"payload": {
+										"decision": "approve",
+										"decisionNote": "Photos confirm the damage"
+									}
+								}
+							]
+						},
+						{
+							"id": "5a3f0a8e-0005-4c6f-9a51-00000000010c",
+							"name": "reject",
+							"answers": [
+								{
+									"kind": "complete",
+									"payload": {
+										"decision": "reject",
+										"decisionNote": "Outside the return window"
+									}
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "5a3f0a8e-0003-4c6f-9a51-000000000805",
+					"name": "Record decision",
+					"type": "bpmn:scriptTask",
+					"at": [
+						500,
+						100
+					],
+					"script": "refund-process/record-decision.js"
+				},
+				{
+					"id": "5a3f0a8e-0003-4c6f-9a51-000000000806",
+					"name": "Approved?",
+					"type": "bpmn:exclusiveGateway",
+					"at": [
+						640,
+						95
+					]
+				},
+				{
+					"id": "5a3f0a8e-0003-4c6f-9a51-000000000807",
+					"name": "Rejected",
+					"type": "bpmn:endEvent",
+					"at": [
+						660,
+						0
+					]
+				},
+				{
+					"id": "5a3f0a8e-0003-4c6f-9a51-000000000808",
+					"name": "Refund",
+					"type": "bpmn:scriptTask",
+					"at": [
+						760,
+						100
+					],
+					"script": "refund-process/refund.js"
+				},
+				{
+					"id": "5a3f0a8e-0003-4c6f-9a51-000000000809",
+					"name": "Refunded?",
+					"type": "bpmn:exclusiveGateway",
+					"at": [
+						900,
+						95
+					]
+				},
+				{
+					"id": "5a3f0a8e-0003-4c6f-9a51-00000000080b",
+					"name": "Refunded",
+					"type": "bpmn:endEvent",
+					"at": [
+						1160,
+						100
+					]
+				},
+				{
+					"id": "5a3f0a8e-0003-4c6f-9a51-00000000080c",
+					"name": "Refund failed",
+					"type": "bpmn:userTask",
+					"roles": [
+						{
+							"id": "5a3f0a8e-0012-4c6f-9a51-000000000002",
+							"role": "Finance"
+						}
+					],
+					"at": [
+						880,
+						240
+					],
+					"size": [
+						140,
+						80
+					],
+					"form": "5a3f0a8e-000a-4c6e-9a51-00000000001c",
+					"scenarios": [
+						{
+							"id": "5a3f0a8e-0005-4c6f-9a51-00000000010d",
+							"name": "give up",
+							"answers": [
+								{
+									"kind": "complete",
+									"payload": {
+										"decision": "give_up"
+									}
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "5a3f0a8e-0003-4c6f-9a51-00000000080f",
+					"name": "Retry or give up?",
+					"type": "bpmn:exclusiveGateway",
+					"at": [
+						760,
+						255
+					]
+				},
+				{
+					"id": "5a3f0a8e-0003-4c6f-9a51-000000000810",
+					"name": "Cancel request",
+					"type": "bpmn:scriptTask",
+					"at": [
+						620,
+						260
+					],
+					"script": "refund-process/cancel-request.js"
+				},
+				{
+					"id": "5a3f0a8e-0003-4c6f-9a51-000000000811",
+					"name": "Given up",
+					"type": "bpmn:endEvent",
+					"at": [
+						500,
+						260
+					]
+				}
+			],
+			"edges": [
+				{
+					"id": "5a3f0a8e-0004-4c6f-9a51-000000000801",
+					"from": "5a3f0a8e-0003-4c6f-9a51-000000000800",
+					"to": "5a3f0a8e-0003-4c6f-9a51-000000000802"
+				},
+				{
+					"id": "5a3f0a8e-0004-4c6f-9a51-000000000804",
+					"from": "5a3f0a8e-0003-4c6f-9a51-000000000802",
+					"to": "5a3f0a8e-0003-4c6f-9a51-000000000805"
+				},
+				{
+					"id": "5a3f0a8e-0004-4c6f-9a51-000000000805",
+					"from": "5a3f0a8e-0003-4c6f-9a51-000000000805",
+					"to": "5a3f0a8e-0003-4c6f-9a51-000000000806"
+				},
+				{
+					"id": "5a3f0a8e-0004-4c6f-9a51-000000000806",
+					"from": "5a3f0a8e-0003-4c6f-9a51-000000000806",
+					"to": "5a3f0a8e-0003-4c6f-9a51-000000000807",
+					"name": "reject",
+					"condition": "return context.vars.decision !== \"approve\";"
+				},
+				{
+					"id": "5a3f0a8e-0004-4c6f-9a51-000000000807",
+					"from": "5a3f0a8e-0003-4c6f-9a51-000000000806",
+					"to": "5a3f0a8e-0003-4c6f-9a51-000000000808",
+					"name": "approve",
+					"default": true
+				},
+				{
+					"id": "5a3f0a8e-0004-4c6f-9a51-000000000808",
+					"from": "5a3f0a8e-0003-4c6f-9a51-000000000808",
+					"to": "5a3f0a8e-0003-4c6f-9a51-000000000809"
+				},
+				{
+					"id": "5a3f0a8e-0004-4c6f-9a51-000000000809",
+					"from": "5a3f0a8e-0003-4c6f-9a51-000000000809",
+					"to": "5a3f0a8e-0003-4c6f-9a51-00000000080c",
+					"name": "refused",
+					"condition": "return !context.vars.refund?.refunded;"
+				},
+				{
+					"id": "5a3f0a8e-0004-4c6f-9a51-00000000080a",
+					"from": "5a3f0a8e-0003-4c6f-9a51-000000000809",
+					"to": "5a3f0a8e-0003-4c6f-9a51-00000000080b",
+					"name": "refunded",
+					"default": true
+				},
+				{
+					"id": "5a3f0a8e-0004-4c6f-9a51-00000000080e",
+					"from": "5a3f0a8e-0003-4c6f-9a51-00000000080c",
+					"to": "5a3f0a8e-0003-4c6f-9a51-00000000080f"
+				},
+				{
+					"id": "5a3f0a8e-0004-4c6f-9a51-00000000080f",
+					"from": "5a3f0a8e-0003-4c6f-9a51-00000000080f",
+					"to": "5a3f0a8e-0003-4c6f-9a51-000000000810",
+					"name": "give up",
+					"condition": "return context.vars.decision === \"give_up\";"
+				},
+				{
+					"id": "5a3f0a8e-0004-4c6f-9a51-000000000810",
+					"from": "5a3f0a8e-0003-4c6f-9a51-00000000080f",
+					"to": "5a3f0a8e-0003-4c6f-9a51-000000000808",
+					"name": "retry",
+					"default": true
+				},
+				{
+					"id": "5a3f0a8e-0004-4c6f-9a51-000000000811",
+					"from": "5a3f0a8e-0003-4c6f-9a51-000000000810",
+					"to": "5a3f0a8e-0003-4c6f-9a51-000000000811"
+				}
+			]
+		}
+	]
+}

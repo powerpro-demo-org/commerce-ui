@@ -1,0 +1,8 @@
+{
+	"$comment": "Called by the storefront's address actions; no role is granted it.",
+	"id": "5a3f0a8e-0011-4c6e-9a51-000000000030",
+	"name": "commerce.google_address",
+	"description": "Google's postal address in the storefront's address shape",
+	"engine": "js",
+	"script": "google-address.js"
+}

@@ -1,0 +1,6 @@
+# Refund requests waiting for a decision, by how long they have waited.
+query RefundRequestsByAge($dayAgo: Datetime!, $twoDaysAgo: Datetime!) {
+  lt24h: refund_requestCollection(filter: { status: { eq: requested }, created_at: { gte: $dayAgo } }) { totalCount }
+  d1to2: refund_requestCollection(filter: { status: { eq: requested }, created_at: { lt: $dayAgo, gte: $twoDaysAgo } }) { totalCount }
+  gt2d: refund_requestCollection(filter: { status: { eq: requested }, created_at: { lt: $twoDaysAgo } }) { totalCount }
+}

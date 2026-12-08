@@ -1,0 +1,12 @@
+{
+	"$comment": "Customer service hears when a customer asks to cancel an order.",
+	"id": "5a3f0a8e-0013-4c6e-9a51-000000000003",
+	"name": "Cancellation requested",
+	"description": "A customer asked to cancel an order",
+	"fact": "5a3f0a8e-000f-4c6e-9a51-000000000002",
+	"roles": ["Customer service"],
+	"default": "on",
+	"title": "Order {{ event.display_id }}: cancellation requested",
+	"body": "order-cancel-requested.md",
+	"board": "5a3f0a8e-0006-4c6e-9a51-000000000101"
+}

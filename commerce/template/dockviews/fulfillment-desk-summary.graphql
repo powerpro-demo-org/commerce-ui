@@ -1,0 +1,7 @@
+# Fulfillment desk's numbers, live. Due by the next cut-off: each location's own (v_fulfillment_admin.due_by_next_cutoff).
+query FulfillmentDeskSummary($now: Datetime!, $monthAgo: Datetime!) {
+  dueNext: v_fulfillment_adminCollection(filter: { due_by_next_cutoff: { eq: true } }) { totalCount }
+  late: v_fulfillment_adminCollection(filter: { released: { eq: true }, status: { in: [requested, submitted] }, ship_by: { lt: $now } }) { totalCount }
+  failed: v_fulfillment_adminCollection(filter: { status: { eq: failed } }) { totalCount }
+  noTracking: v_fulfillment_adminCollection(filter: { status: { in: [shipped, delivered] }, tracking_number: { is: NULL }, shipped_at: { gte: $monthAgo } }) { totalCount }
+}

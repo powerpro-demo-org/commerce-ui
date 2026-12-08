@@ -1,0 +1,28 @@
+{
+	"$comment": "A role's application form (Access › Role › Application form names it; every role that does lists it here, so one form serves many roles, and an org adds its own per role). Saved as the applicant, so the application is theirs (applicant defaults to public.current_user_id(); the table's RLS refuses anyone else's). Its state machine refuses a role they hold or can't apply for yet, with the roles they lack. Opened from Roles you can join with the clicked role (params.role_id). Everyone may use it: a role's application form is the default role's (public.permission_grant).",
+	"id": "6c2b9e40-000a-4c6e-9a51-000000000001",
+	"title": "Apply for a role",
+	"description": "HR: ask for a role",
+	"type": "table_action",
+	"table": "hr.role_application",
+	"params": { "role_id": "uuid" },
+	"dialog": {
+		"id": "6c2b9e40-000b-4c6e-9a51-000000000001",
+		"title": "Apply for a role",
+		"description": "HR reviews your application. You get a notification when it is decided."
+	},
+	"fields": [
+		{
+			"id": "6c2b9e40-000b-4c6e-9a51-000000000002",
+			"type": "selectionField",
+			"name": "role_id",
+			"label": "Role",
+			"required": true,
+			"default": "return context.params?.role_id;",
+			"options": { "graphql": "apply-roles.graphql", "label": "name", "value": "id", "schema": "public" }
+		},
+		{ "id": "6c2b9e40-000b-4c6e-9a51-000000000003", "type": "textarea", "name": "reason", "label": "Why do you need this role?", "required": true, "dataType": "plain-text" },
+		{ "id": "6c2b9e40-000b-4c6e-9a51-000000000004", "type": "textarea", "name": "experience", "label": "Your experience with this work (optional)", "dataType": "plain-text" }
+	],
+	"button": { "id": "6c2b9e40-000b-4c6e-9a51-000000000005", "label": "Send application", "write": "save" }
+}

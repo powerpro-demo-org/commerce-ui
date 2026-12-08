@@ -1,0 +1,6 @@
+# Gross sales per channel, the last 30 days, in usd.
+query SalesByChannel {
+  cube(where: { sales: { currency_code: { equals: "usd" }, day: { inDateRange: "from 29 days ago to now" } } }, orderBy: { sales: { gross: desc } }) {
+    sales { channel_name gross }
+  }
+}

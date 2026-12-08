@@ -1,0 +1,30 @@
+[
+	{
+		"id": "cac1e952-d3ff-41de-a636-101e13009cbc",
+		"region_id": "75a6d9b7-7de4-41ae-8acc-ec92f1b51552",
+		"name": "Express",
+		"amount": "15",
+		"rank": 1
+	},
+	{
+		"id": "d66b17ed-7df5-430e-8a96-cd283974ba62",
+		"region_id": "75a6d9b7-7de4-41ae-8acc-ec92f1b51552",
+		"name": "Standard",
+		"amount": "5",
+		"rank": 0
+	},
+	{
+		"id": "35ad22b5-cac3-4601-aa6d-28b2667d272a",
+		"region_id": "89bcc366-90e9-4669-a6e3-76738db3a6fa",
+		"name": "Standard",
+		"amount": "4.90",
+		"rank": 0
+	},
+	{
+		"id": "b4f1f934-cde2-4846-99dd-051067902352",
+		"region_id": "188241d3-4939-4dc4-b80f-97df312d6756",
+		"name": "Standard",
+		"amount": "600",
+		"rank": 0
+	}
+]

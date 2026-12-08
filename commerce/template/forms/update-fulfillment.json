@@ -1,0 +1,16 @@
+{
+	"$comment": "\"Fulfillment desk\" row button: staff report what happened to a parcel they ship themselves. Other providers report through their adapter.",
+	"id": "5a3f0a8e-000a-4c6e-9a51-000000000011",
+	"title": "Update fulfillment",
+	"description": "Fulfillment: shipped, delivered, or can't ship",
+	"table": "commerce.fulfillment",
+	"dialog": {"id": "5a3f0a8e-000b-4c6e-9a51-000000000021", "title": "Update fulfillment", "description": "Shipped and delivered mail the shopper. Failed goes to the Fulfillment failed task."},
+	"fields": [
+		{"id": "5a3f0a8e-000b-4c6e-9a51-0000000000a3", "type": "selectionField", "name": "new_status", "label": "Status", "required": true, "options": {"transitionsOf": "status", "manual": [{"label": "Shipped", "value": "shipped"}, {"label": "Delivered", "value": "delivered"}, {"label": "Can't ship", "value": "failed"}]}},
+		{"id": "5a3f0a8e-000b-4c6e-9a51-000000000022", "type": "textInput", "name": "ship_carrier", "label": "Carrier", "placeholder": "UPS", "required": false, "showWhen": {"field": "new_status", "in": ["shipped"]}},
+		{"id": "5a3f0a8e-000b-4c6e-9a51-000000000023", "type": "textInput", "name": "ship_tracking_number", "label": "Tracking number", "required": false, "showWhen": {"field": "new_status", "in": ["shipped"]}},
+		{"id": "5a3f0a8e-000b-4c6e-9a51-000000000024", "type": "textInput", "name": "ship_tracking_url", "label": "Tracking link", "placeholder": "https://...", "required": false, "showWhen": {"field": "new_status", "in": ["shipped"]}},
+		{"id": "5a3f0a8e-000b-4c6e-9a51-0000000000a4", "type": "textInput", "name": "fail_reason", "label": "Why it can't ship", "required": true, "showWhen": {"field": "new_status", "in": ["failed"]}}
+	],
+	"button": {"id": "5a3f0a8e-000b-4c6e-9a51-000000000025", "label": "Update", "script": "update-fulfillment.js"}
+}

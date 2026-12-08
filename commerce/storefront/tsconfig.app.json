@@ -1,0 +1,39 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "outDir": "dist",
+    "lib": ["DOM", "DOM.Iterable", "ES2024"],
+    "types": ["@react-router/node", "vite/client", "node"],
+    "jsx": "react-jsx",
+    "target": "ES2024",
+    "module": "ES2022",
+    "moduleResolution": "bundler",
+    "esModuleInterop": true,
+    "noEmit": true,
+    "resolveJsonModule": true,
+    "rootDirs": [".", "./.react-router/types"],
+    "paths": {
+      "@routes/*": ["./app/routes/*"]
+    },
+    "verbatimModuleSyntax": true,
+    "tsBuildInfoFile": "dist/tsconfig.app.tsbuildinfo"
+  },
+  "include": [
+    "app/**/*.ts",
+    "app/**/*.tsx",
+    "**/.server/**/*.ts",
+    "**/.server/**/*.tsx",
+    "**/.client/**/*.ts",
+    "**/.client/**/*.tsx",
+    ".react-router/types/**/*"
+  ],
+  "exclude": ["out-tsc", "dist"],
+  "references": [
+    {
+      "path": "../lib/tsconfig.lib.json"
+    },
+    {
+      "path": "../storefront-ui/tsconfig.lib.json"
+    }
+  ]
+}

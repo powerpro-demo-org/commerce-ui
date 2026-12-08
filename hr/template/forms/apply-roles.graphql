@@ -1,0 +1,6 @@
+# The roles that take applications through this form (Apply for a role's own id).
+query ApplyRoles {
+  roleCollection(filter: { application_form_id: { eq: "6c2b9e40-000a-4c6e-9a51-000000000001" } }, orderBy: [{ name: AscNullsLast }]) {
+    edges { node { id name } }
+  }
+}

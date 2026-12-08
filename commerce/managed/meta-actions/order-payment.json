@@ -1,0 +1,8 @@
+{
+	"$comment": "Called by name (api.actions.call) with {orderId}: an order's money for staff (commerce.store_payment_admin). CM404 for an unknown order.",
+	"id": "5a3f0a8e-0011-4c6e-9a51-000000000012",
+	"name": "commerce.order_payment",
+	"description": "An order's payment for staff: authorized, captured, refunded, its status",
+	"engine": "sql",
+	"script": "order-payment.sql"
+}

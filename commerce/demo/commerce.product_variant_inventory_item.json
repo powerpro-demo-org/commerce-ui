@@ -1,0 +1,38 @@
+[
+	{
+		"id": "9a443b6e-c7fc-4482-b17d-ad058eb6c6bc",
+		"variant_id": "69e134f4-175d-4dbc-a651-6890e8815c14",
+		"inventory_item_id": "6a0a73c2-3cf1-4d63-8b50-ba178ee70eab",
+		"required_quantity": 1
+	},
+	{
+		"id": "ea220c93-06a7-4053-b304-29a736ffc938",
+		"variant_id": "82644917-7379-458a-a98e-47b739186d2d",
+		"inventory_item_id": "6c844031-6a2c-4aef-b6d7-dc131db6dc2b",
+		"required_quantity": 1
+	},
+	{
+		"id": "eae4f44a-1971-4819-9d3b-31411448cc79",
+		"variant_id": "1482e83d-fb9d-4980-82b6-0e68845ac3ed",
+		"inventory_item_id": "26371126-4370-4ccf-969d-ee063468e3d4",
+		"required_quantity": 1
+	},
+	{
+		"id": "5bb380b7-a0d2-47a1-9a9b-8617d84ccffc",
+		"variant_id": "f08ef9f6-e6c5-4a1f-ba72-2a22ed43c296",
+		"inventory_item_id": "19d75786-3f36-4440-8497-d5d7d927c4b4",
+		"required_quantity": 1
+	},
+	{
+		"id": "4e910e99-7550-40bd-a148-955e2fbfc523",
+		"variant_id": "923e4125-409f-41e2-83d7-e1df22262b96",
+		"inventory_item_id": "2af1cbba-5ea2-4f3e-aca8-58a7d938e150",
+		"required_quantity": 1
+	},
+	{
+		"id": "32199bcf-6cdd-426a-921a-2b829c204b87",
+		"variant_id": "53c6e7bb-942f-4086-9ae1-eadd22a921fa",
+		"inventory_item_id": "6d705d69-cc88-4b1d-ae12-93a1ebc220fb",
+		"required_quantity": 1
+	}
+]

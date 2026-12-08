@@ -1,0 +1,11 @@
+{
+	"$comment": "Push is set up but orders still came by the hourly pull: the AWS side (queue, pipe, API destination) or the Amazon subscription needs a look. The setup is the admin's (doc-103 D7).",
+	"id": "5a3f0a8e-0013-4c6e-9a51-000000000004",
+	"name": "Amazon notifications missed",
+	"description": "Amazon orders came by the hourly pull instead of push",
+	"fact": "5a3f0a8e-000f-4c6e-9a51-000000000016",
+	"roles": ["admin"],
+	"default": "on",
+	"title": "{{ event.channel }}: {{ event.count }} Amazon order(s) missed the push",
+	"body": "amazon-notifications-missed.md"
+}

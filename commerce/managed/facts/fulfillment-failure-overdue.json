@@ -1,0 +1,13 @@
+{
+	"id": "170b6658-505f-4006-aec5-711e8fdb3c3d",
+	"name": "fulfillment.failure_overdue",
+	"description": "Fulfillment failed has waited 2 days",
+	"kind": "row",
+	"schema": "commerce",
+	"table": "public.bpmn_user_task_inbox",
+	"heldFor": "2 days",
+	"heldSince": "created_at",
+	"filter": {
+		"form_definition_id": "5a3f0a8e-000a-4c6e-9a51-000000000014"
+	}
+}

@@ -1,0 +1,7 @@
+{
+	"$comment": "Reviews role applications (\"Role applications\" board, the Review application task) and sets who may apply for which role. Add the first members in Access; after that anyone can apply for HR like any other role, once an admin gives HR an application form and process in Access › Role.",
+	"id": "6c2b9e40-000d-4c6e-9a51-000000000001",
+	"name": "HR",
+	"description": "Review role applications; decide who may apply for which role",
+	"portals": ["operations"]
+}

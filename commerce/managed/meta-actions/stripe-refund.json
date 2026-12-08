@@ -1,0 +1,9 @@
+{
+	"$comment": "A consequence: runs in the receiving transaction (engine sql) -- a failure answers Stripe 500 and it sends the event again.",
+	"id": "5a3f0a8e-0011-4c6e-9a51-00000000000f",
+	"name": "commerce.stripe_refund",
+	"description": "Record a refund Stripe made on our payment",
+	"fact": "5a3f0a8e-000f-4c6e-9a51-000000000014",
+	"engine": "sql",
+	"script": "stripe-refund.sql"
+}

@@ -1,0 +1,106 @@
+{
+	"$comment": "An order's lifecycle -- what someone does to it. Written as a draft (the order, then its lines: checkout, a marketplace import) and placed by draft -> pending, which checks the order's own invariants and locks its lines -- for good: canceled locks them too, and a locked order's amounts are history (a formula changed later doesn't recompute them); canceled while nothing was handed over and the payment is free. Whether anything is left to ship isn't a state: it is derived (order.fulfillment_status, managed/formulas/order.json). Its snapshot is frozen once placed (the shipping address until it is released); its release and the shopper's cancel request are set once.",
+	"id": "5a3f0a8e-0010-4c6e-9a51-000000000001",
+	"table": "commerce.order",
+	"column": "status",
+	"states": [
+		{
+			"name": "draft"
+		},
+		{
+			"name": "pending",
+			"locksDocument": true
+		},
+		{
+			"name": "canceled",
+			"stamp": "canceled_at",
+			"locksDocument": true
+		}
+	],
+	"transitions": [
+		{
+			"from": null,
+			"to": "draft"
+		},
+		{
+			"from": "draft",
+			"to": "pending",
+			"conditions": [
+				{
+					"formula": "COUNT(order_line_item) > 0",
+					"message": "An order needs at least one line"
+				},
+				{
+					"script": "order/ships-to-an-address.sql",
+					"message": "Add a complete shipping address"
+				},
+				{
+					"$comment": "When we collect, the order's payment is exactly its total (kept by its formulas as the lines are written). When the channel collects, there is no payment here (OMS D2, D4).",
+					"formula": "sales_channel.payment_collected_by == 'channel' OR SUM(payment, amount) == total",
+					"message": "The payment doesn't match the order's total"
+				}
+			]
+		},
+		{
+			"from": "pending",
+			"to": "canceled",
+			"conditions": [
+				{
+					"script": "order/payment-free.sql",
+					"message": "This order's payment was captured; refund it in full before canceling"
+				},
+				{
+					"$comment": "Nothing was handed over for shipping: every fulfillment is still requested, or canceled.",
+					"formula": "COUNT(fulfillment[status != 'requested' AND status != 'canceled']) == 0",
+					"message": "This order was already handed over for shipping and can no longer be canceled"
+				}
+			]
+		}
+	],
+	"columns": {
+		"fulfillment_released_at": {
+			"formula": "old.fulfillment_released_at IS NULL AND status != 'canceled' AND cancel_requested_at IS NULL",
+			"message": "An order is released once, and never once it is canceled or the shopper asked to cancel it"
+		},
+		"cancel_requested_at": {
+			"editable": "order/cancel-request-once.sql",
+			"message": "This order can no longer be canceled"
+		},
+		"shipping_address": {
+			"formula": "old.status == 'draft' OR (old.status == 'pending' AND old.fulfillment_released_at IS NULL)",
+			"message": "This order's shipping address can no longer change: it was handed over for shipping"
+		},
+		"sales_channel_id": {
+			"formula": "old.status == 'draft'",
+			"message": "An order is a snapshot once it is placed"
+		},
+		"cart_id": {
+			"formula": "old.status == 'draft'",
+			"message": "An order is a snapshot once it is placed"
+		},
+		"external_id": {
+			"formula": "old.status == 'draft'",
+			"message": "An order is a snapshot once it is placed"
+		},
+		"region_id": {
+			"formula": "old.status == 'draft'",
+			"message": "An order is a snapshot once it is placed"
+		},
+		"currency_id": {
+			"formula": "old.status == 'draft'",
+			"message": "An order is a snapshot once it is placed"
+		},
+		"email": {
+			"formula": "old.status == 'draft'",
+			"message": "An order is a snapshot once it is placed"
+		},
+		"billing_address": {
+			"formula": "old.status == 'draft'",
+			"message": "An order is a snapshot once it is placed"
+		},
+		"fulfilled_by_channel": {
+			"formula": "old.status == 'draft'",
+			"message": "An order is a snapshot once it is placed"
+		}
+	}
+}

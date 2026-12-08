@@ -1,0 +1,52 @@
+{
+	"$comment": "The storefront's address book on the public door (A5.5; granted to the storefront account role): save adds an address (no row) or edits one, delete removes one. Written as form_writer with the shopper's session: which rows are theirs is commerce.customer_address's RLS (48-customer.sql), and a new one is the signed-in account's (customer_id default public.realm_account_id()). The rules -- complete, lowercase codes, one default -- are customer_address_guard's. address is stored like cart.shipping_address (snake_case: first_name, last_name, company, address_1, address_2, city, postal_code, province_code, country_code, phone).",
+	"id": "5a3f0a8e-000a-4c6e-9a51-000000000020",
+	"title": "Storefront: address",
+	"description": "A shopper's saved address",
+	"table": "commerce.customer_address",
+	"dialog": {
+		"id": "5a3f0a8e-000b-4c6e-9a51-0000000000c0",
+		"title": "Address",
+		"description": "An address in the shopper's book."
+	},
+	"fields": [
+		{
+			"id": "5a3f0a8e-000b-4c6e-9a51-0000000000c1",
+			"type": "json-field",
+			"name": "address",
+			"label": "Address",
+			"required": true
+		},
+		{
+			"id": "5a3f0a8e-000b-4c6e-9a51-0000000000c2",
+			"type": "selectionField",
+			"name": "is_default",
+			"label": "Default address",
+			"options": {
+				"manual": [
+					{
+						"label": "Yes",
+						"value": true
+					},
+					{
+						"label": "No",
+						"value": false
+					}
+				]
+			}
+		}
+	],
+	"buttons": [
+		{
+			"id": "5a3f0a8e-000b-4c6e-9a51-0000000000c3",
+			"label": "Save",
+			"write": "save"
+		},
+		{
+			"id": "5a3f0a8e-000b-4c6e-9a51-0000000000c4",
+			"label": "Delete",
+			"variant": "destructive",
+			"write": "delete"
+		}
+	]
+}

@@ -1,0 +1,6 @@
+# Fulfillments matching $where (each drill-down says which). order_id: what the Order card beside the lists reads.
+query FulfillmentsList($where: v_fulfillment_adminFilter) {
+  v_fulfillment_adminCollection(filter: $where, orderBy: [{ ship_by: AscNullsLast }], first: 100) {
+    edges { node { id display_id order_id channel_name location_name location_cutoff_time provider_code provider_name status items_summary carrier tracking_number failure_reason ship_by created_at shipped_at } }
+  }
+}

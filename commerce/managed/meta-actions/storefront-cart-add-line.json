@@ -1,0 +1,8 @@
+{
+	"$comment": "The storefront calls it on the public door (granted to the storefront realm's roles: managed/roles/storefront-*.json).",
+	"id": "5a3f0a8e-0011-4c6e-9a51-000000000021",
+	"name": "commerce.storefront_cart_add_line",
+	"description": "Add a product variant to the cart",
+	"engine": "sql",
+	"script": "storefront-cart-add-line.sql"
+}

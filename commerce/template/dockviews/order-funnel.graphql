@@ -1,0 +1,6 @@
+# Orders placed in the last 30 days (UTC) and how many of them reached each stage: paid, released, shipped, delivered.
+query OrderFunnel {
+  cube(where: { orders: { placed_at: { inDateRange: "from 29 days ago to now" } } }) {
+    orders { count paid released shipped delivered }
+  }
+}

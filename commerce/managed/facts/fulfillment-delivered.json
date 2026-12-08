@@ -1,0 +1,17 @@
+{
+	"$comment": "The parcel was delivered (status became delivered).",
+	"id": "5a3f0a8e-000f-4c6e-9a51-000000000006",
+	"name": "fulfillment.delivered",
+	"description": "The parcel was delivered",
+	"kind": "row",
+	"table": "commerce.fulfillment",
+	"operations": [
+		"UPDATE"
+	],
+	"changedColumns": [
+		"status"
+	],
+	"filter": {
+		"status": "delivered"
+	}
+}

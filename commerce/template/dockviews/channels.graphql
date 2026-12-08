@@ -1,0 +1,6 @@
+# The sales channels with their promise and limits (Edit: the channel settings form).
+query Channels {
+  sales_channelCollection(orderBy: [{ name: AscNullsLast }]) {
+    edges { node { id name kind is_active handling_days order_cutoff_time timezone late_ship_limit valid_tracking_min seller_cancel_limit } }
+  }
+}

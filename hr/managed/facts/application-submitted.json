@@ -1,0 +1,10 @@
+{
+	"$comment": "Someone applied for a role. Starts the Role application process (template/bpmn).",
+	"id": "6c2b9e40-000f-4c6e-9a51-000000000001",
+	"name": "role_application.submitted",
+	"description": "Someone applied for a role",
+	"kind": "row",
+	"table": "hr.role_application",
+	"operations": ["INSERT"],
+	"filter": { "status": "submitted" }
+}

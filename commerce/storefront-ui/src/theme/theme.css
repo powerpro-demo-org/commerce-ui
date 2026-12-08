@@ -1,0 +1,51 @@
+/*
+ * Tailwind mapping for the storefront theme contract (backlog/docs/designs/2026-09-29-storefront-template-architecture.zh.md §5).
+ * The app imports this after base.css; the token values themselves come from the
+ * root loader's <style>:root{…}</style> (template defaults + site overrides).
+ */
+
+@theme inline {
+	--color-heading: var(--heading);
+	--color-highlight: var(--highlight);
+	--color-highlight-foreground: var(--highlight-foreground);
+
+	/* Radius steps are multiples of --radius, so a square brand (0) stays square everywhere. */
+	--radius-sm: calc(var(--radius) * 0.875);
+	--radius-md: var(--radius);
+	--radius-lg: var(--radius);
+	--radius-xl: calc(var(--radius) * 1.25);
+	--radius-2xl: calc(var(--radius) * 1.75);
+}
+
+/* Buttons, chips and badges. */
+@utility rounded-pill {
+	border-radius: var(--radius-pill);
+}
+
+/* Every display-face heading uses all four display tokens together. */
+@utility font-display {
+	font-family: var(--font-display);
+	font-weight: var(--display-weight);
+	letter-spacing: var(--display-tracking);
+	text-transform: var(--display-transform);
+}
+
+@utility font-body {
+	font-family: var(--font-body);
+}
+
+/* Secondary text and rules on a --primary band (footer, subscribe band): derived, not tokens. */
+@utility text-on-primary-muted {
+	color: color-mix(in srgb, var(--primary-foreground) 72%, transparent);
+}
+
+@utility border-on-primary {
+	border-color: color-mix(in srgb, var(--primary-foreground) 18%, transparent);
+}
+
+@layer base {
+	/* Undo the back-office body defaults from global.css (50% foreground, text-xs). */
+	body {
+		@apply bg-background text-foreground font-body text-base;
+	}
+}

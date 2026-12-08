@@ -1,0 +1,58 @@
+{
+	"$comment": "\"Join a role\" (TASK-85, design R1): for everyone. Roles you can join (Apply opens the role's own application form with the role) and My applications. Both are on Home for Everyone, which is where people meet them; the board is where they are whole.",
+	"id": "6c2b9e40-0006-4c6e-9a51-000000000001",
+	"name": "Join a role",
+	"description": "Apply for a role; follow your applications",
+	"roles": [{ "id": "6c2b9e40-0009-4c6e-9a51-000000000001", "role": "Everyone" }],
+	"layout": [
+		{ "panels": ["6c2b9e40-0008-4c6e-9a51-000000000001", "6c2b9e40-0008-4c6e-9a51-000000000002"], "height": 2 }
+	],
+	"panels": [
+		{
+			"id": "6c2b9e40-0008-4c6e-9a51-000000000001",
+			"name": "Roles you can join",
+			"query": {
+				"id": "6c2b9e40-0007-4c6e-9a51-000000000001",
+				"name": "Join a role: roles you can join",
+				"description": "Roles that take applications and that I don't hold, with what I lack to apply",
+				"table": "hr.v_joinable_role",
+				"graphql": "joinable-roles.graphql"
+			},
+			"columns": [
+				{ "id": "name", "title": "Role", "type": "text" },
+				{ "id": "description", "title": "About", "type": "text" },
+				{ "id": "note", "title": "", "type": "text" }
+			],
+			"customColumns": [
+				{
+					"id": "apply",
+					"title": "",
+					"value": "Apply…",
+					"display": "button",
+					"onClick": { "kind": "open-form", "formId": "{{ thisRow.apply_form_id }}", "params": { "role_id": "{{ thisRow.id }}" } }
+				}
+			],
+			"homeRoles": ["Everyone"]
+		},
+		{
+			"id": "6c2b9e40-0008-4c6e-9a51-000000000002",
+			"name": "My applications",
+			"query": {
+				"id": "6c2b9e40-0007-4c6e-9a51-000000000002",
+				"name": "Join a role: my applications",
+				"description": "My applications, newest first",
+				"table": "hr.v_role_application",
+				"graphql": "my-applications.graphql",
+				"variables": { "applicant": "{{ currentUser.id }}" }
+			},
+			"columns": [
+				{ "id": "role_name", "title": "Role", "type": "text" },
+				{ "id": "status", "title": "Status", "type": "text" },
+				{ "id": "created_at", "title": "Applied", "type": "timestamptz" },
+				{ "id": "decided_at", "title": "Decided", "type": "timestamptz" },
+				{ "id": "decision_note", "title": "Note", "type": "text" }
+			],
+			"homeRoles": ["Everyone"]
+		}
+	]
+}

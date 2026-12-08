@@ -1,0 +1,32 @@
+[
+	{
+		"id": "6a0a73c2-3cf1-4d63-8b50-ba178ee70eab",
+		"sku": "TEE-S",
+		"title": "Classic Tee S"
+	},
+	{
+		"id": "6c844031-6a2c-4aef-b6d7-dc131db6dc2b",
+		"sku": "TEE-M",
+		"title": "Classic Tee M"
+	},
+	{
+		"id": "26371126-4370-4ccf-969d-ee063468e3d4",
+		"sku": "TEE-L",
+		"title": "Classic Tee L"
+	},
+	{
+		"id": "19d75786-3f36-4440-8497-d5d7d927c4b4",
+		"sku": "TOTE-1",
+		"title": "Canvas Tote Bag"
+	},
+	{
+		"id": "2af1cbba-5ea2-4f3e-aca8-58a7d938e150",
+		"sku": "HOOD-BLK",
+		"title": "Zip Hoodie Black"
+	},
+	{
+		"id": "6d705d69-cc88-4b1d-ae12-93a1ebc220fb",
+		"sku": "HOOD-GRY",
+		"title": "Zip Hoodie Grey"
+	}
+]

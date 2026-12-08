@@ -1,0 +1,6 @@
+# Parcels shipped per day and the hours they took (requested to shipped), the last 14 days.
+query ShippedPerDay {
+  cube(where: { fulfillments: { shipped_at: { inDateRange: "from 13 days ago to now" } } }, orderBy: { fulfillments: { shipped_date: asc } }) {
+    fulfillments { shipped_date shipped hours_to_ship }
+  }
+}

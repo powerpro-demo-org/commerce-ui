@@ -1,0 +1,106 @@
+{
+	"$comment": "A cart's totals: its currency's digits, and sums over its lines (items_*), its shipping methods (shipping_*) and both, the same as an order's. Read out of the document, digits is computed in the write and follows a change of the currency eventually.",
+	"table": "commerce.cart",
+	"formulas": [
+		{
+			"column": "digits",
+			"formula": "currency.decimal_digits"
+		},
+		{
+			"column": "items_subtotal",
+			"formula": "COALESCE(SUM(cart_line_item, subtotal), 0)"
+		},
+		{
+			"column": "items_discount_subtotal",
+			"formula": "COALESCE(SUM(cart_line_item, discount_subtotal), 0)"
+		},
+		{
+			"column": "items_discount_tax_total",
+			"formula": "COALESCE(SUM(cart_line_item, discount_tax_total), 0)"
+		},
+		{
+			"column": "items_discount_total",
+			"formula": "COALESCE(SUM(cart_line_item, discount_total), 0)"
+		},
+		{
+			"column": "items_tax_total",
+			"formula": "COALESCE(SUM(cart_line_item, tax_total), 0)"
+		},
+		{
+			"column": "items_original_tax_total",
+			"formula": "COALESCE(SUM(cart_line_item, original_tax_total), 0)"
+		},
+		{
+			"column": "items_total",
+			"formula": "COALESCE(SUM(cart_line_item, total), 0)"
+		},
+		{
+			"column": "items_original_total",
+			"formula": "COALESCE(SUM(cart_line_item, original_total), 0)"
+		},
+		{
+			"column": "shipping_subtotal",
+			"formula": "COALESCE(SUM(cart_shipping_method, subtotal), 0)"
+		},
+		{
+			"column": "shipping_discount_subtotal",
+			"formula": "COALESCE(SUM(cart_shipping_method, discount_subtotal), 0)"
+		},
+		{
+			"column": "shipping_discount_tax_total",
+			"formula": "COALESCE(SUM(cart_shipping_method, discount_tax_total), 0)"
+		},
+		{
+			"column": "shipping_discount_total",
+			"formula": "COALESCE(SUM(cart_shipping_method, discount_total), 0)"
+		},
+		{
+			"column": "shipping_tax_total",
+			"formula": "COALESCE(SUM(cart_shipping_method, tax_total), 0)"
+		},
+		{
+			"column": "shipping_original_tax_total",
+			"formula": "COALESCE(SUM(cart_shipping_method, original_tax_total), 0)"
+		},
+		{
+			"column": "shipping_total",
+			"formula": "COALESCE(SUM(cart_shipping_method, total), 0)"
+		},
+		{
+			"column": "shipping_original_total",
+			"formula": "COALESCE(SUM(cart_shipping_method, original_total), 0)"
+		},
+		{
+			"column": "subtotal",
+			"formula": "COALESCE(SUM(cart_line_item, subtotal), 0) + COALESCE(SUM(cart_shipping_method, subtotal), 0)"
+		},
+		{
+			"column": "discount_subtotal",
+			"formula": "COALESCE(SUM(cart_line_item, discount_subtotal), 0) + COALESCE(SUM(cart_shipping_method, discount_subtotal), 0)"
+		},
+		{
+			"column": "discount_tax_total",
+			"formula": "COALESCE(SUM(cart_line_item, discount_tax_total), 0) + COALESCE(SUM(cart_shipping_method, discount_tax_total), 0)"
+		},
+		{
+			"column": "discount_total",
+			"formula": "COALESCE(SUM(cart_line_item, discount_total), 0) + COALESCE(SUM(cart_shipping_method, discount_total), 0)"
+		},
+		{
+			"column": "tax_total",
+			"formula": "COALESCE(SUM(cart_line_item, tax_total), 0) + COALESCE(SUM(cart_shipping_method, tax_total), 0)"
+		},
+		{
+			"column": "original_tax_total",
+			"formula": "COALESCE(SUM(cart_line_item, original_tax_total), 0) + COALESCE(SUM(cart_shipping_method, original_tax_total), 0)"
+		},
+		{
+			"column": "total",
+			"formula": "COALESCE(SUM(cart_line_item, total), 0) + COALESCE(SUM(cart_shipping_method, total), 0)"
+		},
+		{
+			"column": "original_total",
+			"formula": "COALESCE(SUM(cart_line_item, original_total), 0) + COALESCE(SUM(cart_shipping_method, original_total), 0)"
+		}
+	]
+}

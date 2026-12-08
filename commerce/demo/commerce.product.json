@@ -1,0 +1,34 @@
+[
+	{
+		"id": "ef37a5d4-1ed9-467e-81d9-0ff23250aef8",
+		"title": "Classic Tee",
+		"handle": "classic-tee",
+		"description": "Heavyweight cotton tee.",
+		"status": "published",
+		"type_id": null
+	},
+	{
+		"id": "5b89b61b-00b4-4ec0-91af-db782bec3630",
+		"title": "Zip Hoodie",
+		"handle": "zip-hoodie",
+		"description": "Fleece-lined.",
+		"status": "published",
+		"type_id": null
+	},
+	{
+		"id": "6dfb5470-bbbe-4b14-9513-b4f273a3f23f",
+		"title": "Secret Prototype",
+		"handle": "secret-prototype",
+		"description": "Not for sale yet.",
+		"status": "draft",
+		"type_id": null
+	},
+	{
+		"id": "800c2a2b-01b6-4341-84a9-0d0727dd79b6",
+		"title": "Canvas Tote Bag",
+		"handle": "canvas-tote",
+		"description": "Everyday carry.",
+		"status": "published",
+		"type_id": "f6d9b53b-0f16-452f-8e50-921305121df7"
+	}
+]

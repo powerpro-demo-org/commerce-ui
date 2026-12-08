@@ -1,0 +1,13 @@
+{
+	"$comment": "A cart and its lines: what checkout copies into an order, and what a shopper's session owns (portal RLS on the cart, the lines follow).",
+	"document": "commerce.cart",
+	"lines": [
+		{ "table": "commerce.cart_line_item", "via": "cart_id" },
+		{ "table": "commerce.cart_line_item_adjustment", "via": "item_id" },
+		{ "table": "commerce.cart_line_item_tax_line", "via": "item_id" },
+		{ "table": "commerce.cart_shipping_method", "via": "cart_id" },
+		{ "table": "commerce.cart_shipping_method_adjustment", "via": "shipping_method_id" },
+		{ "table": "commerce.cart_shipping_method_tax_line", "via": "shipping_method_id" },
+		{ "table": "commerce.cart_promotion", "via": "cart_id" }
+	]
+}

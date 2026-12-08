@@ -1,0 +1,13 @@
+{
+	"$comment": "The refund process's user task form (\"Approve refund\", listed in \"Refunds & payments\"): approve or reject, as the Finance role. Its roles come from the node. No decision is preselected: approving moves money.",
+	"id": "5a3f0a8e-000a-4c6e-9a51-00000000001a",
+	"title": "Review refund",
+	"description": "Refund process: approve or reject this refund request",
+	"table": "public.bpmn_user_task_inbox",
+	"dialog": {"id": "5a3f0a8e-000b-4c6e-9a51-00000000005b", "title": "Review the refund", "description": "Approving sends the money back to the shopper's card right away, and they are mailed. This can't be undone."},
+	"fields": [
+		{"id": "5a3f0a8e-000b-4c6e-9a51-0000000000a5", "type": "selectionField", "name": "decision", "label": "Decision", "required": true, "options": {"manual": [{"label": "Approve", "value": "approve"}, {"label": "Reject", "value": "reject"}]}},
+		{"id": "5a3f0a8e-000b-4c6e-9a51-00000000005c", "type": "textInput", "name": "decision_note", "label": "Note (optional)"}
+	],
+	"button": {"id": "5a3f0a8e-000b-4c6e-9a51-00000000005d", "label": "Submit", "script": "review-refund.js"}
+}

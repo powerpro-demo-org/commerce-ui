@@ -1,0 +1,33 @@
+[
+	{
+		"id": "08a4ac4f-6d2c-4231-a409-6b8e373690d5",
+		"name": "Sample Store",
+		"template": "botanical",
+		"nav": [
+			{
+				"href": "/",
+				"label": "Shop"
+			}
+		],
+		"footer": {
+			"columns": [
+				{
+					"links": [
+						{
+							"href": "/",
+							"label": "All products"
+						}
+					],
+					"title": "Shop"
+				}
+			],
+			"tagline": "A reference storefront on local development data."
+		},
+		"announcements": [
+			"Sample data only: nothing here ships"
+		],
+		"default_country_code": "us",
+		"default_language": "en",
+		"url": "http://localhost:4203"
+	}
+]

@@ -1,0 +1,9 @@
+{
+	"$comment": "Who runs the business: every commerce board, read-mostly (\"Sales overview\" and channels over a limit on Home). Add people with user_role.",
+	"id": "5a3f0a8e-000d-4c6e-9a51-000000000005",
+	"name": "Owner / manager",
+	"description": "Run the business: sales, orders, fulfillment, channels, stock, refunds, customers",
+	"portals": [
+		"operations"
+	]
+}

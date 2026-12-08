@@ -1,0 +1,12 @@
+{
+	"$comment": "Finance hear of each refund waiting for a decision.",
+	"id": "5a3f0a8e-0013-4c6e-9a51-000000000002",
+	"name": "Refund requested",
+	"description": "A refund is waiting for approval",
+	"fact": "5a3f0a8e-000f-4c6e-9a51-000000000008",
+	"roles": ["Finance"],
+	"default": "on",
+	"title": "Refund requested on order {{ event.order.display_id }}",
+	"body": "refund-requested.md",
+	"board": "5a3f0a8e-0006-4c6e-9a51-000000000103"
+}

@@ -1,0 +1,41 @@
+{
+	"$comment": "An application's life: written submitted (only by someone who may apply: the role takes applications, they don't hold it yet, they hold its required roles), then decided once by HR, approved or rejected. Approving checks again that the applicant still holds the required roles, and that whoever decides isn't the applicant. Its role and applicant never change.",
+	"id": "6c2b9e40-0010-4c6e-9a51-000000000001",
+	"table": "hr.role_application",
+	"column": "status",
+	"states": [
+		{ "name": "submitted" },
+		{ "name": "approved", "stamp": "decided_at" },
+		{ "name": "rejected", "stamp": "decided_at" }
+	],
+	"transitions": [
+		{
+			"from": null,
+			"to": "submitted",
+			"conditions": [
+				{ "script": "role-application/takes-applications.sql", "message": "This role doesn't take applications" },
+				{ "script": "role-application/not-a-member.sql", "message": "You already have this role" },
+				{ "script": "role-application/requirements-met.sql", "message": "You don't hold the roles this one requires" }
+			]
+		},
+		{
+			"from": "submitted",
+			"to": "approved",
+			"conditions": [
+				{ "script": "role-application/not-own.sql", "message": "Someone other than the applicant decides an application" },
+				{ "script": "role-application/requirements-met.sql", "message": "The applicant no longer holds the roles this one requires" }
+			]
+		},
+		{
+			"from": "submitted",
+			"to": "rejected",
+			"conditions": [
+				{ "script": "role-application/not-own.sql", "message": "Someone other than the applicant decides an application" }
+			]
+		}
+	],
+	"columns": {
+		"role_id": { "formula": "FALSE", "message": "An application's role and applicant never change" },
+		"applicant": { "formula": "FALSE", "message": "An application's role and applicant never change" }
+	}
+}

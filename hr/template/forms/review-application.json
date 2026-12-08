@@ -1,0 +1,13 @@
+{
+	"$comment": "The Role application process's user task form (\"Review application\", listed in \"Role applications\"), as HR. The decision is written on the application here, so a refusal shows at once: nobody decides their own application, and approving needs the applicant to still hold the roles this one requires (its state machine). Approving then grants the role in the process.",
+	"id": "6c2b9e40-000a-4c6e-9a51-000000000002",
+	"title": "Review application",
+	"description": "Role application process: approve or reject this application",
+	"table": "public.bpmn_user_task_inbox",
+	"dialog": { "id": "6c2b9e40-000b-4c6e-9a51-000000000010", "title": "Review the application", "description": "Approving gives the applicant the role at once." },
+	"fields": [
+		{ "id": "6c2b9e40-000b-4c6e-9a51-000000000011", "type": "selectionField", "name": "decision", "label": "Decision", "required": true, "options": { "manual": [{ "label": "Approve", "value": "approve" }, { "label": "Reject", "value": "reject" }] } },
+		{ "id": "6c2b9e40-000b-4c6e-9a51-000000000012", "type": "textInput", "name": "decision_note", "label": "Note to the applicant (optional)" }
+	],
+	"button": { "id": "6c2b9e40-000b-4c6e-9a51-000000000013", "label": "Submit", "script": "review-application.js" }
+}

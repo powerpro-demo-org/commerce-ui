@@ -1,0 +1,24 @@
+# Fulfillments by status, and how long shipping takes. Released: its order lets it ship (the fulfillment desk's "to ship").
+cubes:
+  - name: fulfillments
+    sql: >
+      SELECT f.id, f.status::text AS status, (o.fulfillment_released_at IS NOT NULL) AS released,
+             f.created_at, f.shipped_at, f.delivered_at, f.failed_at
+      FROM commerce.fulfillment f
+      JOIN commerce."order" o ON o.id = f.order_id
+    dimensions:
+      - { name: id, sql: id, type: string, primary_key: true }
+      - { name: status, sql: status, type: string }
+      - { name: released, sql: released, type: boolean }
+      - { name: created_at, sql: created_at, type: time }
+      - { name: shipped_at, sql: shipped_at, type: time }
+      - { name: delivered_at, sql: delivered_at, type: time }
+      - { name: failed_at, sql: failed_at, type: time }
+      - { name: shipped_date, title: Day, sql: "(shipped_at AT TIME ZONE 'UTC')::date::text", type: string }
+    measures:
+      - { name: count, type: count }
+      - { name: shipped, title: Shipped, type: count, filters: [{ sql: "{CUBE}.shipped_at IS NOT NULL" }] }
+      - name: hours_to_ship
+        title: Hours to ship
+        sql: "EXTRACT(EPOCH FROM (shipped_at - created_at)) / 3600"
+        type: avg

@@ -1,0 +1,8 @@
+{
+	"$comment": "Called by name (the Order Process, staff) with {orderId}: a provider call (engine js) between two writes; idempotent on the capture row.",
+	"id": "5a3f0a8e-0011-4c6e-9a51-00000000001b",
+	"name": "commerce.payment_capture",
+	"description": "Capture an order's payment at its provider and answer the payment",
+	"engine": "js",
+	"script": "payment-capture.js"
+}

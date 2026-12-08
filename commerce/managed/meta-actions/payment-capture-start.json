@@ -1,0 +1,8 @@
+{
+	"$comment": "Called by name from commerce.payment_capture (js) with {orderId}: the capture row, written pending or found under way / done, and what the provider call needs.",
+	"id": "5a3f0a8e-0011-4c6e-9a51-000000000013",
+	"name": "commerce.payment_capture_start",
+	"description": "Write an order's capture pending (or find it) and answer what capturing it at the provider needs",
+	"engine": "sql",
+	"script": "payment-capture-start.sql"
+}

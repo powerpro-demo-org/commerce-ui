@@ -1,0 +1,14 @@
+[
+	{
+		"id": "18da656c-5192-4f74-ba27-d986ba387adc",
+		"code": "system",
+		"name": "Test payment (no charge)",
+		"rank": 0
+	},
+	{
+		"id": "5d32a68d-3353-4c9c-9054-54a1b32ae122",
+		"code": "stripe",
+		"name": "Card",
+		"rank": 1
+	}
+]

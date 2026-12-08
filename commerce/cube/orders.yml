@@ -1,0 +1,61 @@
+# Orders by status and channel. id is public: a drill-down's rows open the Order card by it. Their money is in
+# `sales`, which has the one definition of it. A draft isn't an order yet. hour: the hour it was placed (UTC);
+# placed_today / placed_last_week count the orders of today and of the same weekday a week ago, so one query draws
+# both per hour.
+# The funnel (Sales overview): each stage holds the one before it, so the counts only go down -- paid (money
+# captured), released for fulfillment, shipped (every line fulfilled), delivered (every fulfillment not canceled is
+# delivered).
+cubes:
+  - name: orders
+    sql: >
+      SELECT id, display_id, status, fulfillment_status, placed_at, canceled_at, cancel_requested_at, channel_name, currency_code,
+             paid, paid AND released AS released, paid AND released AND shipped AS shipped,
+             paid AND released AND shipped AND delivered AS delivered
+      FROM (
+        SELECT o.id, o.display_id, o.status::text AS status, o.fulfillment_status::text AS fulfillment_status,
+               o.placed_at, o.canceled_at, o.cancel_requested_at, c.name AS channel_name, cur.code AS currency_code,
+               coalesce(p.captured, 0) > 0 AS paid,
+               o.fulfillment_released_at IS NOT NULL AS released,
+               o.fulfillment_status = 'fulfilled' AS shipped,
+               EXISTS (SELECT 1 FROM commerce.fulfillment f WHERE f.order_id = o.id AND f.status = 'delivered')
+                 AND NOT EXISTS (SELECT 1 FROM commerce.fulfillment f WHERE f.order_id = o.id AND f.status NOT IN ('delivered', 'canceled')) AS delivered
+        FROM commerce."order" o
+        JOIN commerce.sales_channel c ON c.id = o.sales_channel_id
+        JOIN commerce.currency cur ON cur.id = o.currency_id
+        LEFT JOIN commerce.v_order_payment p ON p.order_id = o.id
+        WHERE o.status <> 'draft'
+      ) o
+    dimensions:
+      - { name: id, sql: id, type: string, primary_key: true, public: true }
+      - { name: display_id, sql: display_id, type: number }
+      - { name: status, sql: status, type: string }
+      - { name: fulfillment_status, sql: fulfillment_status, type: string }
+      - { name: channel_name, title: Channel, sql: channel_name, type: string }
+      - { name: currency_code, title: Currency, sql: currency_code, type: string }
+      - { name: placed_at, sql: placed_at, type: time }
+      - { name: canceled_at, sql: canceled_at, type: time }
+      - { name: cancel_requested_at, sql: cancel_requested_at, type: time }
+      - { name: is_paid, title: Paid, sql: paid, type: boolean }
+      - { name: is_released, title: Released, sql: released, type: boolean }
+      - { name: is_shipped, title: Shipped, sql: shipped, type: boolean }
+      - { name: is_delivered, title: Delivered, sql: delivered, type: boolean }
+      - { name: hour, title: Hour, sql: "extract(hour FROM placed_at AT TIME ZONE 'UTC')::integer", type: number }
+    measures:
+      - { name: count, type: count }
+      - { name: paid, title: Paid, type: count, filters: [{ sql: "{CUBE}.paid" }] }
+      - { name: released, title: Released, type: count, filters: [{ sql: "{CUBE}.released" }] }
+      - { name: shipped, title: Shipped, type: count, filters: [{ sql: "{CUBE}.shipped" }] }
+      - { name: delivered, title: Delivered, type: count, filters: [{ sql: "{CUBE}.delivered" }] }
+      - { name: canceled, type: count, filters: [{ sql: "{CUBE}.status = 'canceled'" }] }
+      - { name: cancel_rate, title: Cancel rate, sql: "{CUBE.canceled}::numeric / NULLIF({CUBE.count}, 0)", type: number }
+      - name: placed_today
+        title: Today
+        type: count
+        filters: [{ sql: "{CUBE}.placed_at >= date_trunc('day', now() AT TIME ZONE 'UTC') AT TIME ZONE 'UTC'" }]
+      - name: placed_last_week
+        title: Same day last week
+        type: count
+        filters:
+          - sql: >
+              {CUBE}.placed_at >= (date_trunc('day', now() AT TIME ZONE 'UTC') - interval '7 days') AT TIME ZONE 'UTC'
+              AND {CUBE}.placed_at < (date_trunc('day', now() AT TIME ZONE 'UTC') - interval '6 days') AT TIME ZONE 'UTC'

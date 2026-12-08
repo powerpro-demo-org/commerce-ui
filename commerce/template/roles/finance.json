@@ -1,0 +1,9 @@
+{
+	"$comment": "Staff who decide money back and fix money that failed to move (\"Refunds & payments\", \"Sales overview\"). Was \"Finance\": the same id, so the refund process's tasks and the grants keep working. Subscriptions offer reminders for overdue refund tasks they can handle. Add people with user_role.",
+	"id": "5a3f0a8e-000d-4c6e-9a51-000000000003",
+	"name": "Finance",
+	"description": "Decide refunds, fix failed captures and refunds; reminded about requests and failed refunds left waiting",
+	"portals": [
+		"operations"
+	]
+}

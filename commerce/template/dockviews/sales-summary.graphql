@@ -1,0 +1,10 @@
+# Sales overview's numbers, in one currency (usd: an org selling in another edits it). Days are UTC, as the sales cube's.
+query SalesSummary {
+  today: cube(where: { sales: { currency_code: { equals: "usd" }, day: { inDateRange: "today" } } }) { sales { gross orders } }
+  lastWeek: cube(where: { sales: { currency_code: { equals: "usd" }, day: { inDateRange: "from 7 days ago to 7 days ago" } } }) { sales { gross orders } }
+  trend: cube(where: { sales: { currency_code: { equals: "usd" }, day: { inDateRange: "from 13 days ago to now" } } }, orderBy: { sales: { date: asc } }) { sales { date gross } }
+  refunds: cube(where: { sales: { currency_code: { equals: "usd" }, day: { inDateRange: "from 29 days ago to now" } } }) { sales { refund_rate } }
+  refundsBefore: cube(where: { sales: { currency_code: { equals: "usd" }, day: { inDateRange: "from 59 days ago to 30 days ago" } } }) { sales { refund_rate } }
+  cancels: cube(where: { orders: { placed_at: { inDateRange: "from 29 days ago to now" } } }) { orders { cancel_rate } }
+  cancelsBefore: cube(where: { orders: { placed_at: { inDateRange: "from 59 days ago to 30 days ago" } } }) { orders { cancel_rate } }
+}

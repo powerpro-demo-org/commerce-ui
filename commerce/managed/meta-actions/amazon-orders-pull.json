@@ -1,0 +1,9 @@
+{
+	"$comment": "External reads (engine js), hourly. Push (TASK-93.6) is the main way Amazon orders arrive; this is its backstop and its health check (amazon.notifications_missed).",
+	"id": "5a3f0a8e-0011-4c6e-9a51-00000000000d",
+	"name": "commerce.amazon_orders_pull",
+	"description": "Hourly: find Amazon orders that didn't reach us and import them",
+	"fact": "5a3f0a8e-000f-4c6e-9a51-000000000011",
+	"engine": "js",
+	"script": "amazon-orders-pull.js"
+}

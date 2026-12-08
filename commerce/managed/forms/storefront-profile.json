@@ -1,0 +1,37 @@
+{
+	"$comment": "The storefront's profile on the public door (A5.5; granted to the storefront account role): the shopper edits their name and phone. Written as form_writer with the shopper's session: commerce.customer's RLS lets a session change only its own account's row (48-customer.sql). The email is the sign-in identity: not here.",
+	"id": "5a3f0a8e-000a-4c6e-9a51-000000000021",
+	"title": "Storefront: profile",
+	"description": "A shopper's name and phone",
+	"table": "commerce.customer",
+	"dialog": {
+		"id": "5a3f0a8e-000b-4c6e-9a51-0000000000c5",
+		"title": "Profile",
+		"description": "The shopper's name and phone."
+	},
+	"fields": [
+		{
+			"id": "5a3f0a8e-000b-4c6e-9a51-0000000000c6",
+			"type": "textInput",
+			"name": "first_name",
+			"label": "First name"
+		},
+		{
+			"id": "5a3f0a8e-000b-4c6e-9a51-0000000000c7",
+			"type": "textInput",
+			"name": "last_name",
+			"label": "Last name"
+		},
+		{
+			"id": "5a3f0a8e-000b-4c6e-9a51-0000000000c8",
+			"type": "textInput",
+			"name": "phone",
+			"label": "Phone"
+		}
+	],
+	"button": {
+		"id": "5a3f0a8e-000b-4c6e-9a51-0000000000c9",
+		"label": "Save",
+		"write": "save"
+	}
+}

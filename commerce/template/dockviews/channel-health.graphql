@@ -1,0 +1,6 @@
+# One row per active channel: its rates and its own limits (cube channel_health).
+query ChannelHealth {
+  cube(orderBy: { channel_health: { channel_name: asc } }) {
+    channel_health { channel_name late_ship_rate late_ship_limit valid_tracking_rate valid_tracking_min seller_cancel_rate seller_cancel_limit }
+  }
+}

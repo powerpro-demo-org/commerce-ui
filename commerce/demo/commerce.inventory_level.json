@@ -1,0 +1,79 @@
+[
+	{
+		"id": "63266ffb-2df9-4813-a764-0125ccfe610d",
+		"inventory_item_id": "6a0a73c2-3cf1-4d63-8b50-ba178ee70eab",
+		"location_id": "2ebf1fd0-a353-46ae-a92c-dd29072cdeee",
+		"stocked_quantity": 20,
+		"reorder_point": null
+	},
+	{
+		"id": "670fd1af-3e25-4976-946f-ad6ffcc8f0a0",
+		"inventory_item_id": "6c844031-6a2c-4aef-b6d7-dc131db6dc2b",
+		"location_id": "2ebf1fd0-a353-46ae-a92c-dd29072cdeee",
+		"stocked_quantity": 20,
+		"reorder_point": null
+	},
+	{
+		"id": "e949b4db-d90b-428e-9f56-7d0dd7605fd2",
+		"inventory_item_id": "26371126-4370-4ccf-969d-ee063468e3d4",
+		"location_id": "ffe4f0d8-b739-4c9b-a40f-aba341c5dd0e",
+		"stocked_quantity": 0,
+		"reorder_point": null
+	},
+	{
+		"id": "7c6fbc97-adea-43c2-85e5-544f5d4d5965",
+		"inventory_item_id": "19d75786-3f36-4440-8497-d5d7d927c4b4",
+		"location_id": "2ebf1fd0-a353-46ae-a92c-dd29072cdeee",
+		"stocked_quantity": 20,
+		"reorder_point": null
+	},
+	{
+		"id": "21562838-e52f-470a-88ec-003229d01165",
+		"inventory_item_id": "19d75786-3f36-4440-8497-d5d7d927c4b4",
+		"location_id": "ffe4f0d8-b739-4c9b-a40f-aba341c5dd0e",
+		"stocked_quantity": 0,
+		"reorder_point": null
+	},
+	{
+		"id": "1270179d-fbf8-469e-8573-715b0bd3a94c",
+		"inventory_item_id": "2af1cbba-5ea2-4f3e-aca8-58a7d938e150",
+		"location_id": "2ebf1fd0-a353-46ae-a92c-dd29072cdeee",
+		"stocked_quantity": 0,
+		"reorder_point": null
+	},
+	{
+		"id": "09de8e2c-5580-47e6-96f1-5bf520ede4e8",
+		"inventory_item_id": "6d705d69-cc88-4b1d-ae12-93a1ebc220fb",
+		"location_id": "2ebf1fd0-a353-46ae-a92c-dd29072cdeee",
+		"stocked_quantity": 0,
+		"reorder_point": null
+	},
+	{
+		"id": "69204dd4-845f-4ce1-bc19-d5b1d8742077",
+		"inventory_item_id": "6d705d69-cc88-4b1d-ae12-93a1ebc220fb",
+		"location_id": "ffe4f0d8-b739-4c9b-a40f-aba341c5dd0e",
+		"stocked_quantity": 2,
+		"reorder_point": null
+	},
+	{
+		"id": "eab63ffd-9843-4255-aa50-88022a4415db",
+		"inventory_item_id": "2af1cbba-5ea2-4f3e-aca8-58a7d938e150",
+		"location_id": "ffe4f0d8-b739-4c9b-a40f-aba341c5dd0e",
+		"stocked_quantity": 100,
+		"reorder_point": 25
+	},
+	{
+		"id": "30f9a289-9ac2-4253-9108-50d4c6956514",
+		"inventory_item_id": "6c844031-6a2c-4aef-b6d7-dc131db6dc2b",
+		"location_id": "ffe4f0d8-b739-4c9b-a40f-aba341c5dd0e",
+		"stocked_quantity": 100,
+		"reorder_point": 40
+	},
+	{
+		"id": "ad8ee962-3bba-4884-8141-10127f5a1983",
+		"inventory_item_id": "6a0a73c2-3cf1-4d63-8b50-ba178ee70eab",
+		"location_id": "ffe4f0d8-b739-4c9b-a40f-aba341c5dd0e",
+		"stocked_quantity": 100,
+		"reorder_point": 40
+	}
+]

@@ -1,0 +1,4 @@
+# Channels against their own limits (cube channel_health: 30 days; seller cancels 7).
+query ChannelLimits {
+  limits: cube { channel_health { over_limit_count close_to_limit_count seller_canceled } }
+}

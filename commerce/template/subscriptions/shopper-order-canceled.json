@@ -1,0 +1,10 @@
+{
+	"$comment": "The shopper hears their order was canceled, worded by why (order.cancel_reason, as commerce.order_cancel's caller said). Was the order process's email step.",
+	"id": "5a3f0a8e-0013-4c6e-9a51-000000000006",
+	"name": "Shopper: order canceled",
+	"description": "Tells the shopper their order was canceled",
+	"fact": "5a3f0a8e-000f-4c6e-9a51-000000000009",
+	"recipient": "customer",
+	"title": "Order #{{ event.display_id }} canceled - {{ org.name }}",
+	"body": "shopper-order-canceled.md"
+}

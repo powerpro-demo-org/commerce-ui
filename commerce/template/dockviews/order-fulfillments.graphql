@@ -1,0 +1,19 @@
+query OrderFulfillments($order_id: UUID!) {
+  v_fulfillment_adminCollection(filter: { order_id: { eq: $order_id } }, orderBy: [{ created_at: AscNullsLast }]) {
+    edges {
+      node {
+        id
+        location_name
+        provider_code
+        provider_name
+        status
+        released
+        items_summary
+        carrier
+        tracking_number
+        failure_reason
+        created_at
+      }
+    }
+  }
+}

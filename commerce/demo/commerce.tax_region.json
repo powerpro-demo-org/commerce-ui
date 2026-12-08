@@ -1,0 +1,26 @@
+[
+	{
+		"id": "b2328581-fd69-49d9-ae70-bf72e518dd42",
+		"country_code": "us",
+		"province_code": null,
+		"parent_id": null
+	},
+	{
+		"id": "6b7c353e-5d8f-4ecb-83a1-87241dbddab7",
+		"country_code": "de",
+		"province_code": null,
+		"parent_id": null
+	},
+	{
+		"id": "6d5b3a71-ceee-4cba-8f8a-c66ec0daf7da",
+		"country_code": "jp",
+		"province_code": null,
+		"parent_id": null
+	},
+	{
+		"id": "cbd72fb2-d127-4000-b8bc-42f59296794c",
+		"country_code": "us",
+		"province_code": "ca",
+		"parent_id": "b2328581-fd69-49d9-ae70-bf72e518dd42"
+	}
+]

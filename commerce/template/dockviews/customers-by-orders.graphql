@@ -1,0 +1,4 @@
+# Customers by how many orders they have placed.
+query CustomersByOrders {
+  cube(orderBy: { customer_stats: { orders_bucket: asc } }) { customer_stats { orders_bucket count } }
+}

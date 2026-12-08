@@ -1,0 +1,5 @@
+query {
+  customerCollection(orderBy: [{ created_at: DescNullsLast }], first: 100) {
+    edges { node { id email first_name last_name phone created_at } }
+  }
+}

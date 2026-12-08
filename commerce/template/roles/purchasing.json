@@ -1,0 +1,9 @@
+{
+	"$comment": "Staff who keep stock coming (\"Catalog & stock\": reorder now, days of cover). Add people with user_role.",
+	"id": "5a3f0a8e-000d-4c6e-9a51-000000000007",
+	"name": "Purchasing",
+	"description": "Keep what sells in stock: reorder points, incoming stock",
+	"portals": [
+		"operations"
+	]
+}

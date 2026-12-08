@@ -1,0 +1,10 @@
+{
+	"$comment": "The shopper hears a parcel is on its way, with its tracking. An order shipping from two locations sends two. Was the fulfillment process's email step; reaches the customer through the parcel's order.",
+	"id": "5a3f0a8e-0013-4c6e-9a51-000000000007",
+	"name": "Shopper: parcel shipped",
+	"description": "Tells the shopper a parcel of their order is on its way",
+	"fact": "5a3f0a8e-000f-4c6e-9a51-000000000005",
+	"recipient": "order.customer",
+	"title": "Order #{{ event.order.display_id }} shipped - {{ org.name }}",
+	"body": "shopper-shipment.md"
+}

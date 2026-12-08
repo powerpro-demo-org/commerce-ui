@@ -1,0 +1,16 @@
+{
+	"$comment": "A signed-in storefront session adds it (realms/storefront.json): what a customer may use on their own account. External: nobody on staff is a member, it opens no portal. Its own: the address book and profile (forms/storefront-*), the orders list, asking to cancel an order.",
+	"id": "5a3f0a8e-000d-4c6e-9a51-000000000009",
+	"name": "Storefront: account",
+	"description": "A signed-in storefront customer",
+	"queries": [
+		"5a3f0a8e-0007-4c6e-9a51-000000000305"
+	],
+	"actions": [
+		"5a3f0a8e-0011-4c6e-9a51-00000000002c"
+	],
+	"forms": [
+		"5a3f0a8e-000a-4c6e-9a51-000000000020",
+		"5a3f0a8e-000a-4c6e-9a51-000000000021"
+	]
+}

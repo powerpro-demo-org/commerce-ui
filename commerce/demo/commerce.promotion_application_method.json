@@ -1,0 +1,34 @@
+[
+	{
+		"id": "ea5ce098-0d84-4af8-b7f0-11225d990487",
+		"promotion_id": "1436919b-7a41-4532-9ff0-5adb5b6fc968",
+		"type": "percentage",
+		"value": "10",
+		"target": "items",
+		"allocation": "across"
+	},
+	{
+		"id": "0d35d747-c3ee-4ca8-8d4a-13f4eaaaff33",
+		"promotion_id": "1092f3c7-9887-4820-84ee-880306f9a322",
+		"type": "percentage",
+		"value": "100",
+		"target": "shipping_methods",
+		"allocation": "each"
+	},
+	{
+		"id": "51d11791-04a2-49c3-b221-3f92591b2e81",
+		"promotion_id": "8129baa2-683f-4983-b6bb-c19899b9bdf8",
+		"type": "percentage",
+		"value": "50",
+		"target": "items",
+		"allocation": "across"
+	},
+	{
+		"id": "d03833a9-9810-45c2-9724-9e29b7f98cc8",
+		"promotion_id": "faa6348b-b463-4afb-9078-94f37c26f410",
+		"type": "percentage",
+		"value": "20",
+		"target": "items",
+		"allocation": "across"
+	}
+]

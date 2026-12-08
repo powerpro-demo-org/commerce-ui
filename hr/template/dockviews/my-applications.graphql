@@ -1,0 +1,6 @@
+# The viewer's own applications, newest first.
+query MyApplications($applicant: UUID!) {
+  v_role_applicationCollection(filter: { applicant: { eq: $applicant } }, orderBy: [{ created_at: DescNullsLast }], first: 50) {
+    edges { node { id role_name status created_at decided_at decision_note } }
+  }
+}

@@ -1,0 +1,17 @@
+{
+	"$comment": "The provider shipped it (status became shipped).",
+	"id": "5a3f0a8e-000f-4c6e-9a51-000000000005",
+	"name": "fulfillment.shipped",
+	"description": "The provider shipped it",
+	"kind": "row",
+	"table": "commerce.fulfillment",
+	"operations": [
+		"UPDATE"
+	],
+	"changedColumns": [
+		"status"
+	],
+	"filter": {
+		"status": "shipped"
+	}
+}

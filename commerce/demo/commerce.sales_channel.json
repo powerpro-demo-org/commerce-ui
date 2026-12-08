@@ -1,0 +1,37 @@
+[
+	{
+		"id": "6b19d609-dfb2-9b80-a4ce-06ec5da8dcb6",
+		"kind": "storefront",
+		"name": "Online store",
+		"payment_collected_by": "merchant",
+		"order_managed_by": "merchant",
+		"region_id": null,
+		"currency_id": null,
+		"config": {},
+		"handling_days": 1,
+		"order_cutoff_time": "14:00:00",
+		"timezone": "America/Los_Angeles",
+		"late_ship_limit": null,
+		"valid_tracking_min": null,
+		"seller_cancel_limit": null
+	},
+	{
+		"id": "c8a9cfa9-8b5d-4792-9adf-25fe8ffb4533",
+		"kind": "other",
+		"name": "Test Marketplace",
+		"payment_collected_by": "channel",
+		"order_managed_by": "channel",
+		"region_id": "75a6d9b7-7de4-41ae-8acc-ec92f1b51552",
+		"currency_id": "60cce6d2-e01e-cad7-5213-7b91e336eb1a",
+		"config": {
+			"buyerOrderUrl": "https://example.com/marketplace/my-orders/{externalId}",
+			"sellerOrderUrl": "https://example.com/marketplace/seller/orders/{externalId}"
+		},
+		"handling_days": 1,
+		"order_cutoff_time": "14:00:00",
+		"timezone": "America/New_York",
+		"late_ship_limit": "0.04",
+		"valid_tracking_min": "0.95",
+		"seller_cancel_limit": "0.025"
+	}
+]

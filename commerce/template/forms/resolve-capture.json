@@ -1,0 +1,12 @@
+{
+	"$comment": "The order process's \"Capture failed\" task form: capture again, or cancel the order (its guard decides; the shopper is mailed). Its roles come from the node.",
+	"id": "5a3f0a8e-000a-4c6e-9a51-00000000001d",
+	"title": "Resolve capture",
+	"description": "Order process: retry a refused capture, or cancel the order",
+	"table": "public.bpmn_user_task_inbox",
+	"dialog": {"id": "5a3f0a8e-000b-4c6e-9a51-000000000063", "title": "Resolve the failed capture", "description": "Retry captures the payment again. Cancel cancels the order, releases its stock and mails the shopper."},
+	"fields": [
+		{"id": "5a3f0a8e-000b-4c6e-9a51-0000000000a9", "type": "selectionField", "name": "decision", "label": "Decision", "required": true, "options": {"manual": [{"label": "Retry", "value": "retry"}, {"label": "Cancel the order", "value": "cancel"}]}}
+	],
+	"button": {"id": "5a3f0a8e-000b-4c6e-9a51-000000000064", "label": "Submit", "script": "resolve-capture.js"}
+}

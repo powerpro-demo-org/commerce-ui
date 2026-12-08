@@ -1,0 +1,14 @@
+{
+	"$comment": "Written pending when an order is canceled before capture (meta-actions/order-on-canceled). The provider is told after commit (meta-actions/payment-void-on-requested, js); the no-charge test provider's voids are written succeeded and never happen here.",
+	"id": "5a3f0a8e-000f-4c6e-9a51-00000000000f",
+	"name": "payment_void.requested",
+	"description": "An authorization is to be released at the payment provider",
+	"kind": "row",
+	"table": "commerce.payment_void",
+	"operations": [
+		"INSERT"
+	],
+	"filter": {
+		"status": "pending"
+	}
+}

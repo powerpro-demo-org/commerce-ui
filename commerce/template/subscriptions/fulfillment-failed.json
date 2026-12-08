@@ -1,0 +1,12 @@
+{
+	"$comment": "Fulfillment hears when a parcel can't ship, with the warehouse it was to leave from (a foreign key one deep).",
+	"id": "5a3f0a8e-0013-4c6e-9a51-000000000001",
+	"name": "Parcel can't ship",
+	"description": "A fulfillment failed at its warehouse",
+	"fact": "5a3f0a8e-000f-4c6e-9a51-000000000007",
+	"roles": ["Fulfillment"],
+	"default": "on",
+	"title": "Can't ship from {{ event.location.name }}",
+	"body": "fulfillment-failed.md",
+	"board": "5a3f0a8e-0006-4c6e-9a51-000000000102"
+}

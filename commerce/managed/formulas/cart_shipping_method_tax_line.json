@@ -1,0 +1,14 @@
+{
+	"$comment": "A tax line's amount after and before discounts, rounded on its own (rounding per tax line, not per sum: D4). It reads its shipping method, which sums these: the tables read each other, the columns don't.",
+	"table": "commerce.cart_shipping_method_tax_line",
+	"formulas": [
+		{
+			"column": "amount",
+			"formula": "ROUND((shipping_method.raw_subtotal - shipping_method.raw_discount) * rate / 100, shipping_method.digits)"
+		},
+		{
+			"column": "original_amount",
+			"formula": "ROUND(shipping_method.raw_subtotal * rate / 100, shipping_method.digits)"
+		}
+	]
+}

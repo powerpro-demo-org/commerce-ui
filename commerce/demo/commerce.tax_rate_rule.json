@@ -1,0 +1,12 @@
+[
+	{
+		"id": "295686c9-6294-476a-89c6-7ccb10f7ea87",
+		"tax_rate_id": "443cda1a-805c-4323-b34a-24c3805032e0",
+		"product_type_id": "f6d9b53b-0f16-452f-8e50-921305121df7"
+	},
+	{
+		"id": "5aa57889-cfb3-4b33-adc2-03bb0f07b5c7",
+		"tax_rate_id": "af2619c1-c066-480f-a7d8-18170a95e144",
+		"product_type_id": "f6d9b53b-0f16-452f-8e50-921305121df7"
+	}
+]

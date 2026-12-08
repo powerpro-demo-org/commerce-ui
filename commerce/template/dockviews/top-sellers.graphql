@@ -1,0 +1,6 @@
+# Units sold per item, orders placed in the last 30 days, the top 10.
+query TopSellers {
+  cube(where: { order_items: { placed_at: { inDateRange: "from 29 days ago to now" } } }, orderBy: { order_items: { quantity: desc } }, limit: 10) {
+    order_items { item_title quantity }
+  }
+}

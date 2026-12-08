@@ -1,0 +1,8 @@
+{
+	"$comment": "Called by name from commerce.refund_request_execute (js) with {refundRequestId}: the refund row carrying an approved request out, written pending or found under way / done.",
+	"id": "5a3f0a8e-0011-4c6e-9a51-000000000014",
+	"name": "commerce.refund_request_start",
+	"description": "Write the refund of an approved request pending (or find it) and answer what refunding at the provider needs",
+	"engine": "sql",
+	"script": "refund-request-start.sql"
+}

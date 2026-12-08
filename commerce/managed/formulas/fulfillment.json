@@ -1,0 +1,20 @@
+{
+	"$comment": "A fulfillment reads its order (rel.column, out of the document: computed when the fulfillment is written, then kept by the recompute queue): its release (the fact fulfillment.released is released becoming true) and who manages it.",
+	"table": "commerce.fulfillment",
+	"formulas": [
+		{
+			"column": "released",
+			"formula": "order.fulfillment_released_at IS NOT NULL"
+		},
+		{
+			"$comment": "Who manages its order: the Fulfillment Process mails the shopper (merchant) or tells the channel.",
+			"column": "order_managed_by",
+			"formula": "order.order_managed_by"
+		},
+		{
+			"$comment": "Whether it carries a tracking number (the channels' valid tracking rate): what Cube reads, never the number itself.",
+			"column": "has_tracking",
+			"formula": "tracking_number IS NOT NULL"
+		}
+	]
+}

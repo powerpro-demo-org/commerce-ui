@@ -1,0 +1,22 @@
+{
+	"$comment": "\"Role applications\": who may apply for a role -- the roles they must already hold, any one of them or all. Above the list it starts empty and adds a role's policy; on a row it edits that one. The required roles are written with the row (form.mjs relation).",
+	"id": "6c2b9e40-000a-4c6e-9a51-000000000003",
+	"title": "Who may apply",
+	"description": "HR: the roles someone must hold to apply for a role",
+	"type": "both",
+	"table": "hr.role_policy",
+	"dialog": { "id": "6c2b9e40-000b-4c6e-9a51-000000000020", "title": "Who may apply", "description": "Nobody listed: anyone signed in may apply. Applications already sent aren't checked again until they are approved." },
+	"fields": [
+		{ "id": "6c2b9e40-000b-4c6e-9a51-000000000021", "type": "selectionField", "name": "role_id", "label": "Role", "required": true, "options": { "graphql": "all-roles.graphql", "label": "name", "value": "id", "schema": "public" } },
+		{
+			"id": "6c2b9e40-000b-4c6e-9a51-000000000022",
+			"type": "selectionField",
+			"name": "required_role_ids",
+			"label": "Requires one of these roles",
+			"relation": { "table": "role_requirement", "parent": "policy_id", "child": "required_role_id" },
+			"options": { "graphql": "all-roles.graphql", "label": "name", "value": "id", "schema": "public" }
+		},
+		{ "id": "6c2b9e40-000b-4c6e-9a51-000000000023", "type": "checkbox", "name": "requires_all", "label": "Applicant needs all of them" }
+	],
+	"button": { "id": "6c2b9e40-000b-4c6e-9a51-000000000024", "label": "Save", "write": "save" }
+}

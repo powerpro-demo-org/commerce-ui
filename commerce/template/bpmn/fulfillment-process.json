@@ -1,0 +1,393 @@
+{
+	"$comment": [
+		"The Fulfillment Process (slug fulfillment-process): one per fulfillment -- a location's share of an order. It starts",
+		"on the row fact fulfillment.released (vars.fulfillment = the fulfillment row), submits it to its provider and waits for",
+		"the provider's facts on that row (fulfillment.shipped / .failed / .delivered, kept 30 days so one that comes early still",
+		"lands). Shipped: when the channel manages the order (the row's order_managed_by, a formula) it is told; the shopper hears",
+		"from the subscription 'Shopper: parcel shipped'. Can't ship: staff retry or reroute (a rerouted fulfillment is released, and has its own process).",
+		"v2 (TASK-16): no Load channel, the who-manages-it branch drawn as a gateway."
+	],
+	"id": "5a3f0a8e-0001-4c6e-9a51-000000000002",
+	"name": "Fulfillment Process",
+	"versions": [
+		{
+			"id": "5a3f0a8e-0002-4c6f-9a51-000000000104",
+			"name": "v2",
+			"nodes": [
+				{
+					"id": "5a3f0a8e-0003-4c6f-9a51-000000000600",
+					"name": "Fulfillment requested",
+					"type": "bpmn:startEvent",
+					"at": [
+						40,
+						100
+					],
+					"on": {
+						"fact": "5a3f0a8e-000f-4c6e-9a51-000000000004",
+						"writesAs": "fulfillment"
+					},
+					"scenarios": [
+						{
+							"id": "5a3f0a8e-0005-4c6f-9a51-000000000104",
+							"name": "storefront order released",
+							"answers": [
+								{
+									"kind": "fact",
+									"setup": "fulfillment-process/scenarios/released.js"
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "5a3f0a8e-0003-4c6f-9a51-000000000601",
+					"name": "Submit",
+					"type": "bpmn:scriptTask",
+					"at": [
+						160,
+						100
+					],
+					"script": "fulfillment-process/submit.js"
+				},
+				{
+					"id": "5a3f0a8e-0003-4c6f-9a51-000000000602",
+					"name": "Wait for the provider",
+					"type": "bpmn:eventBasedGateway",
+					"at": [
+						320,
+						95
+					]
+				},
+				{
+					"id": "5a3f0a8e-0003-4c6f-9a51-000000000603",
+					"name": "Shipped",
+					"type": "bpmn:interMediateEvent:message",
+					"at": [
+						460,
+						40
+					],
+					"on": {
+						"fact": "5a3f0a8e-000f-4c6e-9a51-000000000005",
+						"writesAs": "shipped",
+						"correlation": "subject_row",
+						"keepFor": "P30D"
+					},
+					"scenarios": [
+						{
+							"id": "5a3f0a8e-0005-4c6f-9a51-000000000105",
+							"name": "ships",
+							"answers": [
+								{
+									"kind": "fact",
+									"setup": "fulfillment-process/scenarios/ships.js"
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "5a3f0a8e-0003-4c6f-9a51-000000000604",
+					"name": "Can't ship",
+					"type": "bpmn:interMediateEvent:message",
+					"at": [
+						460,
+						240
+					],
+					"on": {
+						"fact": "5a3f0a8e-000f-4c6e-9a51-000000000007",
+						"writesAs": "failure",
+						"correlation": "subject_row",
+						"keepFor": "P30D"
+					},
+					"scenarios": [
+						{
+							"id": "5a3f0a8e-0005-4c6f-9a51-000000000106",
+							"name": "out of stock",
+							"answers": [
+								{
+									"kind": "fact",
+									"setup": "fulfillment-process/scenarios/cant-ship.js"
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "5a3f0a8e-0003-4c6f-9a51-000000000605",
+					"name": "Confirm shipment to the channel",
+					"type": "bpmn:scriptTask",
+					"at": [
+						700,
+						110
+					],
+					"script": "fulfillment-process/confirm-shipment.js"
+				},
+				{
+					"id": "5a3f0a8e-0003-4c6f-9a51-000000000607",
+					"name": "Wait for delivery",
+					"type": "bpmn:eventBasedGateway",
+					"at": [
+						900,
+						35
+					]
+				},
+				{
+					"id": "5a3f0a8e-0003-4c6f-9a51-000000000608",
+					"name": "Delivered",
+					"type": "bpmn:interMediateEvent:message",
+					"at": [
+						1020,
+						0
+					],
+					"on": {
+						"fact": "5a3f0a8e-000f-4c6e-9a51-000000000006",
+						"writesAs": "delivered",
+						"correlation": "subject_row",
+						"keepFor": "P30D"
+					},
+					"scenarios": [
+						{
+							"id": "5a3f0a8e-0005-4c6f-9a51-000000000107",
+							"name": "delivered",
+							"answers": [
+								{
+									"kind": "fact",
+									"setup": "fulfillment-process/scenarios/delivered.js"
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "5a3f0a8e-0003-4c6f-9a51-000000000609",
+					"name": "30 days",
+					"type": "bpmn:interMediateEvent:timer",
+					"at": [
+						1020,
+						120
+					],
+					"timer": "P30D",
+					"scenarios": [
+						{
+							"id": "5a3f0a8e-0005-4c6f-9a51-000000000108",
+							"name": "no delivery report",
+							"answers": [
+								{
+									"kind": "fire"
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "5a3f0a8e-0003-4c6f-9a51-00000000060a",
+					"name": "Done",
+					"type": "bpmn:endEvent",
+					"at": [
+						1140,
+						0
+					]
+				},
+				{
+					"id": "5a3f0a8e-0003-4c6f-9a51-00000000060b",
+					"name": "Done (no delivery report)",
+					"type": "bpmn:endEvent",
+					"at": [
+						1140,
+						120
+					]
+				},
+				{
+					"id": "5a3f0a8e-0003-4c6f-9a51-00000000060c",
+					"name": "Fulfillment failed",
+					"type": "bpmn:userTask",
+					"roles": [
+						{
+							"id": "5a3f0a8e-0012-4c6f-9a51-000000000003",
+							"role": "Fulfillment"
+						}
+					],
+					"at": [
+						580,
+						220
+					],
+					"size": [
+						140,
+						80
+					],
+					"form": "5a3f0a8e-000a-4c6e-9a51-000000000014",
+					"scenarios": [
+						{
+							"id": "5a3f0a8e-0005-4c6f-9a51-000000000109",
+							"name": "retry",
+							"answers": [
+								{
+									"kind": "complete",
+									"payload": {
+										"decision": "retry"
+									}
+								}
+							],
+							"enabled": false
+						}
+					]
+				},
+				{
+					"id": "5a3f0a8e-0003-4c6f-9a51-00000000060f",
+					"name": "Retry or reroute?",
+					"type": "bpmn:exclusiveGateway",
+					"at": [
+						780,
+						235
+					]
+				},
+				{
+					"id": "5a3f0a8e-0003-4c6f-9a51-000000000610",
+					"name": "Reroute",
+					"type": "bpmn:scriptTask",
+					"at": [
+						900,
+						240
+					],
+					"script": "fulfillment-process/reroute.js"
+				},
+				{
+					"id": "5a3f0a8e-0003-4c6f-9a51-000000000611",
+					"name": "Rerouted?",
+					"type": "bpmn:exclusiveGateway",
+					"at": [
+						1040,
+						235
+					]
+				},
+				{
+					"id": "5a3f0a8e-0003-4c6f-9a51-000000000612",
+					"name": "Done (rerouted)",
+					"type": "bpmn:endEvent",
+					"at": [
+						1160,
+						240
+					]
+				},
+				{
+					"id": "5a3f0a8e-0003-4c6f-9a51-0000000006a0",
+					"name": "Who manages the order?",
+					"type": "bpmn:exclusiveGateway",
+					"at": [
+						580,
+						35
+					]
+				}
+			],
+			"edges": [
+				{
+					"id": "5a3f0a8e-0004-4c6f-9a51-000000000600",
+					"from": "5a3f0a8e-0003-4c6f-9a51-000000000600",
+					"to": "5a3f0a8e-0003-4c6f-9a51-000000000601"
+				},
+				{
+					"id": "5a3f0a8e-0004-4c6f-9a51-000000000601",
+					"from": "5a3f0a8e-0003-4c6f-9a51-000000000601",
+					"to": "5a3f0a8e-0003-4c6f-9a51-000000000602"
+				},
+				{
+					"id": "5a3f0a8e-0004-4c6f-9a51-000000000602",
+					"from": "5a3f0a8e-0003-4c6f-9a51-000000000602",
+					"to": "5a3f0a8e-0003-4c6f-9a51-000000000603"
+				},
+				{
+					"id": "5a3f0a8e-0004-4c6f-9a51-000000000603",
+					"from": "5a3f0a8e-0003-4c6f-9a51-000000000602",
+					"to": "5a3f0a8e-0003-4c6f-9a51-000000000604"
+				},
+				{
+					"id": "5a3f0a8e-0004-4c6f-9a51-000000000607",
+					"from": "5a3f0a8e-0003-4c6f-9a51-000000000607",
+					"to": "5a3f0a8e-0003-4c6f-9a51-000000000608"
+				},
+				{
+					"id": "5a3f0a8e-0004-4c6f-9a51-000000000608",
+					"from": "5a3f0a8e-0003-4c6f-9a51-000000000607",
+					"to": "5a3f0a8e-0003-4c6f-9a51-000000000609"
+				},
+				{
+					"id": "5a3f0a8e-0004-4c6f-9a51-000000000609",
+					"from": "5a3f0a8e-0003-4c6f-9a51-000000000608",
+					"to": "5a3f0a8e-0003-4c6f-9a51-00000000060a"
+				},
+				{
+					"id": "5a3f0a8e-0004-4c6f-9a51-00000000060a",
+					"from": "5a3f0a8e-0003-4c6f-9a51-000000000609",
+					"to": "5a3f0a8e-0003-4c6f-9a51-00000000060b"
+				},
+				{
+					"id": "5a3f0a8e-0004-4c6f-9a51-00000000060b",
+					"from": "5a3f0a8e-0003-4c6f-9a51-000000000604",
+					"to": "5a3f0a8e-0003-4c6f-9a51-00000000060c"
+				},
+				{
+					"id": "5a3f0a8e-0004-4c6f-9a51-00000000060e",
+					"from": "5a3f0a8e-0003-4c6f-9a51-00000000060c",
+					"to": "5a3f0a8e-0003-4c6f-9a51-00000000060f"
+				},
+				{
+					"id": "5a3f0a8e-0004-4c6f-9a51-00000000060f",
+					"from": "5a3f0a8e-0003-4c6f-9a51-00000000060f",
+					"to": "5a3f0a8e-0003-4c6f-9a51-000000000610",
+					"name": "reroute",
+					"condition": "return context.vars.decision === \"reroute\";"
+				},
+				{
+					"id": "5a3f0a8e-0004-4c6f-9a51-000000000610",
+					"from": "5a3f0a8e-0003-4c6f-9a51-00000000060f",
+					"to": "5a3f0a8e-0003-4c6f-9a51-000000000601",
+					"name": "retry",
+					"default": true
+				},
+				{
+					"id": "5a3f0a8e-0004-4c6f-9a51-000000000611",
+					"from": "5a3f0a8e-0003-4c6f-9a51-000000000610",
+					"to": "5a3f0a8e-0003-4c6f-9a51-000000000611"
+				},
+				{
+					"id": "5a3f0a8e-0004-4c6f-9a51-000000000612",
+					"from": "5a3f0a8e-0003-4c6f-9a51-000000000611",
+					"to": "5a3f0a8e-0003-4c6f-9a51-00000000060c",
+					"name": "refused",
+					"condition": "return !!context.vars.reroute?.refused;"
+				},
+				{
+					"id": "5a3f0a8e-0004-4c6f-9a51-000000000613",
+					"from": "5a3f0a8e-0003-4c6f-9a51-000000000611",
+					"to": "5a3f0a8e-0003-4c6f-9a51-000000000612",
+					"name": "rerouted",
+					"default": true
+				},
+				{
+					"id": "5a3f0a8e-0004-4c6f-9a51-0000000006a0",
+					"from": "5a3f0a8e-0003-4c6f-9a51-000000000603",
+					"to": "5a3f0a8e-0003-4c6f-9a51-0000000006a0"
+				},
+				{
+					"id": "5a3f0a8e-0004-4c6f-9a51-0000000006a1",
+					"from": "5a3f0a8e-0003-4c6f-9a51-0000000006a0",
+					"to": "5a3f0a8e-0003-4c6f-9a51-000000000607",
+					"name": "we manage it",
+					"condition": "return context.vars.shipped.order_managed_by === \"merchant\";"
+				},
+				{
+					"id": "5a3f0a8e-0004-4c6f-9a51-0000000006a2",
+					"from": "5a3f0a8e-0003-4c6f-9a51-0000000006a0",
+					"to": "5a3f0a8e-0003-4c6f-9a51-000000000605",
+					"name": "the channel manages it",
+					"default": true
+				},
+				{
+					"id": "5a3f0a8e-0004-4c6f-9a51-0000000006a4",
+					"from": "5a3f0a8e-0003-4c6f-9a51-000000000605",
+					"to": "5a3f0a8e-0003-4c6f-9a51-000000000607"
+				}
+			]
+		}
+	]
+}

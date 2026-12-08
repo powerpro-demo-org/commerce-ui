@@ -1,0 +1,66 @@
+# One process instance's diagram: the version's nodes and edges, the instance's steps and waiting tasks (componentKey Bpmn).
+query BpmnInstanceDiagramView($version_id: UUID!, $instance_id: UUID) {
+  bpmn_nodeCollection(
+    filter: { bpmn_version_id: { eq: $version_id } }
+    first: 100
+  ) {
+    edges {
+      node {
+        id
+        name
+        type
+        ui_payload
+        engine_payload
+      }
+    }
+  }
+  bpmn_edgeCollection(
+    filter: { bpmn_version_id: { eq: $version_id } }
+    first: 100
+  ) {
+    edges {
+      node {
+        id
+        name
+        type
+        source_id
+        target_id
+        ui_payload
+      }
+    }
+  }
+  bpmn_instance_stepCollection(
+    filter: { bpmn_instance_id: { eq: $instance_id } }
+    first: 100
+  ) {
+    edges {
+      node {
+        id
+        name
+        bpmn_node_id
+        status
+        created_at
+        completed_at
+        duration_ms
+        context
+      }
+    }
+  }
+  bpmn_user_task_inboxCollection(
+    filter: { bpmn_instance_id: { eq: $instance_id } }
+    first: 100
+  ) {
+    edges {
+      node {
+        id
+        name
+        status
+        created_at
+        form_definition_id
+        bpmn_node_id
+        bpmn_instance_id
+        bpmn_instance_step_id
+      }
+    }
+  }
+}

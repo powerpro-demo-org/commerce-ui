@@ -1,0 +1,14 @@
+{
+	"$comment": "Staff asked to refund (a refund request born 'requested'; one a process already approved is not this). Starts the Refund Process.",
+	"id": "5a3f0a8e-000f-4c6e-9a51-000000000008",
+	"name": "refund.requested",
+	"description": "Staff asked to refund",
+	"kind": "row",
+	"table": "commerce.refund_request",
+	"operations": [
+		"INSERT"
+	],
+	"filter": {
+		"status": "requested"
+	}
+}

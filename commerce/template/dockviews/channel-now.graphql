@@ -1,0 +1,4 @@
+# Orders whose ship-by is within 4 hours and that aren't shipped: late on their channel unless they go out now.
+query ChannelNow($inFourHours: Datetime!) {
+  atRisk: orderCollection(filter: { status: { eq: pending }, fulfillment_status: { eq: unfulfilled }, ship_by: { lt: $inFourHours } }) { totalCount }
+}

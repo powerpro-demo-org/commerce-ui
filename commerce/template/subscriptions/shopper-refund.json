@@ -1,0 +1,10 @@
+{
+	"$comment": "The shopper hears money went back to them: every refund that succeeded on their order -- a refund request the refund process carried out, an order canceled after capture, or one made in the provider's dashboard. Was the refund process's email step; reaches the customer through the payment's order.",
+	"id": "5a3f0a8e-0013-4c6e-9a51-000000000008",
+	"name": "Shopper: refunded",
+	"description": "Tells the shopper money went back to them",
+	"fact": "5a3f0a8e-000f-4c6e-9a51-00000000000d",
+	"recipient": "payment.order.customer",
+	"title": "Your refund from {{ org.name }}",
+	"body": "shopper-refund.md"
+}

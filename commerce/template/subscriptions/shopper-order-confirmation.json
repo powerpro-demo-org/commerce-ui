@@ -1,0 +1,10 @@
+{
+	"$comment": "The shopper hears their order was placed (was the order process's email step). To the order's customer: storefront checkout always sets it; a marketplace order has none, and its marketplace mails its own buyer.",
+	"id": "5a3f0a8e-0013-4c6e-9a51-000000000005",
+	"name": "Shopper: order confirmed",
+	"description": "Tells the shopper their order was placed",
+	"fact": "5a3f0a8e-000f-4c6e-9a51-000000000001",
+	"recipient": "customer",
+	"title": "Order #{{ event.display_id }} confirmed - {{ org.name }}",
+	"body": "shopper-order-confirmation.md"
+}

@@ -1,0 +1,6 @@
+# Orders matching $where (each drill-down says which). order_id is what the Order card beside the lists reads.
+query OrdersList($where: orderFilter, $orderBy: [orderOrderBy!]) {
+  orderCollection(filter: $where, orderBy: $orderBy, first: 100) {
+    edges { node { id order_id: id display_id placed_at ship_by email status fulfillment_status cancel_requested_at sales_channel { name } order_payment { total status currency_code } } }
+  }
+}

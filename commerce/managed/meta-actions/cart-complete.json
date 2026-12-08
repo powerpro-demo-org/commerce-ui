@@ -1,0 +1,8 @@
+{
+	"$comment": "Called by name (public.meta_action_call) with {cartId, authorization}: the storefront's checkout, one round trip. Its callers find and lock the cart (commerce.cart_complete, payment_session_complete_cart) until A5's portal does.",
+	"id": "5a3f0a8e-0011-4c6e-9a51-000000000008",
+	"name": "commerce.cart_complete",
+	"description": "Place the order of a cart: draft, its lines, the payment, then pending",
+	"engine": "sql",
+	"script": "cart-complete.sql"
+}

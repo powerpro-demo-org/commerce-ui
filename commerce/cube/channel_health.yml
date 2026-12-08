@@ -1,0 +1,60 @@
+# Each active channel against its own limits (sales_channel: late_ship_limit, valid_tracking_min, seller_cancel_limit; null =
+# none). One row per channel, its windows in the SQL -- the channels' own: late ship and valid tracking over orders first
+# shipped in the last 30 days, seller cancels over orders placed in the last 7 (Amazon's, the shortest). Late = first shipped
+# after its ship_by. Seller cancel = canceled by us (cancel_reason staff_request / authorization_expiring), not the buyer.
+# Close to a limit = within the margin the Channel health meters warn at: 20% of a max, 0.5% of a min.
+cubes:
+  - name: channel_health
+    sql: >
+      SELECT c.id, c.name AS channel_name, c.late_ship_limit, c.valid_tracking_min, c.seller_cancel_limit,
+             s.shipped_orders, s.late_orders, t.shipments, t.tracked, k.placed, k.seller_canceled
+      FROM commerce.sales_channel c
+      LEFT JOIN LATERAL (
+        SELECT count(*) AS shipped_orders, count(*) FILTER (WHERE x.first_shipped_at > x.ship_by) AS late_orders
+        FROM (SELECT o.ship_by, min(f.shipped_at) AS first_shipped_at
+              FROM commerce."order" o JOIN commerce.fulfillment f ON f.order_id = o.id
+              WHERE o.sales_channel_id = c.id AND f.shipped_at IS NOT NULL
+              GROUP BY o.id, o.ship_by) x
+        WHERE x.first_shipped_at >= now() - interval '30 days'
+      ) s ON true
+      LEFT JOIN LATERAL (
+        SELECT count(*) AS shipments, count(*) FILTER (WHERE f.has_tracking) AS tracked
+        FROM commerce.fulfillment f JOIN commerce."order" o ON o.id = f.order_id
+        WHERE o.sales_channel_id = c.id AND f.shipped_at >= now() - interval '30 days'
+      ) t ON true
+      LEFT JOIN LATERAL (
+        SELECT count(*) AS placed,
+               count(*) FILTER (WHERE o.canceled_at IS NOT NULL AND o.cancel_reason IN ('staff_request', 'authorization_expiring')) AS seller_canceled
+        FROM commerce."order" o
+        WHERE o.sales_channel_id = c.id AND o.status <> 'draft' AND o.placed_at >= now() - interval '7 days'
+      ) k ON true
+      WHERE c.is_active
+    dimensions:
+      - { name: id, sql: id, type: string, primary_key: true }
+      - { name: channel_name, title: Channel, sql: channel_name, type: string }
+      - { name: late_ship_rate, title: Late ship rate, sql: "late_orders::numeric / NULLIF(shipped_orders, 0)", type: number }
+      - { name: late_ship_limit, title: Late ship limit, sql: late_ship_limit, type: number }
+      - { name: valid_tracking_rate, title: Valid tracking rate, sql: "tracked::numeric / NULLIF(shipments, 0)", type: number }
+      - { name: valid_tracking_min, title: Valid tracking minimum, sql: valid_tracking_min, type: number }
+      - { name: seller_cancel_rate, title: Seller cancel rate, sql: "seller_canceled::numeric / NULLIF(placed, 0)", type: number }
+      - { name: seller_cancel_limit, title: Seller cancel limit, sql: seller_cancel_limit, type: number }
+      - name: over_limit
+        title: Over a limit
+        type: boolean
+        sql: >
+          coalesce(late_orders::numeric / NULLIF(shipped_orders, 0) > late_ship_limit, false)
+          OR coalesce(tracked::numeric / NULLIF(shipments, 0) < valid_tracking_min, false)
+          OR coalesce(seller_canceled::numeric / NULLIF(placed, 0) > seller_cancel_limit, false)
+      - name: close_to_limit
+        title: Close to a limit
+        type: boolean
+        sql: >
+          coalesce(late_orders::numeric / NULLIF(shipped_orders, 0) BETWEEN late_ship_limit * 0.8 AND late_ship_limit, false)
+          OR coalesce(tracked::numeric / NULLIF(shipments, 0) BETWEEN valid_tracking_min AND valid_tracking_min * 1.005, false)
+          OR coalesce(seller_canceled::numeric / NULLIF(placed, 0) BETWEEN seller_cancel_limit * 0.8 AND seller_cancel_limit, false)
+    measures:
+      - { name: count, type: count }
+      - { name: over_limit_count, title: Channels over a limit, type: count, filters: [{ sql: "{CUBE.over_limit}" }] }
+      - { name: close_to_limit_count, title: Channels close to a limit, type: count, filters: [{ sql: "{CUBE.close_to_limit} AND NOT {CUBE.over_limit}" }] }
+      - { name: seller_canceled, title: "Seller cancels, 7 days", sql: seller_canceled, type: sum }
+      - { name: late_orders, title: "Late orders, 30 days", sql: late_orders, type: sum }

@@ -1,0 +1,5 @@
+query CustomerAddresses($customer_id: UUID!) {
+  customer_addressCollection(filter: { customer_id: { eq: $customer_id } }, orderBy: [{ created_at: DescNullsLast }]) {
+    edges { node { id address is_default created_at } }
+  }
+}

@@ -1,0 +1,25 @@
+# Signed-in customers' orders (storefront: marketplaces keep their buyers), each with which of the customer's orders it is
+# (nth: 1 = their first). New = a first order; returning = any after. No names, no emails: only the customer's id.
+cubes:
+  - name: customer_orders
+    sql: >
+      SELECT o.id, o.customer_id, o.placed_at, s.gross, s.currency_code,
+             row_number() OVER (PARTITION BY o.customer_id ORDER BY o.placed_at, o.id) AS nth
+      FROM commerce."order" o
+      JOIN commerce.v_order_sales s ON s.id = o.id
+      WHERE o.customer_id IS NOT NULL
+    dimensions:
+      - { name: id, sql: id, type: string, primary_key: true }
+      - { name: customer_id, sql: customer_id, type: string }
+      - { name: placed_at, title: Placed, sql: placed_at, type: time }
+      - { name: week, title: Week, sql: "to_char(placed_at AT TIME ZONE 'UTC', 'IYYY-\"W\"IW')", type: string }
+      - { name: currency_code, title: Currency, sql: currency_code, type: string }
+      - { name: returning, title: Returning, sql: "nth > 1", type: boolean }
+    measures:
+      - { name: orders, type: count }
+      - { name: new_customers, title: New customers, type: count, filters: [{ sql: "{CUBE}.nth = 1" }] }
+      - { name: new_orders, title: New, type: count, filters: [{ sql: "{CUBE}.nth = 1" }] }
+      - { name: returning_orders, title: Returning, type: count, filters: [{ sql: "{CUBE}.nth > 1" }] }
+      - { name: gross, sql: gross, type: sum }
+      - { name: returning_gross, sql: gross, type: sum, filters: [{ sql: "{CUBE}.nth > 1" }] }
+      - { name: returning_share, title: Revenue from returning, sql: "{CUBE.returning_gross} / NULLIF({CUBE.gross}, 0)", type: number }

@@ -1,0 +1,3 @@
+query StorefrontProduct($handle: String!, $regionId: UUID, $countryCode: String) {
+  store_product(p_handle: $handle, p_region_id: $regionId, p_country_code: $countryCode)
+}

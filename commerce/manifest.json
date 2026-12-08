@@ -1,0 +1,11 @@
+{
+	"$comment": "The commerce app: a multi-channel OMS. schema/ is its Postgres schema; managed/ the facts other content binds to, and what its storefront uses on the public door (the realm storefront, its roles, queries, actions and forms); template/ the processes, boards, forms, subscriptions and roles each org copies once; demo/ the sample catalog and a generator for the demo orders. Install: pnpm tsx ../platform/tools/supabase/apps/install.mjs commerce --target local [--demo].",
+	"id": "commerce",
+	"version": "0.1.0",
+	"name": "Commerce",
+	"description": "Multi-channel order management: catalog, carts, orders, payments, fulfillment, refunds",
+	"icon": "shopping-cart",
+	"schema": "commerce",
+	"demo": { "generate": "demo/generate/run.ts" },
+	"requires": { "apps": ["platform"], "connectors": ["stripe", "amazon_sp_api", "google_maps"] }
+}

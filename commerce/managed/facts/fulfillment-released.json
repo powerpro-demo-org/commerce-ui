@@ -1,0 +1,19 @@
+{
+	"$comment": "A fulfillment waiting for its provider (requested) was handed to it: its formula released became true -- the order's release, or a reroute of a released order inserting a new one. A canceled one (rerouted before the release) becomes released too, and starts nothing. Starts its Fulfillment Process.",
+	"id": "5a3f0a8e-000f-4c6e-9a51-000000000004",
+	"name": "fulfillment.released",
+	"description": "A fulfillment was handed to its provider",
+	"kind": "row",
+	"table": "commerce.fulfillment",
+	"operations": [
+		"INSERT",
+		"UPDATE"
+	],
+	"changedColumns": [
+		"released"
+	],
+	"filter": {
+		"released": true,
+		"status": "requested"
+	}
+}

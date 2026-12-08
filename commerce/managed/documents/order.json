@@ -1,0 +1,12 @@
+{
+	"$comment": "An order and its lines: frozen with it once it is placed, copied from the cart, deleted with it. payment, fulfillment, refund_request and order_transaction point at the order too, but are written after it is placed: not lines.",
+	"document": "commerce.order",
+	"lines": [
+		{ "table": "commerce.order_line_item", "via": "order_id" },
+		{ "table": "commerce.order_line_item_adjustment", "via": "item_id" },
+		{ "table": "commerce.order_line_item_tax_line", "via": "item_id" },
+		{ "table": "commerce.order_shipping_method", "via": "order_id" },
+		{ "table": "commerce.order_shipping_method_adjustment", "via": "shipping_method_id" },
+		{ "table": "commerce.order_shipping_method_tax_line", "via": "shipping_method_id" }
+	]
+}

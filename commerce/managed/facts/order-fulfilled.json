@@ -1,0 +1,17 @@
+{
+	"$comment": "Nothing of the order is left to ship: its fulfillment_status became fulfilled (a formula over its fulfillments, computed in the writing transaction). The Order Process waits for it.",
+	"id": "5a3f0a8e-000f-4c6e-9a51-000000000003",
+	"name": "order.fulfilled",
+	"description": "Nothing of the order is left to ship",
+	"kind": "row",
+	"table": "commerce.order",
+	"operations": [
+		"UPDATE"
+	],
+	"changedColumns": [
+		"fulfillment_status"
+	],
+	"filter": {
+		"fulfillment_status": "fulfilled"
+	}
+}

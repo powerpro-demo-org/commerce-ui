@@ -1,0 +1,6 @@
+# Orders placed per hour (UTC): today, and the same weekday a week ago.
+query OrdersByHour {
+  cube(where: { orders: { placed_at: { inDateRange: "from 7 days ago to now" } } }, orderBy: { orders: { hour: asc } }) {
+    orders { hour placed_today placed_last_week }
+  }
+}

@@ -1,0 +1,56 @@
+[
+	{
+		"id": "f424e894-e27e-4ca1-aaf6-51ef057a7978",
+		"tax_region_id": "b2328581-fd69-49d9-ae70-bf72e518dd42",
+		"code": "US",
+		"name": "No federal sales tax",
+		"rate": "0",
+		"is_default": true,
+		"is_combinable": false
+	},
+	{
+		"id": "443cda1a-805c-4323-b34a-24c3805032e0",
+		"tax_region_id": "6b7c353e-5d8f-4ecb-83a1-87241dbddab7",
+		"code": "DE-ACC",
+		"name": "MwSt ermäßigt",
+		"rate": "7",
+		"is_default": false,
+		"is_combinable": false
+	},
+	{
+		"id": "c9049dac-5ca8-4044-8e37-39a01388e5d0",
+		"tax_region_id": "6b7c353e-5d8f-4ecb-83a1-87241dbddab7",
+		"code": "DE",
+		"name": "MwSt",
+		"rate": "19",
+		"is_default": true,
+		"is_combinable": false
+	},
+	{
+		"id": "7f76d2a9-c9ca-45d0-9574-b1826e32330e",
+		"tax_region_id": "6d5b3a71-ceee-4cba-8f8a-c66ec0daf7da",
+		"code": "JP",
+		"name": "消費税",
+		"rate": "10",
+		"is_default": true,
+		"is_combinable": false
+	},
+	{
+		"id": "af2619c1-c066-480f-a7d8-18170a95e144",
+		"tax_region_id": "cbd72fb2-d127-4000-b8bc-42f59296794c",
+		"code": "CA-ACC",
+		"name": "California accessories",
+		"rate": "2.5",
+		"is_default": false,
+		"is_combinable": false
+	},
+	{
+		"id": "fcfac507-fe15-4ec4-ace9-40f32ffb1349",
+		"tax_region_id": "cbd72fb2-d127-4000-b8bc-42f59296794c",
+		"code": "CA",
+		"name": "California sales tax",
+		"rate": "7.25",
+		"is_default": true,
+		"is_combinable": false
+	}
+]

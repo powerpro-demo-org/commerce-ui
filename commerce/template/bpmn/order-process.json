@@ -1,0 +1,417 @@
+{
+	"$comment": [
+		"The Order Process (slug order-process): it starts on the row fact order.placed (vars.order = the order row, with its",
+		"channel's policies payment_collected_by / order_managed_by, formulas) -- when we collect, orders are confirmed and captured,",
+		"then wait out the cancel window (order.cancel_requested, kept 7 days, cancels and refunds in full) before their fulfillments",
+		"are released; when the channel collects, they are released at once (or the channel ships them). It ends on order.fulfilled.",
+		"A capture refused goes to staff ('Capture failed': retry, or cancel the order). Release fulfillments reads the shopper's ask",
+		"off the order row: after the engine was down, the window's timer (queued first) fires before a queued ask reaches Cancel",
+		"requested, and the ask then goes the cancel way from Cancel asked?. v2 (TASK-16): no Load channel, branches drawn as gateways."
+	],
+	"id": "5a3f0a8e-0001-4c6e-9a51-000000000001",
+	"name": "Order Process",
+	"versions": [
+		{
+			"id": "5a3f0a8e-0002-4c6f-9a51-000000000009",
+			"name": "v2",
+			"nodes": [
+				{
+					"id": "5a3f0a8e-0003-4c6f-9a51-000000000700",
+					"name": "Order placed",
+					"type": "bpmn:startEvent",
+					"at": [
+						40,
+						80
+					],
+					"on": {
+						"fact": "5a3f0a8e-000f-4c6e-9a51-000000000001",
+						"writesAs": "order"
+					},
+					"scenarios": [
+						{
+							"id": "5a3f0a8e-0005-4c6f-9a51-000000000100",
+							"name": "storefront order",
+							"answers": [
+								{
+									"kind": "fact",
+									"setup": "order-process/scenarios/storefront-order.js"
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "5a3f0a8e-0003-4c6f-9a51-000000000701",
+					"name": "Which channel?",
+					"type": "bpmn:exclusiveGateway",
+					"at": [
+						130,
+						75
+					]
+				},
+				{
+					"id": "5a3f0a8e-0003-4c6f-9a51-000000000702",
+					"name": "Done (marketplace ships it)",
+					"type": "bpmn:endEvent",
+					"at": [
+						180,
+						340
+					]
+				},
+				{
+					"id": "5a3f0a8e-0003-4c6f-9a51-000000000704",
+					"name": "Capture payment",
+					"type": "bpmn:scriptTask",
+					"at": [
+						480,
+						80
+					],
+					"script": "order-process/capture-payment.js"
+				},
+				{
+					"id": "5a3f0a8e-0003-4c6f-9a51-000000000705",
+					"name": "Captured?",
+					"type": "bpmn:exclusiveGateway",
+					"at": [
+						620,
+						75
+					]
+				},
+				{
+					"id": "5a3f0a8e-0003-4c6f-9a51-000000000707",
+					"name": "Cancel window",
+					"type": "bpmn:eventBasedGateway",
+					"at": [
+						740,
+						75
+					]
+				},
+				{
+					"id": "5a3f0a8e-0003-4c6f-9a51-000000000708",
+					"name": "Window over",
+					"type": "bpmn:interMediateEvent:timer",
+					"at": [
+						860,
+						80
+					],
+					"timer": "PT1H",
+					"scenarios": [
+						{
+							"id": "5a3f0a8e-0005-4c6f-9a51-000000000101",
+							"name": "window passes",
+							"answers": [
+								{
+									"kind": "fire"
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "5a3f0a8e-0003-4c6f-9a51-000000000709",
+					"name": "Cancel requested",
+					"type": "bpmn:interMediateEvent:message",
+					"at": [
+						860,
+						220
+					],
+					"on": {
+						"fact": "5a3f0a8e-000f-4c6e-9a51-000000000002",
+						"writesAs": "cancelRequest",
+						"correlation": "subject_row",
+						"keepFor": "P7D"
+					},
+					"scenarios": [
+						{
+							"id": "5a3f0a8e-0005-4c6f-9a51-000000000102",
+							"name": "shopper cancels",
+							"answers": [
+								{
+									"kind": "fact"
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "5a3f0a8e-0003-4c6f-9a51-00000000070a",
+					"name": "Refund in full",
+					"type": "bpmn:scriptTask",
+					"at": [
+						860,
+						320
+					],
+					"script": "order-process/refund-in-full.js"
+				},
+				{
+					"id": "5a3f0a8e-0003-4c6f-9a51-00000000070b",
+					"name": "Cancel order",
+					"type": "bpmn:scriptTask",
+					"at": [
+						860,
+						440
+					],
+					"script": "order-process/cancel-order.js"
+				},
+				{
+					"id": "5a3f0a8e-0003-4c6f-9a51-00000000070d",
+					"name": "Canceled",
+					"type": "bpmn:endEvent",
+					"at": [
+						1260,
+						440
+					]
+				},
+				{
+					"id": "5a3f0a8e-0003-4c6f-9a51-00000000070e",
+					"name": "Release fulfillments",
+					"type": "bpmn:scriptTask",
+					"at": [
+						1000,
+						80
+					],
+					"script": "order-process/release-fulfillments.js"
+				},
+				{
+					"id": "5a3f0a8e-0003-4c6f-9a51-000000000712",
+					"name": "Cancel asked?",
+					"type": "bpmn:exclusiveGateway",
+					"at": [
+						1120,
+						75
+					]
+				},
+				{
+					"id": "5a3f0a8e-0003-4c6f-9a51-00000000070f",
+					"name": "All shipped",
+					"type": "bpmn:interMediateEvent:message",
+					"at": [
+						1240,
+						80
+					],
+					"on": {
+						"fact": "5a3f0a8e-000f-4c6e-9a51-000000000003",
+						"writesAs": "fulfilled",
+						"correlation": "subject_row",
+						"keepFor": "P30D"
+					},
+					"scenarios": [
+						{
+							"id": "5a3f0a8e-0005-4c6f-9a51-000000000103",
+							"name": "all shipped",
+							"answers": [
+								{
+									"kind": "fact"
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "5a3f0a8e-0003-4c6f-9a51-000000000710",
+					"name": "Done",
+					"type": "bpmn:endEvent",
+					"at": [
+						1360,
+						80
+					]
+				},
+				{
+					"id": "5a3f0a8e-0003-4c6f-9a51-0000000007a0",
+					"name": "Capture failed",
+					"type": "bpmn:userTask",
+					"roles": [
+						{
+							"id": "5a3f0a8e-0012-4c6f-9a51-000000000010",
+							"role": "Finance"
+						}
+					],
+					"at": [
+						600,
+						-60
+					],
+					"size": [
+						140,
+						80
+					],
+					"form": "5a3f0a8e-000a-4c6e-9a51-00000000001d",
+					"scenarios": [
+						{
+							"id": "5a3f0a8e-0005-4c6f-9a51-0000000001a0",
+							"name": "cancel",
+							"answers": [
+								{
+									"kind": "complete",
+									"payload": {
+										"decision": "cancel"
+									}
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "5a3f0a8e-0003-4c6f-9a51-0000000007a1",
+					"name": "Retry or cancel?",
+					"type": "bpmn:exclusiveGateway",
+					"at": [
+						500,
+						-55
+					]
+				},
+				{
+					"id": "5a3f0a8e-0003-4c6f-9a51-0000000007a2",
+					"name": "Canceled?",
+					"type": "bpmn:exclusiveGateway",
+					"at": [
+						1000,
+						435
+					]
+				},
+				{
+					"id": "5a3f0a8e-0003-4c6f-9a51-0000000007a3",
+					"name": "Not canceled",
+					"type": "bpmn:endEvent",
+					"at": [
+						1030,
+						560
+					]
+				}
+			],
+			"edges": [
+				{
+					"id": "5a3f0a8e-0004-4c6f-9a51-000000000700",
+					"from": "5a3f0a8e-0003-4c6f-9a51-000000000700",
+					"to": "5a3f0a8e-0003-4c6f-9a51-000000000701"
+				},
+				{
+					"id": "5a3f0a8e-0004-4c6f-9a51-000000000701",
+					"from": "5a3f0a8e-0003-4c6f-9a51-000000000701",
+					"to": "5a3f0a8e-0003-4c6f-9a51-000000000702",
+					"name": "marketplace ships it",
+					"condition": "return context.vars.order.payment_collected_by === \"channel\" && context.vars.order.fulfilled_by_channel === true;"
+				},
+				{
+					"id": "5a3f0a8e-0004-4c6f-9a51-000000000702",
+					"from": "5a3f0a8e-0003-4c6f-9a51-000000000701",
+					"to": "5a3f0a8e-0003-4c6f-9a51-00000000070e",
+					"name": "marketplace",
+					"condition": "return context.vars.order.payment_collected_by === \"channel\" && context.vars.order.fulfilled_by_channel !== true;"
+				},
+				{
+					"id": "5a3f0a8e-0004-4c6f-9a51-000000000703",
+					"from": "5a3f0a8e-0003-4c6f-9a51-000000000701",
+					"to": "5a3f0a8e-0003-4c6f-9a51-000000000704",
+					"name": "we collect",
+					"default": true
+				},
+				{
+					"id": "5a3f0a8e-0004-4c6f-9a51-000000000705",
+					"from": "5a3f0a8e-0003-4c6f-9a51-000000000704",
+					"to": "5a3f0a8e-0003-4c6f-9a51-000000000705"
+				},
+				{
+					"id": "5a3f0a8e-0004-4c6f-9a51-000000000706",
+					"from": "5a3f0a8e-0003-4c6f-9a51-000000000705",
+					"to": "5a3f0a8e-0003-4c6f-9a51-0000000007a0",
+					"name": "refused",
+					"condition": "return !!context.vars.capture?.refused;"
+				},
+				{
+					"id": "5a3f0a8e-0004-4c6f-9a51-000000000707",
+					"from": "5a3f0a8e-0003-4c6f-9a51-000000000705",
+					"to": "5a3f0a8e-0003-4c6f-9a51-000000000707",
+					"name": "captured",
+					"default": true
+				},
+				{
+					"id": "5a3f0a8e-0004-4c6f-9a51-000000000708",
+					"from": "5a3f0a8e-0003-4c6f-9a51-000000000707",
+					"to": "5a3f0a8e-0003-4c6f-9a51-000000000708"
+				},
+				{
+					"id": "5a3f0a8e-0004-4c6f-9a51-000000000709",
+					"from": "5a3f0a8e-0003-4c6f-9a51-000000000707",
+					"to": "5a3f0a8e-0003-4c6f-9a51-000000000709"
+				},
+				{
+					"id": "5a3f0a8e-0004-4c6f-9a51-00000000070a",
+					"from": "5a3f0a8e-0003-4c6f-9a51-000000000708",
+					"to": "5a3f0a8e-0003-4c6f-9a51-00000000070e"
+				},
+				{
+					"id": "5a3f0a8e-0004-4c6f-9a51-00000000070b",
+					"from": "5a3f0a8e-0003-4c6f-9a51-000000000709",
+					"to": "5a3f0a8e-0003-4c6f-9a51-00000000070a"
+				},
+				{
+					"id": "5a3f0a8e-0004-4c6f-9a51-00000000070c",
+					"from": "5a3f0a8e-0003-4c6f-9a51-00000000070a",
+					"to": "5a3f0a8e-0003-4c6f-9a51-00000000070b"
+				},
+				{
+					"id": "5a3f0a8e-0004-4c6f-9a51-00000000070d",
+					"from": "5a3f0a8e-0003-4c6f-9a51-00000000070b",
+					"to": "5a3f0a8e-0003-4c6f-9a51-0000000007a2"
+				},
+				{
+					"id": "5a3f0a8e-0004-4c6f-9a51-00000000070f",
+					"from": "5a3f0a8e-0003-4c6f-9a51-000000000712",
+					"to": "5a3f0a8e-0003-4c6f-9a51-00000000070f",
+					"name": "released",
+					"default": true
+				},
+				{
+					"id": "5a3f0a8e-0004-4c6f-9a51-000000000710",
+					"from": "5a3f0a8e-0003-4c6f-9a51-00000000070f",
+					"to": "5a3f0a8e-0003-4c6f-9a51-000000000710"
+				},
+				{
+					"id": "5a3f0a8e-0004-4c6f-9a51-000000000711",
+					"from": "5a3f0a8e-0003-4c6f-9a51-00000000070e",
+					"to": "5a3f0a8e-0003-4c6f-9a51-000000000712"
+				},
+				{
+					"id": "5a3f0a8e-0004-4c6f-9a51-000000000712",
+					"from": "5a3f0a8e-0003-4c6f-9a51-000000000712",
+					"to": "5a3f0a8e-0003-4c6f-9a51-00000000070a",
+					"name": "asked meanwhile",
+					"condition": "return !!context.vars.release?.cancelRequested;"
+				},
+				{
+					"id": "5a3f0a8e-0004-4c6f-9a51-0000000007a0",
+					"from": "5a3f0a8e-0003-4c6f-9a51-0000000007a0",
+					"to": "5a3f0a8e-0003-4c6f-9a51-0000000007a1"
+				},
+				{
+					"id": "5a3f0a8e-0004-4c6f-9a51-0000000007a1",
+					"from": "5a3f0a8e-0003-4c6f-9a51-0000000007a1",
+					"to": "5a3f0a8e-0003-4c6f-9a51-00000000070b",
+					"name": "cancel",
+					"condition": "return context.vars.decision === \"cancel\";"
+				},
+				{
+					"id": "5a3f0a8e-0004-4c6f-9a51-0000000007a2",
+					"from": "5a3f0a8e-0003-4c6f-9a51-0000000007a1",
+					"to": "5a3f0a8e-0003-4c6f-9a51-000000000704",
+					"name": "retry",
+					"default": true
+				},
+				{
+					"id": "5a3f0a8e-0004-4c6f-9a51-0000000007a3",
+					"from": "5a3f0a8e-0003-4c6f-9a51-0000000007a2",
+					"to": "5a3f0a8e-0003-4c6f-9a51-0000000007a3",
+					"name": "refused",
+					"condition": "return !!context.vars.canceled?.refused;"
+				},
+				{
+					"id": "5a3f0a8e-0004-4c6f-9a51-0000000007a4",
+					"from": "5a3f0a8e-0003-4c6f-9a51-0000000007a2",
+					"to": "5a3f0a8e-0003-4c6f-9a51-00000000070d",
+					"name": "canceled",
+					"default": true
+				}
+			]
+		}
+	]
+}

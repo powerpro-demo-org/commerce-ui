@@ -1,0 +1,7 @@
+# Orders desk's numbers, live. $twoHoursAgo: an order placed before it and still not handed to fulfillment is stuck.
+query OrdersDeskSummary($twoHoursAgo: Datetime!, $today: Datetime!) {
+  cancelRequests: orderCollection(filter: { status: { eq: pending }, cancel_requested_at: { is: NOT_NULL } }) { totalCount }
+  notReleased: orderCollection(filter: { status: { eq: pending }, fulfilled_by_channel: { eq: false }, order_managed_by: { eq: merchant }, fulfillment_released_at: { is: NULL }, placed_at: { lt: $twoHoursAgo } }) { totalCount }
+  notCaptured: v_order_paymentCollection(filter: { status: { eq: "authorized" } }) { totalCount }
+  placedToday: orderCollection(filter: { status: { neq: draft }, placed_at: { gte: $today } }) { totalCount }
+}

@@ -1,0 +1,17 @@
+{
+	"$comment": "The hourly pull (meta-actions/amazon-orders-pull) had to bring in orders Amazon's push should have: emitted only for a channel whose connection has push set up (a pushSecret in its configuration); without push the pull is the only way in and nothing is missed. Admins hear it (template/subscriptions/amazon-notifications-missed).",
+	"id": "5a3f0a8e-000f-4c6e-9a51-000000000016",
+	"name": "amazon.notifications_missed",
+	"description": "Amazon orders arrived by the hourly pull, not by push",
+	"kind": "declared",
+	"schema": "commerce",
+	"jsonSchema": {
+		"type": "object",
+		"properties": {
+			"channelId": { "type": "string", "format": "uuid", "description": "The Amazon sales_channel" },
+			"channel": { "type": "string", "description": "Its name" },
+			"count": { "type": "integer", "description": "How many orders the pull brought in" }
+		},
+		"required": ["channelId", "channel", "count"]
+	}
+}

@@ -1,0 +1,13 @@
+{
+	"$comment": "The fulfillment process's \"Fulfillment failed\" task form: submit it again, or ship it from another location -- the choices are the other locations that have every line in stock. Its roles come from the node.",
+	"id": "5a3f0a8e-000a-4c6e-9a51-000000000014",
+	"title": "Resolve fulfillment",
+	"description": "Fulfillment process: retry, or ship from another location",
+	"table": "public.bpmn_user_task_inbox",
+	"dialog": {"id": "5a3f0a8e-000b-4c6e-9a51-000000000033", "title": "Resolve the failed fulfillment", "description": "Retry submits it again. Reroute moves its lines and their stock to another location, which ships them instead."},
+	"fields": [
+		{"id": "5a3f0a8e-000b-4c6e-9a51-0000000000a7", "type": "selectionField", "name": "decision", "label": "Decision", "required": true, "options": {"manual": [{"label": "Retry", "value": "retry"}, {"label": "Ship from another location", "value": "reroute"}]}},
+		{"id": "5a3f0a8e-000b-4c6e-9a51-000000000034", "type": "selectionField", "name": "reroute_location_id", "label": "Ship from", "required": true, "options": {"graphql": "resolve-fulfillment.graphql", "schema": "commerce", "variables": {"fulfillmentId": "{{thisRow.bpmn_instance.row_id}}"}, "label": "location_name", "value": "location_id"}, "showWhen": {"field": "decision", "in": ["reroute"]}}
+	],
+	"button": {"id": "5a3f0a8e-000b-4c6e-9a51-000000000035", "label": "Submit", "script": "resolve-fulfillment.js"}
+}

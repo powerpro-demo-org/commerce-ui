@@ -1,0 +1,14 @@
+{
+	"$comment": "A tax line's amount after and before discounts, rounded on its own (rounding per tax line, not per sum: D4). It reads its line, which sums these: the tables read each other, the columns don't.",
+	"table": "commerce.cart_line_item_tax_line",
+	"formulas": [
+		{
+			"column": "amount",
+			"formula": "ROUND((item.raw_subtotal - item.raw_discount) * rate / 100, item.digits)"
+		},
+		{
+			"column": "original_amount",
+			"formula": "ROUND(item.raw_subtotal * rate / 100, item.digits)"
+		}
+	]
+}

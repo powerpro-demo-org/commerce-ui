@@ -1,0 +1,14 @@
+{
+	"$comment": "\"Catalog & stock\" row button on a stock level (an item at a location): what was counted, what is on its way (typed in by hand: no purchase orders yet) and when to reorder.",
+	"id": "5a3f0a8e-000a-4c6e-9a51-00000000001f",
+	"title": "Stock level",
+	"description": "Stock level: counted, incoming, reorder point",
+	"table": "commerce.inventory_level",
+	"dialog": { "id": "5a3f0a8e-000b-4c6e-9a51-0000000000b3", "title": "Stock level", "description": "Stocked is what is on the shelf, held stock included. Without a reorder point, the board reorders by days of cover." },
+	"fields": [
+		{ "id": "5a3f0a8e-000b-4c6e-9a51-0000000000b4", "type": "textInput", "name": "stocked_quantity", "label": "Stocked (counted)", "required": true },
+		{ "id": "5a3f0a8e-000b-4c6e-9a51-0000000000b5", "type": "textInput", "name": "incoming_quantity", "label": "Incoming", "required": true },
+		{ "id": "5a3f0a8e-000b-4c6e-9a51-0000000000b6", "type": "textInput", "name": "reorder_point", "label": "Reorder point (empty: go by days of cover)" }
+	],
+	"button": { "id": "5a3f0a8e-000b-4c6e-9a51-0000000000b7", "label": "Save", "script": "stock-level.js" }
+}

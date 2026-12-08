@@ -1,0 +1,23 @@
+# What sold, per product. Money only adds up within a currency.
+cubes:
+  - name: order_items
+    sql: >
+      SELECT li.id, li.variant_id, li.product_title, li.variant_title, li.sku, li.quantity, li.total, o.placed_at, o.status::text AS order_status,
+             cur.code AS currency_code
+      FROM commerce.order_line_item li
+      JOIN commerce."order" o ON o.id = li.order_id
+      JOIN commerce.currency cur ON cur.id = o.currency_id
+    dimensions:
+      - { name: id, sql: id, type: string, primary_key: true }
+      - { name: variant_id, sql: variant_id, type: string }
+      - { name: product_title, title: Product, sql: product_title, type: string }
+      - { name: item_title, title: Item, sql: "product_title || coalesce(' · ' || variant_title, '')", type: string }
+      - { name: variant_title, title: Variant, sql: variant_title, type: string }
+      - { name: sku, sql: sku, type: string }
+      - { name: order_status, sql: order_status, type: string }
+      - { name: currency_code, title: Currency, sql: currency_code, type: string }
+      - { name: placed_at, sql: placed_at, type: time }
+    measures:
+      - { name: count, type: count }
+      - { name: quantity, sql: quantity, type: sum }
+      - { name: total, sql: total, type: sum }

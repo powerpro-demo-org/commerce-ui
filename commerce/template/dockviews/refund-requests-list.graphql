@@ -1,0 +1,6 @@
+# Refund requests matching $where (each drill-down says which), oldest first.
+query RefundRequests($where: refund_requestFilter) {
+  refund_requestCollection(filter: $where, orderBy: [{ created_at: AscNullsLast }], first: 100) {
+    edges { node { id order_id amount reason note status created_at decided_at order { display_id } } }
+  }
+}

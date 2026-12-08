@@ -1,0 +1,8 @@
+{
+	"$comment": "Called by name (commerce.stripe_checkout_session_complete, js) with {paymentSessionId, authorization}: places the order of the cart a payment session belongs to.",
+	"id": "5a3f0a8e-0011-4c6e-9a51-000000000019",
+	"name": "commerce.checkout_session_complete",
+	"description": "Place the order of a payment session's cart with the authorization its provider holds",
+	"engine": "sql",
+	"script": "checkout-session-complete.sql"
+}

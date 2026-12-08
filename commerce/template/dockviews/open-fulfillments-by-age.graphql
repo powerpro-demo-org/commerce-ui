@@ -1,0 +1,6 @@
+# Released fulfillments not shipped yet, by how long since they were requested.
+query OpenFulfillmentsByAge($dayAgo: Datetime!, $threeDaysAgo: Datetime!) {
+  lt24h: v_fulfillment_adminCollection(filter: { released: { eq: true }, status: { in: [requested, submitted] }, created_at: { gte: $dayAgo } }) { totalCount }
+  d1to3: v_fulfillment_adminCollection(filter: { released: { eq: true }, status: { in: [requested, submitted] }, created_at: { lt: $dayAgo, gte: $threeDaysAgo } }) { totalCount }
+  gt3d: v_fulfillment_adminCollection(filter: { released: { eq: true }, status: { in: [requested, submitted] }, created_at: { lt: $threeDaysAgo } }) { totalCount }
+}

@@ -1,0 +1,27 @@
+[
+	{
+		"id": "388ee47d-622a-49c9-a62f-4c8e785333d1",
+		"region_id": "75a6d9b7-7de4-41ae-8acc-ec92f1b51552",
+		"country_code": "us"
+	},
+	{
+		"id": "27ca74cd-5ff7-4ab2-adb7-1c72b41c5618",
+		"region_id": "89bcc366-90e9-4669-a6e3-76738db3a6fa",
+		"country_code": "es"
+	},
+	{
+		"id": "6635caf8-2aad-4b20-be29-909ce4a977f6",
+		"region_id": "89bcc366-90e9-4669-a6e3-76738db3a6fa",
+		"country_code": "fr"
+	},
+	{
+		"id": "090eeb16-ed9b-4d86-a8c3-429376907cef",
+		"region_id": "89bcc366-90e9-4669-a6e3-76738db3a6fa",
+		"country_code": "de"
+	},
+	{
+		"id": "16cbc9cc-c32f-4408-8c41-e702925de3ba",
+		"region_id": "188241d3-4939-4dc4-b80f-97df312d6756",
+		"country_code": "jp"
+	}
+]

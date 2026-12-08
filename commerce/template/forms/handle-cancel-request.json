@@ -1,0 +1,12 @@
+{
+	"$comment": "\"Orders desk\" row button on a cancel request: get the order process moving so it cancels and mails the shopper, or, when no process will act, cancel the order directly.",
+	"id": "5a3f0a8e-000a-4c6e-9a51-000000000007",
+	"title": "Handle cancel request",
+	"description": "Order: resume or retry its process, or cancel without one",
+	"table": "commerce.order",
+	"dialog": {"id": "5a3f0a8e-000b-4c6e-9a51-000000000017", "title": "Handle the cancel request", "description": "Resume or retry when the order's process is paused or failed: it cancels the order and mails the shopper. Cancel directly only when no process will act; then no email goes out, so tell the shopper yourself."},
+	"fields": [
+		{"id": "5a3f0a8e-000b-4c6e-9a51-0000000000a8", "type": "selectionField", "name": "cancel_action", "label": "Action", "required": true, "options": {"manual": [{"label": "Resume the process", "value": "resume"}, {"label": "Retry the process", "value": "retry"}, {"label": "Cancel without a process", "value": "cancel"}]}}
+	],
+	"button": {"id": "5a3f0a8e-000b-4c6e-9a51-000000000007", "label": "Apply", "script": "handle-cancel-request.js"}
+}

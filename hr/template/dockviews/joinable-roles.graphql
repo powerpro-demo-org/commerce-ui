@@ -1,0 +1,7 @@
+# Roles the viewer may apply for and doesn't hold (hr.v_joinable_role reads them as the viewer). apply_form_id is empty
+# while they can't apply yet (note says why) or already did, so Apply has nothing to open.
+query JoinableRoles {
+  v_joinable_roleCollection(orderBy: [{ name: AscNullsLast }], first: 100) {
+    edges { node { id name description note apply_form_id } }
+  }
+}

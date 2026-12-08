@@ -1,0 +1,8 @@
+{
+	"$comment": "Read by the storefront on the public door (granted to the storefront roles: managed/roles/storefront-*.json). It calls a commerce function (the answer is its JSON); whose rows are the session's is the function's (public.realm_session_id(), realm_account_id()).",
+	"id": "5a3f0a8e-0007-4c6e-9a51-000000000303",
+	"name": "Storefront: product",
+	"description": "One published product by its handle, priced for a market ({product, region})",
+	"table": "commerce.product",
+	"graphql": "storefront-product.graphql"
+}

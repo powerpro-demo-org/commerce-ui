@@ -1,0 +1,32 @@
+{
+	"$comment": "A fulfillment's lifecycle: requested (allocation, a reroute) at one of its order's candidate locations; handed to its provider once the order is released; the provider's facts after that. A failed one is rerouted (canceled, and a new one requested).",
+	"id": "5a3f0a8e-0010-4c6e-9a51-000000000002",
+	"table": "commerce.fulfillment",
+	"column": "status",
+	"states": [
+		{ "name": "requested" },
+		{ "name": "submitted", "stamp": "submitted_at" },
+		{ "name": "shipped", "stamp": "shipped_at" },
+		{ "name": "delivered", "stamp": "delivered_at" },
+		{ "name": "failed", "stamp": "failed_at" },
+		{ "name": "canceled", "stamp": "canceled_at" }
+	],
+	"transitions": [
+		{
+			"from": null,
+			"to": "requested",
+			"conditions": [{ "script": "fulfillment/ships-from-candidate.sql", "message": "This order's sales channel doesn't ship from that location" }]
+		},
+		{
+			"from": "requested",
+			"to": "submitted",
+			"conditions": [{ "formula": "order.fulfillment_released_at IS NOT NULL", "message": "This order's fulfillments are not released yet" }]
+		},
+		{ "from": "requested", "to": "failed", "conditions": [{ "formula": "TRIM(COALESCE(failure_reason, '')) != ''", "message": "Say why it failed (failure_reason)" }] },
+		{ "from": "requested", "to": "canceled" },
+		{ "from": "submitted", "to": "shipped" },
+		{ "from": "submitted", "to": "failed", "conditions": [{ "formula": "TRIM(COALESCE(failure_reason, '')) != ''", "message": "Say why it failed (failure_reason)" }] },
+		{ "from": "shipped", "to": "delivered" },
+		{ "from": "failed", "to": "canceled" }
+	]
+}

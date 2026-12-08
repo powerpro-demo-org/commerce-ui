@@ -1,0 +1,52 @@
+{
+	"$comment": "A refund request's human lifecycle: born requested (the Refund Process decides) or approved (a process that already decided); canceled while no refund for it is in flight or done. Its order and amount never change. Carrying it out is a payment_refund row.",
+	"id": "5a3f0a8e-0010-4c6e-9a51-000000000003",
+	"table": "commerce.refund_request",
+	"column": "status",
+	"states": [
+		{ "name": "requested" },
+		{ "name": "approved", "stamp": "decided_at" },
+		{ "name": "rejected", "stamp": "decided_at" },
+		{ "name": "canceled" }
+	],
+	"transitions": [
+		{
+			"from": null,
+			"to": "requested",
+			"conditions": [
+				{ "script": "refund-request/within-refundable.sql", "message": "More than is left to refund" },
+				{ "script": "refund-request/rounded.sql", "message": "amount has more decimals than its currency" }
+			]
+		},
+		{
+			"from": null,
+			"to": "approved",
+			"conditions": [
+				{ "script": "refund-request/within-refundable.sql", "message": "More than is left to refund" },
+				{ "script": "refund-request/rounded.sql", "message": "amount has more decimals than its currency" }
+			]
+		},
+		{ "from": "requested", "to": "approved" },
+		{ "from": "requested", "to": "rejected" },
+		{
+			"from": "requested",
+			"to": "canceled",
+			"conditions": [
+				{ "formula": "COUNT(payment_refund[status == 'succeeded']) == 0", "message": "This refund request was already refunded" },
+				{ "formula": "COUNT(payment_refund[status == 'pending']) == 0", "message": "Its refund is with the payment provider; wait for the answer" }
+			]
+		},
+		{
+			"from": "approved",
+			"to": "canceled",
+			"conditions": [
+				{ "formula": "COUNT(payment_refund[status == 'succeeded']) == 0", "message": "This refund request was already refunded" },
+				{ "formula": "COUNT(payment_refund[status == 'pending']) == 0", "message": "Its refund is with the payment provider; wait for the answer" }
+			]
+		}
+	],
+	"columns": {
+		"order_id": { "formula": "FALSE", "message": "A refund request's order and amount never change" },
+		"amount": { "formula": "FALSE", "message": "A refund request's order and amount never change" }
+	}
+}

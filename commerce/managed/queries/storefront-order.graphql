@@ -1,0 +1,3 @@
+query StorefrontOrder($orderId: UUID!) {
+  customer_order(p_order_id: $orderId)
+}

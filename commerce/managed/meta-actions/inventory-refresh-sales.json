@@ -1,0 +1,9 @@
+{
+	"$comment": "A consequence: runs in the schedule tick's transaction (engine sql).",
+	"id": "5a3f0a8e-0011-4c6e-9a51-00000000000a",
+	"name": "commerce.inventory_refresh_sales",
+	"description": "Nightly: every inventory level's average daily sales over the last 28 days",
+	"fact": "5a3f0a8e-000f-4c6e-9a51-00000000000e",
+	"engine": "sql",
+	"script": "inventory-refresh-sales.sql"
+}

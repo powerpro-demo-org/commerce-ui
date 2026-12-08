@@ -1,0 +1,58 @@
+{
+	"$comment": "A cart shipping method's amounts, the same as a cart line's.",
+	"table": "commerce.cart_shipping_method",
+	"formulas": [
+		{
+			"column": "digits",
+			"formula": "cart.digits"
+		},
+		{
+			"column": "tax_rate_sum",
+			"formula": "COALESCE(SUM(cart_shipping_method_tax_line, rate), 0)"
+		},
+		{
+			"column": "raw_subtotal",
+			"formula": "CASE WHEN is_tax_inclusive THEN amount / (1 + tax_rate_sum / 100) ELSE amount END"
+		},
+		{
+			"column": "raw_original_total",
+			"formula": "raw_subtotal + raw_subtotal * tax_rate_sum / 100"
+		},
+		{
+			"column": "raw_discount",
+			"formula": "COALESCE(SUM(cart_shipping_method_adjustment[NOT is_tax_inclusive], amount), 0) + COALESCE(SUM(cart_shipping_method_adjustment[is_tax_inclusive], amount), 0) / (1 + tax_rate_sum / 100)"
+		},
+		{
+			"column": "tax_total",
+			"formula": "COALESCE(SUM(cart_shipping_method_tax_line, amount), 0)"
+		},
+		{
+			"column": "original_tax_total",
+			"formula": "COALESCE(SUM(cart_shipping_method_tax_line, original_amount), 0)"
+		},
+		{
+			"column": "subtotal",
+			"formula": "CASE WHEN is_tax_inclusive THEN ROUND(raw_original_total, digits) - original_tax_total ELSE ROUND(raw_subtotal, digits) END"
+		},
+		{
+			"column": "discount_subtotal",
+			"formula": "CASE WHEN is_tax_inclusive THEN ROUND(raw_discount + raw_discount * tax_rate_sum / 100, digits) - (original_tax_total - tax_total) ELSE ROUND(raw_discount, digits) END"
+		},
+		{
+			"column": "discount_tax_total",
+			"formula": "original_tax_total - tax_total"
+		},
+		{
+			"column": "discount_total",
+			"formula": "discount_subtotal + discount_tax_total"
+		},
+		{
+			"column": "total",
+			"formula": "subtotal - discount_subtotal + tax_total"
+		},
+		{
+			"column": "original_total",
+			"formula": "subtotal + original_tax_total"
+		}
+	]
+}

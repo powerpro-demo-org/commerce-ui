@@ -1,0 +1,116 @@
+{
+	"$comment": "An order's totals: sums over its lines (items_*), its shipping methods (shipping_*) and both, computed in the transaction that writes a line (mode sync). Each reads lines only -- never another of the order's totals -- so the order table needs no generated column. fulfillment_status reads the fulfillments -- details, not lines: in sync, and live on a placed (frozen) order.",
+	"table": "commerce.order",
+	"formulas": [
+		{
+			"column": "items_subtotal",
+			"formula": "COALESCE(SUM(order_line_item, subtotal), 0)"
+		},
+		{
+			"column": "items_discount_subtotal",
+			"formula": "COALESCE(SUM(order_line_item, discount_subtotal), 0)"
+		},
+		{
+			"column": "items_discount_tax_total",
+			"formula": "COALESCE(SUM(order_line_item, discount_tax_total), 0)"
+		},
+		{
+			"column": "items_discount_total",
+			"formula": "COALESCE(SUM(order_line_item, discount_total), 0)"
+		},
+		{
+			"column": "items_tax_total",
+			"formula": "COALESCE(SUM(order_line_item, tax_total), 0)"
+		},
+		{
+			"column": "items_original_tax_total",
+			"formula": "COALESCE(SUM(order_line_item, original_tax_total), 0)"
+		},
+		{
+			"column": "items_total",
+			"formula": "COALESCE(SUM(order_line_item, total), 0)"
+		},
+		{
+			"column": "items_original_total",
+			"formula": "COALESCE(SUM(order_line_item, original_total), 0)"
+		},
+		{
+			"column": "shipping_subtotal",
+			"formula": "COALESCE(SUM(order_shipping_method, subtotal), 0)"
+		},
+		{
+			"column": "shipping_discount_subtotal",
+			"formula": "COALESCE(SUM(order_shipping_method, discount_subtotal), 0)"
+		},
+		{
+			"column": "shipping_discount_tax_total",
+			"formula": "COALESCE(SUM(order_shipping_method, discount_tax_total), 0)"
+		},
+		{
+			"column": "shipping_discount_total",
+			"formula": "COALESCE(SUM(order_shipping_method, discount_total), 0)"
+		},
+		{
+			"column": "shipping_tax_total",
+			"formula": "COALESCE(SUM(order_shipping_method, tax_total), 0)"
+		},
+		{
+			"column": "shipping_original_tax_total",
+			"formula": "COALESCE(SUM(order_shipping_method, original_tax_total), 0)"
+		},
+		{
+			"column": "shipping_total",
+			"formula": "COALESCE(SUM(order_shipping_method, total), 0)"
+		},
+		{
+			"column": "shipping_original_total",
+			"formula": "COALESCE(SUM(order_shipping_method, original_total), 0)"
+		},
+		{
+			"column": "subtotal",
+			"formula": "COALESCE(SUM(order_line_item, subtotal), 0) + COALESCE(SUM(order_shipping_method, subtotal), 0)"
+		},
+		{
+			"column": "discount_subtotal",
+			"formula": "COALESCE(SUM(order_line_item, discount_subtotal), 0) + COALESCE(SUM(order_shipping_method, discount_subtotal), 0)"
+		},
+		{
+			"column": "discount_tax_total",
+			"formula": "COALESCE(SUM(order_line_item, discount_tax_total), 0) + COALESCE(SUM(order_shipping_method, discount_tax_total), 0)"
+		},
+		{
+			"column": "discount_total",
+			"formula": "COALESCE(SUM(order_line_item, discount_total), 0) + COALESCE(SUM(order_shipping_method, discount_total), 0)"
+		},
+		{
+			"column": "tax_total",
+			"formula": "COALESCE(SUM(order_line_item, tax_total), 0) + COALESCE(SUM(order_shipping_method, tax_total), 0)"
+		},
+		{
+			"column": "original_tax_total",
+			"formula": "COALESCE(SUM(order_line_item, original_tax_total), 0) + COALESCE(SUM(order_shipping_method, original_tax_total), 0)"
+		},
+		{
+			"column": "total",
+			"formula": "COALESCE(SUM(order_line_item, total), 0) + COALESCE(SUM(order_shipping_method, total), 0)"
+		},
+		{
+			"column": "original_total",
+			"formula": "COALESCE(SUM(order_line_item, original_total), 0) + COALESCE(SUM(order_shipping_method, original_total), 0)"
+		},
+		{
+			"$comment": "Nothing left to ship (A3c Q5): NULL where it isn't ours to follow (a draft, a canceled order, one the marketplace fulfills); unfulfilled until the order is released (the release hands its fulfillments over); fulfilled once none is requested, submitted or failed.",
+			"column": "fulfillment_status",
+			"formula": "CASE WHEN status != 'pending' OR fulfilled_by_channel THEN NULL WHEN fulfillment_released_at IS NULL THEN 'unfulfilled' WHEN COUNT(fulfillment[status == 'requested' OR status == 'submitted' OR status == 'failed']) == 0 THEN 'fulfilled' ELSE 'unfulfilled' END"
+		},
+		{
+			"$comment": "Its sales channel's policies (D4), read through the relation: the Order Process's gateways read them off the order row.",
+			"column": "payment_collected_by",
+			"formula": "sales_channel.payment_collected_by"
+		},
+		{
+			"column": "order_managed_by",
+			"formula": "sales_channel.order_managed_by"
+		}
+	]
+}
