@@ -1,11 +1,25 @@
 {
-	"$comment": "The commerce app: a multi-channel OMS. schema/ is its Postgres schema; managed/ the facts other content binds to, and what its storefront uses on the public door (the realm storefront, its roles, queries, actions and forms); template/ the processes, boards, forms, subscriptions and roles each org copies once; demo/ the sample catalog and a generator for the demo orders. Install: pnpm tsx ../platform/tools/supabase/apps/install.mjs commerce --target local [--demo].",
+	"$comment": "The commerce app: a multi-channel OMS. schema/ is its Postgres schema; managed/ the facts other content binds to, and what its storefront uses on the public door (the realm storefront, its roles, queries, actions and forms); template/ the processes, boards, forms, subscriptions and roles each org copies once; demo/ the sample catalog and a generator for the demo orders. Its Cube models are managed/cube/; its storefront (ui: storefront/, with storefront-ui/ and lib/) is the customer-facing UI the marketplace mirrors and deploys. Published through a marketplace (restricted to your orgs: approved and deployed with no reviewer), installed from the Apps page.",
 	"id": "commerce",
 	"version": "0.1.0",
 	"name": "Commerce",
 	"description": "Multi-channel order management: catalog, carts, orders, payments, fulfillment, refunds",
 	"icon": "shopping-cart",
 	"schema": "commerce",
-	"demo": { "generate": "demo/generate/run.ts" },
-	"requires": { "apps": ["platform"], "connectors": ["stripe", "amazon_sp_api", "google_maps"] }
+	"demo": {
+		"generate": "demo/generate/run.ts"
+	},
+	"ui": {
+		"path": "storefront"
+	},
+	"requires": {
+		"apps": [
+			"platform"
+		],
+		"connectors": [
+			"stripe",
+			"amazon_sp_api",
+			"google_maps"
+		]
+	}
 }

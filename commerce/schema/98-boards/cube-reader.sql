@@ -1,5 +1,5 @@
 --
--- What Cube may read of commerce (commerce/cube). Named columns, so a customer's email, addresses and
+-- What Cube may read of commerce (managed/cube). Named columns, so a customer's email, addresses and
 -- metadata stay out, and anything added to these tables stays out until it is named here. A view runs as its owner,
 -- so a view needs no grant on what it reads.
 --
