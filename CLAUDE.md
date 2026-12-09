@@ -10,7 +10,24 @@ An **author repo**: the apps this author publishes to the platform's marketplace
 One folder per app (`commerce/`, `hr/`). The apps are not standalone: they run on the platform in the sibling
 repo `../platform`, and the packer, installer, smoke conventions and most design docs live there
 (`../platform/tools/supabase/apps/`, `../platform/backlog/`). Comments here that cite `backlog/docs/...` or
-`TASK-nn` usually mean the **platform** backlog. (README's "Apps: None yet" is stale; commerce and hr have moved in.)
+`TASK-nn` usually mean the **platform** backlog.
+The platform repo no longer holds commerce or hr (nor the storefront): this repo is their only copy, and their
+smokes live here, self-contained (no platform code).
+
+## How an author works (platform decision-47)
+
+An author repo works **only through MCP + skills + public addresses** (org URL, data API, publishable key) as the
+author's own app-builder account. No `DB_URL`, no `WORKFLOWS_API_TOKEN`, no `SUPABASE_SECRET_KEY`, no copy of the
+platform's `.env`; third-party keys (Stripe test, Google Maps) live in the workshop org's Connections, not in `.env`.
+
+The smokes and `demo/generate` predate this and still use direct DB access and the service token (through
+`@commerce/dev`). They are being moved to MCP tools under platform TASK-96.10 (design:
+`../platform/backlog/docs/designs/2026-12-09-author-repo-mcp-only.html`): `workos_action` (an action by name),
+`workos_process` (lifecycle, dry run, retry, instances, user tasks), `workos_test_run` (rolled back, as an app role
+or realm account); the demo becomes bundled rows with relative times resolved at install. Until then, **don't
+extend `@commerce/dev` or write new smokes on `DB_URL`**. Paused ports kept as reference only (direct DB, to be
+rewritten on the MCP tools): `commerce/smokes/smoke-cube.ts`, `smoke-amazon.ts`, `smoke-amazon-push.ts`,
+`smokes/support/amazon.ts`, `hr/smokes/smoke-role-applications.mjs`.
 
 ## App layout
 
@@ -53,18 +70,18 @@ TypeScript workspace (pnpm, see `pnpm-workspace.yaml`):
 - `commerce/storefront-ui` (`@commerce/storefront-ui`) — token-driven components, theme contract, templates
   (a site picks one by `commerce.site.template`), and emails. Internal imports use `#ui`, `#theme`, `#format`, `#email`.
 - `commerce/storefront` — the React Router 7 (Vite, Tailwind 4) app; it is the manifest's `ui.path`.
-- `commerce/dev` (`@commerce/dev`) — `db` (knex on `DB_URL`), `RowRuleError`, helpers for smokes/demo.
+- `commerce/dev` (`@commerce/dev`) — `db` (knex on `DB_URL`), `RowRuleError`, helpers for smokes/demo (legacy
+  direct access; see decision-47 above).
 - `commerce/smokes` — smoke scripts against the real local database; `smokes/support/` drives the shop/door/processes.
 
 ## hr
 
 Role applications (who may apply for a role, the application, HR review). SQL + managed facts/state-machines +
-templates only; no TypeScript.
+templates only; no TypeScript. (`hr/smokes/smoke-role-applications.mjs` is a paused direct-DB port, reference only.)
 
 ## Commands
 
-Run from the repo root. Prerequisite for anything touching the DB: the platform running locally and `.env`
-with `DB_URL` copied from `../platform/.env`.
+Run from the repo root.
 
 ```sh
 pnpm install
@@ -80,15 +97,17 @@ pnpm tsx ../platform/tools/supabase/apps/install.mjs hr --target local
 pnpm tsx ../platform/tools/supabase/apps/package/pack.mjs <appDir> --out <file.tar.gz>
 ```
 
-Tests are standalone scripts printing `PASS`/`FAIL` lines; run a single one with tsx:
+Tests are standalone scripts printing `PASS`/`FAIL` lines. These need nothing (no DB, no services):
 
 ```sh
-pnpm tsx --env-file=.env commerce/smokes/smoke-cart.ts      # any smokes/smoke-*.ts; most need install --demo
-pnpm tsx --env-file=.env commerce/smokes/samples/run.ts     # table-driven samples for schema/60-calc
-pnpm tsx commerce/lib/run-samples.ts                        # pure, no DB
-pnpm tsx commerce/storefront-ui/run-samples.ts              # pure, no DB
-pnpm tsx --env-file=.env commerce/demo/generate/run.ts [--verify]  # demo orders; local only, needs nitric + Mailpit
+pnpm tsx commerce/smokes/smoke-forms.ts                     # forms' references and button scripts
+pnpm tsx commerce/lib/run-samples.ts
+pnpm tsx commerce/storefront-ui/run-samples.ts
 ```
+
+The rest (`commerce/smokes/smoke-*.ts`, `smokes/samples/run.ts`, `demo/generate/run.ts`) still need direct access to
+a local platform (`pnpm tsx --env-file=.env <file>`, `.env` with `DB_URL` and the service token) until TASK-96.10
+moves them to MCP; see each file's header.
 
 Smokes derive expected values from `commerce/demo/*.json` and clean up what they create. Don't run a smoke while
 the demo generator is running.
