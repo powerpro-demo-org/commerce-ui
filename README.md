@@ -45,7 +45,8 @@ Third-party keys (Stripe test, Google Maps) are set in the workshop org's Connec
    (`expect` = the app's id for an upgrade, `reset_template: true` to take the new templates too).
 4. **Check** it: run the processes' scenarios with `workos_process` `dry_run` (rolled back; it reports each
    path's steps and effects). commerce's order, refund and fulfillment processes carry their scenarios; hr's
-   role-application process has applies / approve / reject.
+   role-application process has applies / approve / reject (first set one role's Approval process to
+   Role application process in the workshop, Access › Role: a scenario can't create roles).
 5. **Submit** it to the marketplace (`marketplace-submit`, from the marketplace's org).
 
 Checks that need nothing but this repo:

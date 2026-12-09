@@ -8,7 +8,8 @@
 		"(api.roles.grant) -> Joined | rejected: Rejected. The applicant hears either way (subscription Application decided).",
 		"Deployed by you: it installs as a Draft. v2 = v1 plus scenarios (dry run): applies for a role (start), approve / reject",
 		"(the review); v1 (ids ...0002-...001, nodes ...0003-...001..006) stays where it was deployed, Down once v2 is.",
-		"A scenario's answer completes the task with the decision; it doesn't run the review form, which also writes it on the application."
+		"A scenario's answer completes the task with the decision; it doesn't run the review form, which also writes it on the application.",
+		"The start scenario needs a role whose Approval process is this one (Access › Role; roles are written only through Access forms)."
 	],
 	"id": "6c2b9e40-0001-4c6e-9a51-000000000001",
 	"name": "Role application process",
