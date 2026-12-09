@@ -8,9 +8,9 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 An **author repo**: the apps this author publishes to the platform's marketplace, which orgs then install.
 One folder per app (`commerce/`, `hr/`). The apps are not standalone: they run on the platform in the sibling
-repo `../platform`, and the packer, installer, smoke conventions and most design docs live there
-(`../platform/tools/supabase/apps/`, `../platform/backlog/`). Comments here that cite `backlog/docs/...` or
-`TASK-nn` usually mean the **platform** backlog.
+repo `../platform`, where the installer and most design docs live (`../platform/backlog/`). Comments here that
+cite `backlog/docs/...` or `TASK-nn` usually mean the **platform** backlog. An author doesn't need that repo: the
+packer comes with the platform's `app-publishing` skill (below).
 The platform repo no longer holds commerce or hr (nor the storefront): this repo is their only copy.
 
 ## How an author works (platform decision-47)
@@ -29,8 +29,7 @@ dropped, platform TASK-96.10); the demo is the bundled `demo/*.json` rows only.
 
 ## App layout
 
-Each app folder is what the packer reads; the format is documented in the header comment of
-`../platform/tools/supabase/apps/package/pack.mjs`.
+Each app folder is what the packer reads; the format is documented in the packer's header comment (`pack.mjs`).
 
 - `manifest.json` — identity, `schema`, `requires` (apps, connectors), and `ui.path` for an app
   with a customer-facing UI. Its `$comment` is the best one-paragraph overview of the app.
@@ -84,9 +83,12 @@ pnpm install
 pnpm typecheck                     # lib, storefront-ui, storefront, smokes
 pnpm storefront:dev                # storefront dev server, against the org's public addresses in .env
 
-# Pack for the marketplace (prints sha256). An app with a ui folder records {repo, path, sha} from origin,
-# so commit and push first. Then upload / install / dry-run / submit through MCP (README).
-pnpm tsx ../platform/tools/supabase/apps/package/pack.mjs <appDir> --out <file.tar.gz>
+# Pack for the marketplace (prints sha256). The packer is the app-publishing skill's scripts/pack.mjs (Node 20+ and
+# git only): workos_skill "app-publishing" gives its download link; fetch it outside the repo, and again after each
+# platform release. An app with a ui folder records {repo, path, sha} from origin, so commit and push first.
+# Then upload / install / dry-run / submit through MCP (README).
+curl -s -o /tmp/pack.mjs '<url of scripts/pack.mjs from workos_skill>'
+node /tmp/pack.mjs <appDir> --out <file.tar.gz>
 ```
 
 Repo-only checks (print `PASS`/`FAIL` lines; need no DB and no services):

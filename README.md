@@ -15,8 +15,7 @@ Repos are per author, not per vertical or app — one folder per app.
   demo/           # demo rows (<schema>.<table>.json), bundled with the app
 ```
 
-The format is documented in the header comment of
-`../platform/tools/supabase/apps/package/pack.mjs`.
+The format is documented in the header comment of the packer (`pack.mjs`, below).
 
 ## Apps
 
@@ -34,10 +33,14 @@ skills and its public addresses only (platform decision-47): no database URL, se
 Third-party keys (Stripe test, Google Maps) are set in the workshop org's Connections. The platform's
 `app-publishing` skill has the details.
 
-1. **Pack** the app (prints the bundle's sha256). An app with a UI folder records `{repo, path, sha}` from this
-   repo's `origin`, so commit and push first; pack refuses uncommitted changes in that folder.
+1. **Pack** the app (prints the bundle's sha256). The packer ships with the platform's `app-publishing` skill
+   as one file needing only Node 20+ and git: `workos_skill` `app-publishing` lists the skill's files with download
+   links; fetch `scripts/pack.mjs` (outside this repo), and fetch it again after each platform release.
+   An app with a UI folder records `{repo, path, sha}` from this repo's `origin`, so commit and push first; pack
+   refuses uncommitted changes in that folder.
    ```sh
-   pnpm tsx ../platform/tools/supabase/apps/package/pack.mjs commerce --out /tmp/commerce.tar.gz
+   curl -s -o /tmp/pack.mjs '<url of scripts/pack.mjs from workos_skill>'
+   node /tmp/pack.mjs commerce --out /tmp/commerce.tar.gz
    ```
 2. **Upload** it: `workos_file` (bucket `installed-bundles`, name `<sha256>.tar.gz`, `upload: true`), then
    `curl -s -X PUT -H 'content-type: application/gzip' --data-binary @/tmp/commerce.tar.gz '<url>'`.
