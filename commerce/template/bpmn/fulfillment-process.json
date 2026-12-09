@@ -229,6 +229,19 @@
 								}
 							],
 							"enabled": false
+						},
+						{
+							"id": "5a3f0a8e-0005-4c6f-9a51-000000000110",
+							"name": "reroute to East warehouse",
+							"answers": [
+								{
+									"kind": "complete",
+									"payload": {
+										"decision": "reroute",
+										"rerouteTo": "2ebf1fd0-a353-46ae-a92c-dd29072cdeee"
+									}
+								}
+							]
 						}
 					]
 				},

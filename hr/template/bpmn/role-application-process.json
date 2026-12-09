@@ -6,18 +6,19 @@
 		"It starts on the row fact role_application.submitted (vars.application = the row) -> 'Review application' (user task,",
 		"role HR: the form writes the decision on the application, then completes) -> approved: Grant role",
 		"(api.roles.grant) -> Joined | rejected: Rejected. The applicant hears either way (subscription Application decided).",
-		"Deployed by you: it installs as a Draft. Scenarios (dry run): applies for a role (start), approve / reject (the review).",
+		"Deployed by you: it installs as a Draft. v2 = v1 plus scenarios (dry run): applies for a role (start), approve / reject",
+		"(the review); v1 (ids ...0002-...001, nodes ...0003-...001..006) stays where it was deployed, Down once v2 is.",
 		"A scenario's answer completes the task with the decision; it doesn't run the review form, which also writes it on the application."
 	],
 	"id": "6c2b9e40-0001-4c6e-9a51-000000000001",
 	"name": "Role application process",
 	"versions": [
 		{
-			"id": "6c2b9e40-0002-4c6e-9a51-000000000001",
-			"name": "v1",
+			"id": "6c2b9e40-0002-4c6e-9a51-000000000002",
+			"name": "v2",
 			"nodes": [
 				{
-					"id": "6c2b9e40-0003-4c6e-9a51-000000000001",
+					"id": "6c2b9e40-0003-4c6e-9a51-000000000011",
 					"name": "Applied",
 					"type": "bpmn:startEvent",
 					"at": [40, 100],
@@ -31,10 +32,10 @@
 					]
 				},
 				{
-					"id": "6c2b9e40-0003-4c6e-9a51-000000000002",
+					"id": "6c2b9e40-0003-4c6e-9a51-000000000012",
 					"name": "Review application",
 					"type": "bpmn:userTask",
-					"roles": [{ "id": "6c2b9e40-0012-4c6e-9a51-000000000001", "role": "HR" }],
+					"roles": [{ "id": "6c2b9e40-0012-4c6e-9a51-000000000002", "role": "HR" }],
 					"at": [170, 90],
 					"size": [140, 80],
 					"form": "6c2b9e40-000a-4c6e-9a51-000000000002",
@@ -52,49 +53,49 @@
 					]
 				},
 				{
-					"id": "6c2b9e40-0003-4c6e-9a51-000000000003",
+					"id": "6c2b9e40-0003-4c6e-9a51-000000000013",
 					"name": "Approved?",
 					"type": "bpmn:exclusiveGateway",
 					"at": [370, 95]
 				},
 				{
-					"id": "6c2b9e40-0003-4c6e-9a51-000000000004",
+					"id": "6c2b9e40-0003-4c6e-9a51-000000000014",
 					"name": "Rejected",
 					"type": "bpmn:endEvent",
 					"at": [390, 0]
 				},
 				{
-					"id": "6c2b9e40-0003-4c6e-9a51-000000000005",
+					"id": "6c2b9e40-0003-4c6e-9a51-000000000015",
 					"name": "Grant role",
 					"type": "bpmn:scriptTask",
 					"at": [490, 100],
 					"script": "role-application-process/grant-role.js"
 				},
 				{
-					"id": "6c2b9e40-0003-4c6e-9a51-000000000006",
+					"id": "6c2b9e40-0003-4c6e-9a51-000000000016",
 					"name": "Joined",
 					"type": "bpmn:endEvent",
 					"at": [640, 100]
 				}
 			],
 			"edges": [
-				{ "id": "6c2b9e40-0004-4c6e-9a51-000000000001", "from": "6c2b9e40-0003-4c6e-9a51-000000000001", "to": "6c2b9e40-0003-4c6e-9a51-000000000002" },
-				{ "id": "6c2b9e40-0004-4c6e-9a51-000000000002", "from": "6c2b9e40-0003-4c6e-9a51-000000000002", "to": "6c2b9e40-0003-4c6e-9a51-000000000003" },
+				{ "id": "6c2b9e40-0004-4c6e-9a51-000000000011", "from": "6c2b9e40-0003-4c6e-9a51-000000000011", "to": "6c2b9e40-0003-4c6e-9a51-000000000012" },
+				{ "id": "6c2b9e40-0004-4c6e-9a51-000000000012", "from": "6c2b9e40-0003-4c6e-9a51-000000000012", "to": "6c2b9e40-0003-4c6e-9a51-000000000013" },
 				{
-					"id": "6c2b9e40-0004-4c6e-9a51-000000000003",
-					"from": "6c2b9e40-0003-4c6e-9a51-000000000003",
-					"to": "6c2b9e40-0003-4c6e-9a51-000000000004",
+					"id": "6c2b9e40-0004-4c6e-9a51-000000000013",
+					"from": "6c2b9e40-0003-4c6e-9a51-000000000013",
+					"to": "6c2b9e40-0003-4c6e-9a51-000000000014",
 					"name": "reject",
 					"condition": "return context.vars.decision !== \"approve\";"
 				},
 				{
-					"id": "6c2b9e40-0004-4c6e-9a51-000000000004",
-					"from": "6c2b9e40-0003-4c6e-9a51-000000000003",
-					"to": "6c2b9e40-0003-4c6e-9a51-000000000005",
+					"id": "6c2b9e40-0004-4c6e-9a51-000000000014",
+					"from": "6c2b9e40-0003-4c6e-9a51-000000000013",
+					"to": "6c2b9e40-0003-4c6e-9a51-000000000015",
 					"name": "approve",
 					"default": true
 				},
-				{ "id": "6c2b9e40-0004-4c6e-9a51-000000000005", "from": "6c2b9e40-0003-4c6e-9a51-000000000005", "to": "6c2b9e40-0003-4c6e-9a51-000000000006" }
+				{ "id": "6c2b9e40-0004-4c6e-9a51-000000000015", "from": "6c2b9e40-0003-4c6e-9a51-000000000015", "to": "6c2b9e40-0003-4c6e-9a51-000000000016" }
 			]
 		}
 	]
