@@ -9,5 +9,5 @@
 		"tsBuildInfoFile": null,
 		"types": ["node"]
 	},
-	"include": ["*.ts", "support/*.ts", "samples/*.ts"]
+	"include": ["*.ts"]
 }

@@ -1,5 +1,4 @@
 packages:
-  - commerce/dev
   - commerce/lib
   - commerce/storefront
   - commerce/storefront-ui

@@ -6,7 +6,8 @@
 		"It starts on the row fact role_application.submitted (vars.application = the row) -> 'Review application' (user task,",
 		"role HR: the form writes the decision on the application, then completes) -> approved: Grant role",
 		"(api.roles.grant) -> Joined | rejected: Rejected. The applicant hears either way (subscription Application decided).",
-		"Deployed by you: it installs as a Draft."
+		"Deployed by you: it installs as a Draft. Scenarios (dry run): applies for a role (start), approve / reject (the review).",
+		"A scenario's answer completes the task with the decision; it doesn't run the review form, which also writes it on the application."
 	],
 	"id": "6c2b9e40-0001-4c6e-9a51-000000000001",
 	"name": "Role application process",
@@ -20,7 +21,14 @@
 					"name": "Applied",
 					"type": "bpmn:startEvent",
 					"at": [40, 100],
-					"on": { "fact": "6c2b9e40-000f-4c6e-9a51-000000000001", "writesAs": "application" }
+					"on": { "fact": "6c2b9e40-000f-4c6e-9a51-000000000001", "writesAs": "application" },
+					"scenarios": [
+						{
+							"id": "6c2b9e40-0005-4c6e-9a51-000000000001",
+							"name": "applies for a role",
+							"answers": [{ "kind": "fact", "setup": "role-application-process/scenarios/applied.js" }]
+						}
+					]
 				},
 				{
 					"id": "6c2b9e40-0003-4c6e-9a51-000000000002",
@@ -29,7 +37,19 @@
 					"roles": [{ "id": "6c2b9e40-0012-4c6e-9a51-000000000001", "role": "HR" }],
 					"at": [170, 90],
 					"size": [140, 80],
-					"form": "6c2b9e40-000a-4c6e-9a51-000000000002"
+					"form": "6c2b9e40-000a-4c6e-9a51-000000000002",
+					"scenarios": [
+						{
+							"id": "6c2b9e40-0005-4c6e-9a51-000000000002",
+							"name": "approve",
+							"answers": [{ "kind": "complete", "payload": { "decision": "approve" } }]
+						},
+						{
+							"id": "6c2b9e40-0005-4c6e-9a51-000000000003",
+							"name": "reject",
+							"answers": [{ "kind": "complete", "payload": { "decision": "reject" } }]
+						}
+					]
 				},
 				{
 					"id": "6c2b9e40-0003-4c6e-9a51-000000000003",

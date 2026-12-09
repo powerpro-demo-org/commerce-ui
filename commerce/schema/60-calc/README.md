@@ -8,4 +8,5 @@ One function per file, grouped by module (`money/`, `price/`, `totals/`, `tax/`,
 Money is `numeric` end to end. The amounts of a cart or an order are formulas (`managed/formulas/`,
 rounding policy D4 in `cart_line_item.json`); `totals/` only shows them. Invalid input raises SQLSTATE 22023.
 
-Hand-computed samples: `pnpm tsx --env-file=.env commerce/smokes/samples/run.ts`.
+Its hand-computed samples (a direct-DB smoke) were dropped with the other white-box smokes (platform decision-47,
+TASK-96.10); git history has them (`commerce/smokes/samples/`).

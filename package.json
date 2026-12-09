@@ -4,21 +4,14 @@
   "type": "module",
   "packageManager": "pnpm@10.33.0",
   "scripts": {
-    "typecheck": "tsc -b commerce/lib commerce/storefront-ui && pnpm --filter storefront typecheck && tsc -p commerce/dev/tsconfig.json && tsc -p commerce/smokes/tsconfig.json && tsc -p commerce/demo/generate/tsconfig.json",
+    "typecheck": "tsc -b commerce/lib commerce/storefront-ui && pnpm --filter storefront typecheck && tsc -p commerce/smokes/tsconfig.json",
     "storefront:dev": "pnpm --filter storefront dev"
   },
   "devDependencies": {
-    "@commerce/dev": "workspace:*",
     "@commerce/lib": "workspace:*",
     "@types/node": "^20.19.0",
-    "@types/pg": "8.20.0",
-    "@types/uuid": "^10.0.0",
-    "knex": "^3.1.0",
     "nx": "24.1.1",
-    "pg": "^8.21.0",
-    "stripe": "^23.0.0",
     "tsx": "^4.21.0",
-    "typescript": "~6.0.3",
-    "uuid": "^11.1.0"
+    "typescript": "~6.0.3"
   }
 }
