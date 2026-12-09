@@ -28,10 +28,25 @@ from this repo's `origin` remote, so the folder must be committed and pushed bef
 
 ## Apps
 
-None yet. `commerce` (with its storefront UI as a subfolder) and `hr` move here from
-`../platform/tools/supabase/apps/{commerce,hr}` in platform TASK-96.6; until then the platform repo
-is their single source.
+- `commerce` — multi-channel order management: catalog, carts, orders, payments, fulfillment, refunds.
+  Its customer-facing UI is `commerce/storefront` (manifest `ui.path`), built on `commerce/storefront-ui` and
+  `commerce/lib`.
+- `hr` — role applications: who may apply for a role, the application, HR's review.
+
+Both moved here from `../platform/tools/supabase/apps/{commerce,hr}` in platform TASK-96.6.
 
 ## Local dev loop
 
-TODO (platform TASK-96.6 AC#4): pack here, install into the local org.
+Needs the platform running locally and a `.env` here with `DB_URL` copied from `../platform/.env`.
+
+```sh
+pnpm install
+pnpm typecheck
+pnpm tsx ../platform/tools/supabase/apps/install.mjs commerce --target local --demo
+pnpm tsx --env-file=.env commerce/smokes/smoke-cart.ts   # any smokes/smoke-*.ts
+pnpm storefront:dev
+```
+
+## Project management
+
+Tasks, docs and decisions live in `backlog/` (Backlog.md, `backlog` CLI). Agent instructions: `AGENTS.md`, `CLAUDE.md`.
