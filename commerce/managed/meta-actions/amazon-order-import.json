@@ -1,7 +1,7 @@
 {
 	"$comment": "An external read (engine js): after commit, retried on Amazon's throttling or outages; the import itself is one idempotent sql action, so a retry or a second fact for the same order changes nothing.",
 	"id": "5a3f0a8e-0011-4c6e-9a51-00000000000c",
-	"name": "commerce.amazon_order_import",
+	"name": "amazon_order_import",
 	"description": "Read an Amazon order and import it",
 	"fact": "5a3f0a8e-000f-4c6e-9a51-000000000010",
 	"engine": "js",

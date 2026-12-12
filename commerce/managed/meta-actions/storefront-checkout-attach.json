@@ -1,7 +1,7 @@
 {
 	"$comment": "Called by commerce.storefront_checkout_start with the shopper's session; no role is granted it.",
 	"id": "5a3f0a8e-0011-4c6e-9a51-000000000029",
-	"name": "commerce.storefront_checkout_attach",
+	"name": "storefront_checkout_attach",
 	"description": "Keep the provider's checkout page on the cart's payment session",
 	"engine": "sql",
 	"script": "storefront-checkout-attach.sql"

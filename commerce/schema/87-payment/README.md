@@ -39,5 +39,5 @@ meta_action calls the provider through `api.connections` after commit (meta_disp
 key, then Monitor › Dead letters with the void still pending). A refusal for good writes it failed.
 
 Capture is once per payment, in full (v1). Checkout only authorizes; *when* to capture is the order process's
-call (BPMN order-process, `api.actions.call("commerce.payment_capture", { orderId })`), drawn in the process
+call (BPMN order-process, `api.actions.call("payment_capture", { orderId })`), drawn in the process
 itself: captured right after the order is placed, or once staff approve a user task placed before "Capture payment".

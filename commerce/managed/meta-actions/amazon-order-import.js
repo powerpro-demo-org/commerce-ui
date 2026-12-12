@@ -90,7 +90,7 @@ const shippingAddress = address?.countryCode
 	: undefined;
 
 const currencyCode = order.proceeds?.grandTotal?.currencyCode ?? order.orderItems[0]?.product?.price?.unitPrice?.currencyCode;
-await api.actions.call("commerce.channel_order_import", {
+await api.actions.call("channel_order_import", {
 	channelId,
 	input: {
 		externalId: order.orderId,

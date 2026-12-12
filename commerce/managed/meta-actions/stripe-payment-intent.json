@@ -1,7 +1,7 @@
 {
 	"$comment": "A consequence: runs in the receiving transaction (engine sql) -- a failure answers Stripe 500 and it sends the event again.",
 	"id": "5a3f0a8e-0011-4c6e-9a51-00000000000e",
-	"name": "commerce.stripe_payment_intent",
+	"name": "stripe_payment_intent",
 	"description": "Write Stripe's capture or cancel on our payment",
 	"fact": "5a3f0a8e-000f-4c6e-9a51-000000000013",
 	"engine": "sql",

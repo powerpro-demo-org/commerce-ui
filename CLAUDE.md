@@ -58,7 +58,7 @@ A multi-channel OMS. Business logic lives **in the database**:
 - Row amounts are kept by `managed/formulas/`; lifecycles by `managed/state-machines/` (order, fulfillment,
   refund-request); side effects run as `managed/meta-actions/` triggered by `managed/facts/` and the
   `template/bpmn` processes. External connectors: stripe, amazon_sp_api, google_maps.
-- The storefront talks to the platform's public door through the `storefront` realm, its roles
+- The storefront talks to the platform's public door through the `storefront` realm (`commerce.storefront` from outside), its roles
   (`managed/roles/storefront-*`), GraphQL queries (`managed/queries/storefront-*`) and meta-actions called by name.
 
 TypeScript workspace (pnpm, see `pnpm-workspace.yaml`):

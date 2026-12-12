@@ -1,7 +1,7 @@
 {
 	"$comment": "An external call (engine js): after commit, retried with the same idempotency key; an unknown outcome after the last try leaves the void pending in Monitor › Dead letters.",
 	"id": "5a3f0a8e-0011-4c6e-9a51-00000000000b",
-	"name": "commerce.payment_void_on_requested",
+	"name": "payment_void_on_requested",
 	"description": "Release the authorization at the payment provider and write the answer on the void",
 	"fact": "5a3f0a8e-000f-4c6e-9a51-00000000000f",
 	"engine": "js",

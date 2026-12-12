@@ -1,7 +1,7 @@
 {
 	"$comment": "Called by name from a dry run's scenario setup with {items, email?, countryCode?, shippingAddress?, shippingOption?}: a storefront order made for the run, rolled back with it. Refused outside a dry run (public.is_dry_run), where it would be a real order.",
 	"id": "5a3f0a8e-0011-4c6e-9a51-00000000001a",
-	"name": "commerce.test_order",
+	"name": "test_order",
 	"description": "A dry run's test order: placed through the real checkout with the no-charge test provider",
 	"engine": "sql",
 	"script": "test-order.sql"

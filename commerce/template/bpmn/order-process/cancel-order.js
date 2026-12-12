@@ -7,7 +7,7 @@ const orderId = context.vars.order.id;
 const reason = context.vars.cancelRequest ? "customer_request" : "staff_request";
 try {
 	await context.api.db.row.update({ table: "commerce.order", id: orderId, data: { status: "canceled", cancel_reason: reason } });
-	const payment = await context.api.actions.call("commerce.order_payment", { orderId });
+	const payment = await context.api.actions.call("order_payment", { orderId });
 	context.vars.canceled = { reason, paymentStatus: payment.status, at: new Date().toISOString() };
 } catch (error) {
 	if (error.name !== "RowRuleError") throw error;

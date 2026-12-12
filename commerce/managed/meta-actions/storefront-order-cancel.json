@@ -1,7 +1,7 @@
 {
 	"$comment": "The storefront calls it on the public door (granted to the storefront realm's roles: managed/roles/storefront-*.json).",
 	"id": "5a3f0a8e-0011-4c6e-9a51-00000000002c",
-	"name": "commerce.storefront_order_cancel",
+	"name": "storefront_order_cancel",
 	"description": "Ask to cancel one of the shopper's orders",
 	"engine": "sql",
 	"script": "storefront-order-cancel.sql"

@@ -4,7 +4,7 @@
 const { rerouteTo } = context.vars;
 const fulfillmentId = context.vars.fulfillment.id;
 try {
-	const rerouted = await context.api.actions.call("commerce.fulfillment_reroute", { fulfillmentId, locationId: rerouteTo });
+	const rerouted = await context.api.actions.call("fulfillment_reroute", { fulfillmentId, locationId: rerouteTo });
 	context.vars.reroute = { to: rerouted.id, locationId: rerouteTo, at: new Date().toISOString() };
 } catch (error) {
 	if (error.name !== "RowRuleError") throw error;

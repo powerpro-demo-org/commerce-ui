@@ -5,7 +5,7 @@
  * role (signed in).
  */
 
-export const REALM = "storefront";
+export const REALM = "commerce.storefront";
 
 export const QUERY = {
 	site: "5a3f0a8e-0007-4c6e-9a51-000000000300",

@@ -1,7 +1,7 @@
 {
 	"$comment": "A consequence: runs in the transaction that placed the order (engine sql).",
 	"id": "5a3f0a8e-0011-4c6e-9a51-000000000007",
-	"name": "commerce.reserve_on_placed",
+	"name": "reserve_on_placed",
 	"description": "An order was placed: choose where it ships from and hold its stock",
 	"fact": "5a3f0a8e-000f-4c6e-9a51-000000000001",
 	"engine": "sql",

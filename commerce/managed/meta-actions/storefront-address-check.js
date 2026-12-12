@@ -33,7 +33,7 @@ if (action === "CONFIRM_ADD_SUBPREMISES" && !entered.address2) return { review: 
 if ((action !== "ACCEPT" && action !== "CONFIRM") || !validation.address?.postalAddress) return { review: null };
 
 const subpremise = validation.address.addressComponents?.find((component) => component.componentType === "subpremise")?.componentName?.text ?? null;
-const place = await api.actions.call("commerce.google_address", { postalAddress: validation.address.postalAddress, subpremise, countryCode: entered.countryCode });
+const place = await api.actions.call("google_address", { postalAddress: validation.address.postalAddress, subpremise, countryCode: entered.countryCode });
 // Google's parts; a second line or province Google had nothing for stays as typed.
 const suggested = { ...entered, ...place, address2: place.address2 ?? entered.address2 ?? null, provinceCode: place.provinceCode ?? entered.provinceCode ?? null };
 const loose = (value) => (value ?? "").toLowerCase().replace(/[^\p{L}\p{N}]+/gu, "");

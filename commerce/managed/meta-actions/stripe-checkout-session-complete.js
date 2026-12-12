@@ -32,7 +32,7 @@ const authorization = {
 };
 let result;
 try {
-	result = await api.actions.call("commerce.checkout_session_complete", { paymentSessionId, authorization });
+	result = await api.actions.call("checkout_session_complete", { paymentSessionId, authorization });
 } catch (error) {
 	if (error.name === "RowRuleError") await release();
 	throw error;

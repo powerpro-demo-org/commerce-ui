@@ -1,7 +1,7 @@
 {
 	"$comment": "Called by name with {table, id, reference} or {table, id, failure}: a provider call came back. Only a pending row changes, so a webhook that settled it first wins.",
 	"id": "5a3f0a8e-0011-4c6e-9a51-000000000015",
-	"name": "commerce.payment_call_settle",
+	"name": "payment_call_settle",
 	"description": "Write a capture's or refund's answer from the provider: succeeded (its id), or failed (why)",
 	"engine": "sql",
 	"script": "payment-call-settle.sql"

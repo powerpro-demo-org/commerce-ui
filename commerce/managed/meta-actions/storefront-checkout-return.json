@@ -1,7 +1,7 @@
 {
 	"$comment": "The storefront calls it on the public door (granted to the storefront realm's roles: managed/roles/storefront-*.json).",
 	"id": "5a3f0a8e-0011-4c6e-9a51-00000000002b",
-	"name": "commerce.storefront_checkout_return",
+	"name": "storefront_checkout_return",
 	"description": "Place the order a Stripe Checkout Session paid for, as the shopper comes back",
 	"engine": "js",
 	"script": "storefront-checkout-return.js"

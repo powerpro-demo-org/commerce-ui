@@ -1,7 +1,7 @@
 {
 	"$comment": "A consequence: runs in the transaction that wrote the fact's row, for every writer (engine sql).",
 	"id": "5a3f0a8e-0011-4c6e-9a51-000000000001",
-	"name": "commerce.order_on_canceled",
+	"name": "order_on_canceled",
 	"description": "An order was canceled: release what it holds",
 	"fact": "5a3f0a8e-000f-4c6e-9a51-000000000009",
 	"engine": "sql",

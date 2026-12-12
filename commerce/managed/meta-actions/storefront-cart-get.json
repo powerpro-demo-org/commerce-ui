@@ -1,7 +1,7 @@
 {
 	"$comment": "The storefront calls it on the public door (granted to the storefront realm's roles: managed/roles/storefront-*.json).",
 	"id": "5a3f0a8e-0011-4c6e-9a51-00000000001e",
-	"name": "commerce.storefront_cart_get",
+	"name": "storefront_cart_get",
 	"description": "The shopper's cart (StoreCart), or null before they start one",
 	"engine": "sql",
 	"script": "storefront-cart-get.sql"

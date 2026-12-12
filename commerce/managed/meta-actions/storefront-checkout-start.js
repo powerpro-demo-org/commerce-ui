@@ -18,7 +18,7 @@ const urlOf = (value, name) => {
 const returnUrl = urlOf(args.returnUrl, "returnUrl");
 const cancelUrl = urlOf(args.cancelUrl, "cancelUrl");
 
-const placed = await api.actions.call("commerce.storefront_checkout_place", {});
+const placed = await api.actions.call("storefront_checkout_place", {});
 if (placed.order) return { orderId: placed.order.id };
 const request = placed.paymentRequired;
 if (request.providerCode !== "stripe") {
@@ -27,7 +27,7 @@ if (request.providerCode !== "stripe") {
 const stripe = api.connections.stripe;
 const authorized = (session) => session.status === "complete" && typeof session.payment_intent === "object" && session.payment_intent?.status === "requires_capture";
 const finish = async (session) => {
-	const done = await api.actions.call("commerce.stripe_checkout_session_complete", { checkoutSessionId: session.id });
+	const done = await api.actions.call("stripe_checkout_session_complete", { checkoutSessionId: session.id });
 	if (!done) throw Object.assign(new Error("Your payment was not completed. Please try again"), { name: "RowRuleError", code: "CM409" });
 	return { orderId: done.orderId };
 };
@@ -77,5 +77,5 @@ const session = await stripe.openCheckoutSession(
 	{ idempotencyKey: `${context.dispatch.id}:open:${request.paymentSessionId}` },
 );
 if (!session.url) throw new Error(`Stripe Checkout Session ${session.id} has no URL`);
-await api.actions.call("commerce.storefront_checkout_attach", { paymentSessionId: request.paymentSessionId, data: { checkoutSessionId: session.id } });
+await api.actions.call("storefront_checkout_attach", { paymentSessionId: request.paymentSessionId, data: { checkoutSessionId: session.id } });
 return { redirectUrl: session.url };

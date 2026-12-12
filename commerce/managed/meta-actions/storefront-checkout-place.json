@@ -1,7 +1,7 @@
 {
 	"$comment": "Called by commerce.storefront_checkout_start with the shopper's session; no role is granted it.",
 	"id": "5a3f0a8e-0011-4c6e-9a51-000000000028",
-	"name": "commerce.storefront_checkout_place",
+	"name": "storefront_checkout_place",
 	"description": "Place the order of the shopper's cart, or say what paying needs",
 	"engine": "sql",
 	"script": "storefront-checkout-place.sql"

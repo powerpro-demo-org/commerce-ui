@@ -1,7 +1,7 @@
 {
 	"$comment": "The storefront calls it on the public door (granted to the storefront realm's roles: managed/roles/storefront-*.json).",
 	"id": "5a3f0a8e-0011-4c6e-9a51-000000000025",
-	"name": "commerce.storefront_checkout_options",
+	"name": "storefront_checkout_options",
 	"description": "What checkout offers the cart: shipping options and payment providers",
 	"engine": "sql",
 	"script": "storefront-checkout-options.sql"

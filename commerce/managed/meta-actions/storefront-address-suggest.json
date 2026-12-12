@@ -1,7 +1,7 @@
 {
 	"$comment": "The storefront calls it on the public door (granted to the storefront realm's roles: managed/roles/storefront-*.json).",
 	"id": "5a3f0a8e-0011-4c6e-9a51-00000000002e",
-	"name": "commerce.storefront_address_suggest",
+	"name": "storefront_address_suggest",
 	"description": "Suggest street addresses as the shopper types",
 	"engine": "js",
 	"script": "storefront-address-suggest.js"

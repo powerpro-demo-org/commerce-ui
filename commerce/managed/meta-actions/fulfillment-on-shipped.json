@@ -1,7 +1,7 @@
 {
 	"$comment": "A consequence: runs in the transaction that wrote the fact's row, for every writer (engine sql).",
 	"id": "5a3f0a8e-0011-4c6e-9a51-000000000004",
-	"name": "commerce.fulfillment_on_shipped",
+	"name": "fulfillment_on_shipped",
 	"description": "A fulfillment shipped: its stock leaves the shelf",
 	"fact": "5a3f0a8e-000f-4c6e-9a51-000000000005",
 	"engine": "sql",

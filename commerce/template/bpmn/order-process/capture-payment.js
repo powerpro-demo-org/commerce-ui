@@ -4,7 +4,7 @@
 // -- retry it from the "Order Process" instances list.
 const orderId = context.vars.order.id;
 try {
-	const payment = await context.api.actions.call("commerce.payment_capture", { orderId });
+	const payment = await context.api.actions.call("payment_capture", { orderId });
 	context.vars.capture = { status: payment.status, captured: payment.captured, at: new Date().toISOString() };
 } catch (error) {
 	if (error.name !== "RowRuleError") throw error;

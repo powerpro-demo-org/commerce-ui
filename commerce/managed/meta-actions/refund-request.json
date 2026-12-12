@@ -1,7 +1,7 @@
 {
 	"$comment": "Called by name with {refundRequestId}: a refund request for staff (commerce.store_refund_request). CM404 unknown.",
 	"id": "5a3f0a8e-0011-4c6e-9a51-000000000016",
-	"name": "commerce.refund_request",
+	"name": "refund_request",
 	"description": "A refund request for staff: amount, status, its refund and last failure",
 	"engine": "sql",
 	"script": "refund-request.sql"

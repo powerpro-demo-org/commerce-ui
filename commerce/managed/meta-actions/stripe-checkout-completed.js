@@ -6,7 +6,7 @@
 const { api } = context;
 const session = context.event.data.object;
 try {
-	const placed = await api.actions.call("commerce.stripe_checkout_session_complete", { checkoutSessionId: session.id });
+	const placed = await api.actions.call("stripe_checkout_session_complete", { checkoutSessionId: session.id });
 	if (placed) api.log("info", `Checkout Session ${session.id}: order #${placed.displayId}`);
 } catch (error) {
 	if (error.name !== "RowRuleError") throw error;

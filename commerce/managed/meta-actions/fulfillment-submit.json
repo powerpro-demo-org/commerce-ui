@@ -1,7 +1,7 @@
 {
 	"$comment": "Called by name (the Fulfillment Process) with {fulfillmentId}: hands a released fulfillment to its location's provider. Only the manual provider exists (staff ship it themselves), so it is one statement; a provider with an external system adds a js action that calls its connection.",
 	"id": "5a3f0a8e-0011-4c6e-9a51-000000000017",
-	"name": "commerce.fulfillment_submit",
+	"name": "fulfillment_submit",
 	"description": "Hand a released fulfillment to its provider: submitted (manual: on staff's list)",
 	"engine": "sql",
 	"script": "fulfillment-submit.sql"

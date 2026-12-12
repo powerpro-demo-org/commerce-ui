@@ -7,7 +7,7 @@
 // settles it. Answers {refunded, refundRequest, payment}. A business refusal (CM404 / CM409) throws a RowRuleError.
 const { api } = context;
 const { refundRequestId } = context.args;
-const call = await api.actions.call("commerce.refund_request_start", { refundRequestId });
+const call = await api.actions.call("refund_request_start", { refundRequestId });
 if (call.status === "pending") {
 	if (call.providerCode !== "stripe") throw new Error(`No refund for the payment provider ${call.providerCode}`);
 	try {
@@ -15,13 +15,13 @@ if (call.status === "pending") {
 			{ paymentIntentId: call.reference, amountMinor: call.amountMinor, metadata: { refund_id: call.id } },
 			{ idempotencyKey: `refund:${call.id}` },
 		);
-		await api.actions.call("commerce.payment_call_settle", { table: "payment_refund", id: call.id, reference: refund.id });
+		await api.actions.call("payment_call_settle", { table: "payment_refund", id: call.id, reference: refund.id });
 	} catch (error) {
 		if (error.name !== "ConnectorRefusal") throw error;
-		await api.actions.call("commerce.payment_call_settle", { table: "payment_refund", id: call.id, failure: `The payment provider refused the refund: ${error.message}` });
+		await api.actions.call("payment_call_settle", { table: "payment_refund", id: call.id, failure: `The payment provider refused the refund: ${error.message}` });
 	}
 }
-const refundRequest = await api.actions.call("commerce.refund_request", { refundRequestId });
-const payment = await api.actions.call("commerce.order_payment", { orderId: refundRequest.orderId });
+const refundRequest = await api.actions.call("refund_request", { refundRequestId });
+const payment = await api.actions.call("order_payment", { orderId: refundRequest.orderId });
 // The webhook may have settled it meanwhile: then the refund went through after all.
 return { refunded: refundRequest.refund?.status === "succeeded", refundRequest, payment };

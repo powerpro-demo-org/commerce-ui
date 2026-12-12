@@ -7,5 +7,5 @@ const { api, args } = context;
 if (typeof args.checkoutSessionId !== "string" || !/^cs_[A-Za-z0-9_]{1,250}$/.test(args.checkoutSessionId)) {
 	throw Object.assign(new Error("checkoutSessionId is required"), { name: "RowRuleError", code: "CM400" });
 }
-const placed = await api.actions.call("commerce.stripe_checkout_session_complete", { checkoutSessionId: args.checkoutSessionId });
+const placed = await api.actions.call("stripe_checkout_session_complete", { checkoutSessionId: args.checkoutSessionId });
 return { orderId: placed?.orderId ?? null };

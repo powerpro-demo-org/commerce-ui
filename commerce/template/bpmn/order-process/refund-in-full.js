@@ -6,7 +6,7 @@
 const orderId = context.vars.order.id;
 const key = `cancel:${orderId}`;
 try {
-	let payment = await context.api.actions.call("commerce.order_payment", { orderId });
+	let payment = await context.api.actions.call("order_payment", { orderId });
 	const left = Number(payment.captured) - Number(payment.refunded);
 	if (left > 0) {
 		await context.api.db.row.insert({
@@ -15,7 +15,7 @@ try {
 			onConflict: "ignore",
 		});
 		const request = await context.api.db.query.commerce.refund_request.findFirst({ where: { idempotency_key: key } });
-		const done = await context.api.actions.call("commerce.refund_request_execute", { refundRequestId: request.id });
+		const done = await context.api.actions.call("refund_request_execute", { refundRequestId: request.id });
 		if (!done.refunded) throw Object.assign(new Error(done.refundRequest.lastFailure ?? "the refund was refused"), { name: "RowRuleError", code: "CM409" });
 		payment = done.payment;
 	}

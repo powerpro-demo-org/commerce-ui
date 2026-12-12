@@ -1,7 +1,7 @@
 {
 	"$comment": "Runs in the receiving transaction (engine sql): a failure answers 500, the Pipe leaves the message on the queue and it comes again (or ends in the queue's DLQ).",
 	"id": "5a3f0a8e-0011-4c6e-9a51-000000000011",
-	"name": "commerce.amazon_notification",
+	"name": "amazon_notification",
 	"description": "Hand a pushed Amazon order to the import",
 	"fact": "5a3f0a8e-000f-4c6e-9a51-000000000015",
 	"engine": "sql",

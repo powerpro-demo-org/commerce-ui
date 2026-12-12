@@ -12,7 +12,7 @@ try {
 	});
 	if (!place.postalAddress?.regionCode) return null;
 	const subpremise = place.addressComponents?.find((component) => component.types?.includes("subpremise"))?.longText ?? null;
-	return api.actions.call("commerce.google_address", { postalAddress: place.postalAddress, subpremise, countryCode: place.postalAddress.regionCode.toLowerCase() });
+	return api.actions.call("google_address", { postalAddress: place.postalAddress, subpremise, countryCode: place.postalAddress.regionCode.toLowerCase() });
 } catch (error) {
 	api.log("warn", `address lookup skipped: ${error.message}`);
 	return null;
